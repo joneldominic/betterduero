@@ -1,0 +1,1064 @@
+{
+  "about": {
+    "title": "National budget lines that name Duero, Bohol",
+    "scope": "General Appropriations Act, 2020 to 2026",
+    "source": "https://budget.bettergov.ph/api/v1/gaa/search?q=duero&limit=100",
+    "retrieved_at": "2026-12-22T23:38:38+00:00",
+    "retrieved_how": "read in a web browser and copied into this file by hand; the API's fam_key field is left out",
+    "license": "CC BY 4.0, BetterGov.ph",
+    "notes": [
+      "Amounts are budgeted pesos as published, not money spent or work finished.",
+      "Matches come from project titles. National lines that do not name Duero in the title are missing, so totals are not everything budgeted for the town.",
+      "A flag means a person should check the line. It is not a finding."
+    ],
+    "disclaimer": {
+      "title": "No allegations.",
+      "text": "An insertion, deletion, or amount-change candidate describes a provisional comparison between identified sources. That classification alone does not establish irregularity or wrongdoing by any office or official and should not be represented as such. Absence from an API snapshot likewise does not establish absence from the published NEP or concealment.",
+      "url": "https://budget.bettergov.ph/hgab/2027/methodology#disclaimer-no-allegations"
+    }
+  },
+  "summary": {
+    "lines": 42,
+    "by_suggestion": {
+      "likely_exclude": 1,
+      "no_flags": 19,
+      "check": 22
+    },
+    "by_flag": {
+      "likely_other_town": 1,
+      "possible_same_project": 17,
+      "no_barangay": 5,
+      "shared_with_other_town": 1,
+      "barangay_unclear": 1,
+      "no_duero_bohol_address": 2,
+      "several_records_merged": 2
+    },
+    "total_php_all_matches": {
+      "2020": 30000000,
+      "2021": 33000000,
+      "2022": 50500000,
+      "2023": 252000000,
+      "2024": 425000000,
+      "2025": 155000000,
+      "2026": 79205000
+    },
+    "total_php_without_other_town_or_shared": {
+      "2020": 30000000,
+      "2021": 33000000,
+      "2022": 50500000,
+      "2023": 252000000,
+      "2024": 385000000,
+      "2025": 155000000,
+      "2026": 29205000
+    }
+  },
+  "lines": [
+    {
+      "id": 1,
+      "title": "Construction of Road in Lundag, Pilar-Taytay, Duero Road leading to Eskaya Tribe Community Pilar, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": 50000000
+      },
+      "records_merged": 1,
+      "suggestion": "likely_exclude",
+      "flags": [
+        {
+          "code": "likely_other_town",
+          "reason": "The title places the work in Pilar, Bohol. Duero appears only as part of a road name, so this is probably not a project in Duero."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Concreting of Road at Barangay San Isidro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": 10000000
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 3,
+      "title": "Concreting of Road connecting Barangay Taytay and Barangay Bangwalog, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": 10000000
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 4,
+      "title": "Jct. (TER) Itum-Duay-Payao-Eskaya Road in support of the Agribusiness Industry, Duero, Bohol, Sta. 7+029.00-Sta. 7+197",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": 4845000
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        37,
+        41
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Jct. (TER) Itum-Duay-Payao Road, Duero leading to Camp Verde Nature Park, Duero, Bohol, Sta. 5+554.00 - Sta. 5 + 655.00, Sta. 6 + 535.69 - Sta. 6 + 609.69",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": 4360000
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Concreting of Brgy. Mawi FMR, Brgy. Mawi, Duero, Bohol",
+      "department": "Department of Agriculture (DA)",
+      "department_id": "05",
+      "agency_id": "05-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": 15000000,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 7,
+      "title": "Construction of Duero Fire Station, Brgy. San Antonio, Duero, Bohol",
+      "department": "Department of the Interior and Local Government (DILG)",
+      "department_id": "14",
+      "agency_id": "14-002",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 20000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 8,
+      "title": "Construction (Completion) of Duero Legislative Building, Brgy. San Pedro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": 15000000,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        31
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Construction (Completion) of Multi-Purpose Building at Barangay San Pedro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": 3000000,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        29
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Construction (Completion) of Multi-Purpose Building, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": 5000000,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "no_barangay",
+          "reason": "The title names no barangay, so the site and any overlap with other lines cannot be told from it."
+        },
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Construction (Completion) of Multi-Purpose Building (Municipal Gym), Brgy. San Pedro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": 3000000,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 12,
+      "title": "Construction (Concreting) of Road at Barangay Angilan to Barangay Bangwalog, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 50000000,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 13,
+      "title": "Construction of Box Culvert at Tagbilaran East Road (including Box Culvert and Drainage), K0184+200, Brgy. Guinsularan, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 50000000,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 14,
+      "title": "Construction of Dike at San Antonio River, Brgy. San Antonio, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 180000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 15,
+      "title": "Construction of Duero Waterworks System, Brgys. Madua Sur, Alejawan, San Pedro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 10000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 16,
+      "title": "Construction of Evacuation Center in Barangay Madua Norte, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": 3000000,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        17
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Construction of Evacuation Center (Phase 2), Barangay Madua Norte, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": 2000000,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        16
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Construction of Flood Control at Alejawan River (Both Sides) , Duero and Jagna, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 40000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "shared_with_other_town",
+          "reason": "The title covers Duero and Jagna. The API gives one amount with no split, so do not present all of it as Duero's."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Construction of Guinsularan River Control, Lobogon, Duero, Bohol, Sta. 0+000 - Sta. 0+750",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 80000000,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 20,
+      "title": "Construction of Itum River Control, Itum, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 100000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 21,
+      "title": "Construction of Multi - Purpose Building, Duero, Bohol, Phase I",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 5000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "no_barangay",
+          "reason": "The title names no barangay, so the site and any overlap with other lines cannot be told from it."
+        },
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        10,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Construction of Multi - purpose building in Duero, Bohol, Phase II",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 10000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "no_barangay",
+          "reason": "The title names no barangay, so the site and any overlap with other lines cannot be told from it."
+        },
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        10,
+        21,
+        23
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Construction of Multi-Purpose Building at Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 10000000,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "no_barangay",
+          "reason": "The title names no barangay, so the site and any overlap with other lines cannot be told from it."
+        },
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        10,
+        21,
+        22
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Construction of Multi-Purpose Building at Itum, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": 5000000,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 25,
+      "title": "Construction of Multi-Purpose Building at San Isidro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": 5000000,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 26,
+      "title": "Construction of Multi-Purpose Building, Barangay Alejawan, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": 5000000,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 27,
+      "title": "Construction of Multi-Purpose Building, Barangay Imelda, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": 5000000,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 28,
+      "title": "Construction of Multi-Purpose Building, Barangay San Antonio, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": 5000000,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 29,
+      "title": "Construction of Multi-Purpose Building, Barangay San Pedro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": 5000000,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        9
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Construction of Multi-Purpose Building, Brgy. Poblacion, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": 5000000,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "barangay_unclear",
+          "reason": "The title says \"Poblacion\", which is not one of Duero's 21 barangay names. It probably means San Antonio, the listed poblacion."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Construction of Multi-Purpose Building (Legislative Building) Brgy. San Pedro Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 15000000,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        8
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Construction of Multi-Purpose Building (Senior Citizen's Building), Brgy. San Pedro, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 5000000,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 33,
+      "title": "Construction of Road at Barangay Langkis, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": 5000000,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 34,
+      "title": "Construction of Road (including Box Culvert) at Sitio Fatima, Bangwalog, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 35000000,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "no_flags",
+      "flags": []
+    },
+    {
+      "id": 35,
+      "title": "Construction of Roads, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": 35000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "no_barangay",
+          "reason": "The title names no barangay, so the site and any overlap with other lines cannot be told from it."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "title": "Installation of Road Safety Devices, Informative Signs and Solar Lighting - Secondary Roads - The President Carlos P. Garcia Circumferential Rd - K0183 + 000 - K0190 +900 (Duero Section)",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": 100000000,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "no_duero_bohol_address",
+          "reason": "The title names Duero but never says \"Duero, Bohol\". It is probably the right Duero; confirm the location before publishing."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "title": "Jct. (TER) Itum - Duay - Payao - Eskaya Road in support of the Agribusiness Industry, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 3500000,
+        "2024": 15000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        4,
+        41
+      ]
+    },
+    {
+      "id": 38,
+      "title": "Jct. (TER) Itum - Duay - Payao Road, Duero leading to Camp Verde Nature Park, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": 3500000,
+        "2024": 10000000,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        5,
+        39,
+        40
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Jct. (TER) Itum - Duay - Payao Road, Duero leading to Camp Verde Nature Park, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": 10000000,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        }
+      ],
+      "related_ids": [
+        5,
+        38,
+        40
+      ]
+    },
+    {
+      "id": 40,
+      "title": "Jct. (TER) Itum - Duay - Payao Road, Duero leading to Camp Verde Nature Park in Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": 10000000,
+        "2021": 5000000,
+        "2022": 7500000,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 2,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        },
+        {
+          "code": "several_records_merged",
+          "reason": "The API merged 2 budget records under this title. Look at each record before describing it as a single project."
+        }
+      ],
+      "related_ids": [
+        5,
+        38,
+        39
+      ]
+    },
+    {
+      "id": 41,
+      "title": "Jct. (TER) Itum-Duay-Payao-Eskaya Road in support of the Agribusiness Industry, Duero, Bohol",
+      "department": "Department of Public Works and Highways (DPWH)",
+      "department_id": "18",
+      "agency_id": "18-001",
+      "amounts_php": {
+        "2020": 10000000,
+        "2021": 5000000,
+        "2022": 5000000,
+        "2023": null,
+        "2024": null,
+        "2025": 10000000,
+        "2026": null
+      },
+      "records_merged": 3,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "possible_same_project",
+          "reason": "Another line has nearly the same title or a different phase of it. Check whether they are one project before counting them separately."
+        },
+        {
+          "code": "several_records_merged",
+          "reason": "The API merged 3 budget records under this title. Look at each record before describing it as a single project."
+        }
+      ],
+      "related_ids": [
+        4,
+        37
+      ]
+    },
+    {
+      "id": 42,
+      "title": "Duero Port, Bohol",
+      "department": "Department of Transportation (DOTr)",
+      "department_id": "38",
+      "agency_id": "38-001",
+      "amounts_php": {
+        "2020": null,
+        "2021": null,
+        "2022": 20000000,
+        "2023": null,
+        "2024": null,
+        "2025": null,
+        "2026": null
+      },
+      "records_merged": 1,
+      "suggestion": "check",
+      "flags": [
+        {
+          "code": "no_duero_bohol_address",
+          "reason": "The title names Duero but never says \"Duero, Bohol\". It is probably the right Duero; confirm the location before publishing."
+        }
+      ]
+    }
+  ]
+}

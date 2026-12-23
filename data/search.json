@@ -1,0 +1,847 @@
+{
+ "popular": [
+  "business permit",
+  "amilyar",
+  "police",
+  "barangay"
+ ],
+ "entries": [
+  {
+   "id": "911",
+   "title": {
+    "en": "National Emergency Hotline",
+    "fil": "Pambansang Emergency Hotline",
+    "ceb": "Nasudnong Emergency Hotline"
+   },
+   "description": {
+    "en": "Police, fire and medical emergencies, day and night.",
+    "fil": "Pulis, sunog at emerhensiyang medikal, araw at gabi.",
+    "ceb": "Pulis, sunog ug emerhensiyang medikal, adlaw ug gabii."
+   },
+   "category": {
+    "en": "Emergency and safety",
+    "fil": "Emerhensiya at kaligtasan",
+    "ceb": "Emerhensiya ug kaluwasan"
+   },
+   "categoryId": "nav-safety",
+   "url": "services/public-safety/",
+   "keywords": [
+    "911",
+    "emergency",
+    "emerhensiya",
+    "tabang",
+    "saklolo"
+   ]
+  },
+  {
+   "id": "police",
+   "title": {
+    "en": "Duero Municipal Police Station",
+    "fil": "Himpilan ng Pulisya ng Duero",
+    "ceb": "Estasyon sa Pulis sa Duero"
+   },
+   "description": {
+    "en": "In an emergency, call 911 first.",
+    "fil": "Sa emerhensiya, tumawag muna sa 911.",
+    "ceb": "Kung emerhensiya, tawag una sa 911."
+   },
+   "category": {
+    "en": "Emergency and safety",
+    "fil": "Emerhensiya at kaligtasan",
+    "ceb": "Emerhensiya ug kaluwasan"
+   },
+   "categoryId": "nav-safety",
+   "url": "services/public-safety/",
+   "keywords": [
+    "pnp",
+    "police",
+    "pulis",
+    "krimen",
+    "crime"
+   ]
+  },
+  {
+   "id": "mdrrmo",
+   "title": {
+    "en": "MDRRMO Duero, disaster and rescue",
+    "fil": "MDRRMO Duero, sakuna at rescue",
+    "ceb": "MDRRMO Duero, katalagman ug rescue"
+   },
+   "description": {
+    "en": "In an emergency, call 911 first.",
+    "fil": "Sa emerhensiya, tumawag muna sa 911.",
+    "ceb": "Kung emerhensiya, tawag una sa 911."
+   },
+   "category": {
+    "en": "Emergency and safety",
+    "fil": "Emerhensiya at kaligtasan",
+    "ceb": "Emerhensiya ug kaluwasan"
+   },
+   "categoryId": "nav-safety",
+   "url": "services/public-safety/",
+   "keywords": [
+    "mdrrmo",
+    "rescue",
+    "disaster",
+    "baha",
+    "bagyo",
+    "linog",
+    "flood",
+    "typhoon",
+    "earthquake"
+   ]
+  },
+  {
+   "id": "fire",
+   "title": {
+    "en": "Duero Fire Station",
+    "fil": "Himpilan ng Bumbero ng Duero",
+    "ceb": "Estasyon sa Bombero sa Duero"
+   },
+   "description": {
+    "en": "One source only. Not confirmed yet; in an emergency call 911.",
+    "fil": "Iisang pinagmulan lang. Hindi pa kumpirmado; sa emerhensiya, tumawag sa 911.",
+    "ceb": "Usa ra ka tinubdan. Wala pa makumpirma; kung emerhensiya, tawag sa 911."
+   },
+   "category": {
+    "en": "Emergency and safety",
+    "fil": "Emerhensiya at kaligtasan",
+    "ceb": "Emerhensiya ug kaluwasan"
+   },
+   "categoryId": "nav-safety",
+   "url": "services/public-safety/",
+   "keywords": [
+    "bfp",
+    "fire",
+    "sunog",
+    "bumbero",
+    "bombero"
+   ]
+  },
+  {
+   "id": "rhu",
+   "title": {
+    "en": "Rural Health Unit",
+    "fil": "Rural Health Unit",
+    "ceb": "Rural Health Unit"
+   },
+   "description": {
+    "en": "One source only. Not confirmed yet; in an emergency call 911.",
+    "fil": "Iisang pinagmulan lang. Hindi pa kumpirmado; sa emerhensiya, tumawag sa 911.",
+    "ceb": "Usa ra ka tinubdan. Wala pa makumpirma; kung emerhensiya, tawag sa 911."
+   },
+   "category": {
+    "en": "Emergency and safety",
+    "fil": "Emerhensiya at kaligtasan",
+    "ceb": "Emerhensiya ug kaluwasan"
+   },
+   "categoryId": "nav-safety",
+   "url": "services/public-safety/",
+   "keywords": [
+    "rhu",
+    "health",
+    "clinic",
+    "doctor",
+    "doktor",
+    "kalusugan",
+    "panglawas"
+   ]
+  },
+  {
+   "id": "fz-new",
+   "title": {
+    "en": "New business application",
+    "fil": "Aplikasyon para sa bagong negosyo",
+    "ceb": "Aplikasyon para sa bag-ong negosyo"
+   },
+   "description": {
+    "en": "Start a permit application for a new business",
+    "fil": "Simulan ang aplikasyon sa permit ng bagong negosyo",
+    "ceb": "Sugdi ang aplikasyon sa permit sa bag-ong negosyo"
+   },
+   "category": {
+    "en": "Business",
+    "fil": "Negosyo",
+    "ceb": "Negosyo"
+   },
+   "categoryId": "nav-business",
+   "url": "services/business/",
+   "keywords": [
+    "business",
+    "permit",
+    "mayor's",
+    "permit",
+    "bplo",
+    "negosyo"
+   ]
+  },
+  {
+   "id": "fz-renew",
+   "title": {
+    "en": "Business renewal",
+    "fil": "Pag-renew ng negosyo",
+    "ceb": "Pag-renew sa negosyo"
+   },
+   "description": {
+    "en": "Renew a business permit you already have",
+    "fil": "I-renew ang kasalukuyang business permit",
+    "ceb": "I-renew ang imong business permit karon"
+   },
+   "category": {
+    "en": "Business",
+    "fil": "Negosyo",
+    "ceb": "Negosyo"
+   },
+   "categoryId": "nav-business",
+   "url": "services/business/",
+   "keywords": [
+    "business",
+    "permit",
+    "renewal",
+    "bplo",
+    "negosyo"
+   ]
+  },
+  {
+   "id": "fz-bill",
+   "title": {
+    "en": "Business tax billing and payment",
+    "fil": "Bill at bayad ng buwis sa negosyo",
+    "ceb": "Bill ug bayad sa buhis sa negosyo"
+   },
+   "description": {
+    "en": "See and pay a business tax bill",
+    "fil": "Tingnan at bayaran ang buwis sa negosyo",
+    "ceb": "Tan-awa ug bayri ang buhis sa negosyo"
+   },
+   "category": {
+    "en": "Tax payments",
+    "fil": "Pagbabayad ng buwis",
+    "ceb": "Pagbayad sa buhis"
+   },
+   "categoryId": "nav-tax",
+   "url": "services/tax-payments/",
+   "keywords": [
+    "business",
+    "tax",
+    "buwis",
+    "buhis",
+    "bayad"
+   ]
+  },
+  {
+   "id": "fz-rpt",
+   "title": {
+    "en": "Real property tax billing and payment",
+    "fil": "Bill at bayad ng buwis sa ari-arian (amilyar)",
+    "ceb": "Bill ug bayad sa buhis sa yuta (amilyar)"
+   },
+   "description": {
+    "en": "See and pay a land or building tax bill",
+    "fil": "Tingnan at bayaran ang buwis sa lupa o gusali",
+    "ceb": "Tan-awa ug bayri ang buhis sa yuta o bilding"
+   },
+   "category": {
+    "en": "Tax payments",
+    "fil": "Pagbabayad ng buwis",
+    "ceb": "Pagbayad sa buhis"
+   },
+   "categoryId": "nav-tax",
+   "url": "services/tax-payments/",
+   "keywords": [
+    "real",
+    "property",
+    "tax",
+    "rpt",
+    "amilyar",
+    "land",
+    "yuta",
+    "lupa"
+   ]
+  },
+  {
+   "id": "fz-po",
+   "title": {
+    "en": "Payment order billing",
+    "fil": "Bill mula sa payment order",
+    "ceb": "Bill gikan sa payment order"
+   },
+   "description": {
+    "en": "Pay an order that a municipal office gave you",
+    "fil": "Bayaran ang payment order na ibinigay ng opisina ng munisipyo",
+    "ceb": "Bayri ang payment order nga gihatag sa opisina sa munisipyo"
+   },
+   "category": {
+    "en": "Tax payments",
+    "fil": "Pagbabayad ng buwis",
+    "ceb": "Pagbayad sa buhis"
+   },
+   "categoryId": "nav-tax",
+   "url": "services/tax-payments/",
+   "keywords": [
+    "payment",
+    "order",
+    "bayad"
+   ]
+  },
+  {
+   "id": "officials",
+   "title": {
+    "en": "Officials of Duero",
+    "fil": "Mga opisyal ng Duero",
+    "ceb": "Mga opisyal sa Duero"
+   },
+   "description": {
+    "en": "The people elected to run the town, with the source for each name.",
+    "fil": "Ang mga halal na namumuno sa bayan, kasama ang pinagmulan ng bawat pangalan.",
+    "ceb": "Ang mga napili nga nagdumala sa lungsod, uban ang tinubdan sa matag ngalan."
+   },
+   "category": {
+    "en": "Government",
+    "fil": "Pamahalaan",
+    "ceb": "Gobyerno"
+   },
+   "categoryId": "nav-government",
+   "url": "government/",
+   "keywords": [
+    "mayor",
+    "alkalde",
+    "vice",
+    "mayor",
+    "councilor",
+    "konsehal",
+    "bajao",
+    "sangguniang",
+    "bayan"
+   ]
+  },
+  {
+   "id": "barangays",
+   "title": {
+    "en": "The 21 barangays of Duero",
+    "fil": "Ang 21 barangay ng Duero",
+    "ceb": "Ang 21 ka barangay sa Duero"
+   },
+   "description": {
+    "en": "Where each barangay is, how many people live there, and which budget lines mention it.",
+    "fil": "Kung nasaan ang bawat barangay, ilan ang nakatira, at aling badyet ang bumabanggit dito.",
+    "ceb": "Asa ang matag barangay, pila ang nagpuyo, ug unsang badyet ang naghisgot niini."
+   },
+   "category": {
+    "en": "Government",
+    "fil": "Pamahalaan",
+    "ceb": "Gobyerno"
+   },
+   "categoryId": "nav-government",
+   "url": "government/barangays/",
+   "keywords": [
+    "barangay",
+    "map",
+    "mapa",
+    "kapitan",
+    "captain"
+   ]
+  },
+  {
+   "id": "ordinances",
+   "title": {
+    "en": "Ordinances and resolutions",
+    "fil": "Mga ordinansa at resolusyon",
+    "ceb": "Mga ordinansa ug resolusyon"
+   },
+   "description": {
+    "en": "Local laws passed by the Sangguniang Bayan of Duero.",
+    "fil": "Mga lokal na batas na ipinasa ng Sangguniang Bayan ng Duero.",
+    "ceb": "Mga lokal nga balaod nga gipasar sa Sangguniang Bayan sa Duero."
+   },
+   "category": {
+    "en": "Government",
+    "fil": "Pamahalaan",
+    "ceb": "Gobyerno"
+   },
+   "categoryId": "nav-government",
+   "url": "legislative/",
+   "keywords": [
+    "ordinance",
+    "ordinansa",
+    "resolution",
+    "executive",
+    "order"
+   ]
+  },
+  {
+   "id": "statistics",
+   "title": {
+    "en": "Duero in numbers",
+    "fil": "Ang Duero sa mga numero",
+    "ceb": "Ang Duero sa mga numero"
+   },
+   "description": {
+    "en": "Population, barangays and the 2025 local election.",
+    "fil": "Populasyon, mga barangay at ang lokal na halalan ng 2025.",
+    "ceb": "Populasyon, mga barangay ug ang lokal nga eleksyon sa 2025."
+   },
+   "category": {
+    "en": "Statistics",
+    "fil": "Estadistika",
+    "ceb": "Estadistika"
+   },
+   "categoryId": "nav-statistics",
+   "url": "statistics/",
+   "keywords": [
+    "population",
+    "census",
+    "voters",
+    "election",
+    "eleksyon",
+    "halalan"
+   ]
+  },
+  {
+   "id": "budget",
+   "title": {
+    "en": "National budget lines that name Duero",
+    "fil": "Mga pambansang badyet na bumabanggit sa Duero",
+    "ceb": "Mga nasudnong badyet nga naghisgot sa Duero"
+   },
+   "description": {
+    "en": "From the General Appropriations Act, 2020 to 2026.",
+    "fil": "Mula sa General Appropriations Act, 2020 hanggang 2026.",
+    "ceb": "Gikan sa General Appropriations Act, 2020 hangtod 2026."
+   },
+   "category": {
+    "en": "Budget",
+    "fil": "Badyet",
+    "ceb": "Badyet"
+   },
+   "categoryId": "nav-budget",
+   "url": "budget/",
+   "keywords": [
+    "budget",
+    "badyet",
+    "gaa",
+    "dpwh",
+    "project",
+    "proyekto",
+    "road",
+    "kalsada",
+    "dalan",
+    "flood",
+    "control"
+   ]
+  },
+  {
+   "id": "places",
+   "title": {
+    "en": "Places and fiesta",
+    "fil": "Mga lugar at pista",
+    "ceb": "Mga lugar ug pista"
+   },
+   "description": {
+    "en": "Spots that the municipality and visitors have written about.",
+    "fil": "Mga lugar na naisulat na ng munisipyo at ng mga bumisita.",
+    "ceb": "Mga lugar nga nasulat na sa munisipyo ug sa mga nibisita."
+   },
+   "category": {
+    "en": "Places",
+    "fil": "Mga Lugar",
+    "ceb": "Mga Lugar"
+   },
+   "categoryId": "nav-places",
+   "url": "places/",
+   "keywords": [
+    "tourism",
+    "church",
+    "simbahan",
+    "eskaya",
+    "camp",
+    "verde",
+    "fiesta",
+    "pista"
+   ]
+  },
+  {
+   "id": "contact",
+   "title": {
+    "en": "Who to contact",
+    "fil": "Kanino makikipag-ugnayan",
+    "ceb": "Kinsay kontakon"
+   },
+   "description": {
+    "en": "For emergencies, for the municipal hall, and for this site.",
+    "fil": "Para sa emerhensiya, sa munisipyo, at sa site na ito.",
+    "ceb": "Para sa emerhensiya, sa munisipyo, ug niining website."
+   },
+   "category": {
+    "en": "Contact",
+    "fil": "Kontak",
+    "ceb": "Kontak"
+   },
+   "categoryId": "nav-contact",
+   "url": "contact/",
+   "keywords": [
+    "contact",
+    "munisipyo",
+    "municipal",
+    "hall"
+   ]
+  },
+  {
+   "id": "alejawan",
+   "title": {
+    "en": "Barangay Alejawan"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221001",
+   "keywords": [
+    "alejawan"
+   ]
+  },
+  {
+   "id": "angilan",
+   "title": {
+    "en": "Barangay Angilan"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221002",
+   "keywords": [
+    "angilan"
+   ]
+  },
+  {
+   "id": "anibongan",
+   "title": {
+    "en": "Barangay Anibongan"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221003",
+   "keywords": [
+    "anibongan"
+   ]
+  },
+  {
+   "id": "bangwalog",
+   "title": {
+    "en": "Barangay Bangwalog"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221004",
+   "keywords": [
+    "bangwalog"
+   ]
+  },
+  {
+   "id": "cansuhay",
+   "title": {
+    "en": "Barangay Cansuhay"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221005",
+   "keywords": [
+    "cansuhay"
+   ]
+  },
+  {
+   "id": "danao",
+   "title": {
+    "en": "Barangay Danao"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221006",
+   "keywords": [
+    "danao"
+   ]
+  },
+  {
+   "id": "duay",
+   "title": {
+    "en": "Barangay Duay"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221007",
+   "keywords": [
+    "duay"
+   ]
+  },
+  {
+   "id": "guinsularan",
+   "title": {
+    "en": "Barangay Guinsularan"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221008",
+   "keywords": [
+    "guinsularan"
+   ]
+  },
+  {
+   "id": "imelda",
+   "title": {
+    "en": "Barangay Imelda"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221020",
+   "keywords": [
+    "imelda"
+   ]
+  },
+  {
+   "id": "itum",
+   "title": {
+    "en": "Barangay Itum"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221009",
+   "keywords": [
+    "itum"
+   ]
+  },
+  {
+   "id": "langkis",
+   "title": {
+    "en": "Barangay Langkis"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221010",
+   "keywords": [
+    "langkis"
+   ]
+  },
+  {
+   "id": "lobogon",
+   "title": {
+    "en": "Barangay Lobogon"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221011",
+   "keywords": [
+    "lobogon"
+   ]
+  },
+  {
+   "id": "madua-norte",
+   "title": {
+    "en": "Barangay Madua Norte"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221012",
+   "keywords": [
+    "madua norte"
+   ]
+  },
+  {
+   "id": "madua-sur",
+   "title": {
+    "en": "Barangay Madua Sur"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221013",
+   "keywords": [
+    "madua sur"
+   ]
+  },
+  {
+   "id": "mambool",
+   "title": {
+    "en": "Barangay Mambool"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221014",
+   "keywords": [
+    "mambool"
+   ]
+  },
+  {
+   "id": "mawi",
+   "title": {
+    "en": "Barangay Mawi"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221015",
+   "keywords": [
+    "mawi"
+   ]
+  },
+  {
+   "id": "payao",
+   "title": {
+    "en": "Barangay Payao"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221016",
+   "keywords": [
+    "payao"
+   ]
+  },
+  {
+   "id": "san-antonio",
+   "title": {
+    "en": "Barangay San Antonio"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221017",
+   "keywords": [
+    "san antonio"
+   ]
+  },
+  {
+   "id": "san-isidro",
+   "title": {
+    "en": "Barangay San Isidro"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221018",
+   "keywords": [
+    "san isidro"
+   ]
+  },
+  {
+   "id": "san-pedro",
+   "title": {
+    "en": "Barangay San Pedro"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221019",
+   "keywords": [
+    "san pedro"
+   ]
+  },
+  {
+   "id": "taytay",
+   "title": {
+    "en": "Barangay Taytay"
+   },
+   "description": {},
+   "category": {
+    "en": "Barangays",
+    "fil": "Mga barangay",
+    "ceb": "Mga barangay"
+   },
+   "categoryId": "nav-barangays",
+   "url": "government/barangays/#brgy-0701221021",
+   "keywords": [
+    "taytay"
+   ]
+  }
+ ]
+}

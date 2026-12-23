@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+*.pyc
+duero_budget_raw.json
