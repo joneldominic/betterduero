@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 duero_budget_raw.json
+node_modules/
+dist/
+.astro/
