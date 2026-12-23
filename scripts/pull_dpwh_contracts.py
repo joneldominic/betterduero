@@ -4,7 +4,7 @@
     python3 scripts/pull_dpwh_contracts.py
 
 Source: DPWH's list as BetterGov.ph downloaded it, https://budget.bettergov.ph/docs (data files).
-Writes data/dpwh-contracts.json. Downloads about 15 MB. Standard library only.
+Writes public/data/dpwh-contracts.json. Downloads about 15 MB. Standard library only.
 
 Amounts are contract amounts, not payments, and status is as DPWH lists it. Contractor names are
 left out on purpose: each contract links to its page on DPWH's own site.
@@ -48,8 +48,8 @@ def main():
                      "retrieved": dt.date.today().isoformat(),
                      "match": 'Descriptions that contain the word "Duero". DPWH cuts them at 255 characters.'},
            "contracts": contracts}
-    (ROOT / "data/dpwh-contracts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(contracts)} contracts written to data/dpwh-contracts.json")
+    (ROOT / "public/data/dpwh-contracts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(contracts)} contracts written to public/data/dpwh-contracts.json")
 
 
 if __name__ == "__main__":

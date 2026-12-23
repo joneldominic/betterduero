@@ -3,6 +3,8 @@
 Local Development Server with Clean URL Support
 Mimics Apache's mod_rewrite behavior for testing cPanel deployment locally
 From Better Solano (MIT, Ramon Logan Jr.)
+
+Serves the built site in dist/. Run `npm run build` first.
 """
 
 import os
@@ -65,15 +67,17 @@ class CleanURLHandler(SimpleHTTPRequestHandler):
         else:
             print(f"{self.address_string()} - {message}")
 
-def run_server(port=8000, directory='.'):
+DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dist')
+
+
+def run_server(port=8000, directory=DIST):
     """Run the development server with clean URL support"""
     
     # Change to the specified directory
-    if directory != '.':
-        if not os.path.isdir(directory):
-            print(f"Error: Directory '{directory}' not found")
-            sys.exit(1)
-        os.chdir(directory)
+    if not os.path.isdir(directory):
+        print(f"Error: Directory '{directory}' not found. Run npm run build first.")
+        sys.exit(1)
+    os.chdir(directory)
     
     server_address = ('127.0.0.1', port)
     httpd = HTTPServer(server_address, CleanURLHandler)
@@ -97,7 +101,7 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description='Local server with clean URL support')
     parser.add_argument('-p', '--port', type=int, default=8000, help='Port number (default: 8000)')
-    parser.add_argument('-d', '--directory', type=str, default='.', help='Directory to serve (default: this folder)')
+    parser.add_argument('-d', '--directory', type=str, default=DIST, help='Directory to serve (default: dist/)')
     args = parser.parse_args()
     
     run_server(port=args.port, directory=args.directory)

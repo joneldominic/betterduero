@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Download public places in Duero from OpenStreetMap into data/osm-places.json.
+"""Download public places in Duero from OpenStreetMap into public/data/osm-places.json.
 
-    python3 scripts/pull_osm_places.py          writes data/osm-places.json
+    python3 scripts/pull_osm_places.py          writes public/data/osm-places.json
     python3 scripts/pull_osm_places.py OUT.json writes somewhere else, to compare first
 
 It asks the Overpass API for schools, halls, offices, health posts, churches and landmarks in a
-box around Duero, keeps those inside the town outline from data/barangay-boundaries.geojson, and
+box around Duero, keeps those inside the town outline from public/data/barangay-boundaries.geojson, and
 names the barangay each one is in. Shops and eateries are left out. OpenStreetMap is edited by
 volunteers, so a place can be missing, misplaced or misnamed: the map page says so.
 The data is (c) OpenStreetMap contributors, under the Open Database License (ODbL).
@@ -79,8 +79,8 @@ def rings(geometry):
 
 
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data/osm-places.json"
-    shapes = json.loads((ROOT / "data/barangay-boundaries.geojson").read_text(encoding="utf-8"))
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "public/data/osm-places.json"
+    shapes = json.loads((ROOT / "public/data/barangay-boundaries.geojson").read_text(encoding="utf-8"))
     outline = shapes["outline"]
     s, w = min(p[1] for p in outline), min(p[0] for p in outline)
     n, e = max(p[1] for p in outline), max(p[0] for p in outline)

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Write assets/css/icons.css with only the Bootstrap Icons that the site uses.
+"""Write public/assets/css/icons.css with only the Bootstrap Icons that the site uses.
 
     python3 scripts/build_icons.py
 
 The full icon font is 128 KB and came from another server, so icons turned into empty boxes
 without a connection. This file holds the shapes themselves and is saved for offline use.
-Run this after adding a new icon, then build the pages. It needs an internet connection.
+It reads the built pages in dist/, so run npm run build first, then this, then build again.
+It needs an internet connection.
 Only the Python standard library is used.
 """
 import re
@@ -47,8 +48,10 @@ HEAD = f"""/* Made by scripts/build_icons.py. Do not edit by hand.
 
 def used_icons():
     """Every bi-something in the built pages and the scripts."""
-    pages = [f for f in ROOT.rglob("*.html") if ".git" not in f.parts]
-    scripts = [f for f in (ROOT / "assets/js").glob("*.js") if f.name != "translations.js"]
+    pages = list((ROOT / "dist").rglob("*.html"))
+    if not pages:
+        sys.exit("No pages in dist/. Run npm run build first.")
+    scripts = list((ROOT / "public/assets/js").glob("*.js"))
     return sorted({n for f in pages + scripts for n in re.findall(r"\bbi-([a-z0-9-]+)", f.read_text("utf-8"))})
 
 
@@ -65,8 +68,8 @@ def main():
     names = used_icons()
     with ThreadPoolExecutor(8) as pool:
         rules = list(pool.map(rule, names))
-    (ROOT / "assets/css/icons.css").write_text(HEAD + "\n".join(rules), encoding="utf-8")
-    print(f"{len(names)} icons written to assets/css/icons.css")
+    (ROOT / "public/assets/css/icons.css").write_text(HEAD + "\n".join(rules), encoding="utf-8")
+    print(f"{len(names)} icons written to public/assets/css/icons.css")
 
 
 if __name__ == "__main__":
