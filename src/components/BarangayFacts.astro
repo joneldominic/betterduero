@@ -1,0 +1,42 @@
+---
+/** A barangay in figures: population, change, share, rank, area, budget lines, contracts, PSGC */
+import BarangayType from './BarangayType.astro';
+import Sources from './Sources.astro';
+import T from './T.astro';
+import { AREA, D, assert } from '../lib/data';
+import { comma, fixed, signedPercent } from '../lib/format';
+import type { Barangay } from '../lib/types';
+
+interface Props {
+  barangay: Barangay;
+  /** How many budget lines and contracts name it */
+  lines: number;
+  built: number;
+}
+
+const { barangay: b, lines, built } = Astro.props;
+const [now, then] = [b.population_2024, b.population_2020];
+const town = D.barangays.reduce((sum, x) => sum + x.population_2024, 0);
+assert(town === D.profile.population_2024.value, "the barangays' populations no longer add up to the town's");
+const rank = 1 + D.barangays.filter((x) => x.population_2024 > now).length;
+/** A label key, the value (null for coastal or inland), and a note in words, in a key, or both */
+interface Fact {
+  label: string;
+  value: string | null;
+  note?: string;
+  noteKey?: string;
+}
+const facts: Fact[] = [
+  { label: 'stat-pop', value: comma(now), noteKey: 'stat-pop-src' },
+  { label: 'brgy-change', value: signedPercent((now / then - 1) * 100), note: comma(then) + ' ', noteKey: 'brgy-2020' },
+  { label: 'brgy-share', value: `${fixed((now / town) * 100, 1)}%`, note: `${comma(now)} / ${comma(town)}` },
+  { label: 'brgy-rank', value: `${rank} / ${D.barangays.length}` },
+  { label: 'brgy-where', value: null },
+  { label: 'st-land-tag', value: `${fixed(AREA[b.psgc], 2)} km²`, noteKey: 'st-land-3' },
+  { label: 'bud-title', value: String(lines) },
+  { label: 'con-h', value: String(built) },
+];
+---
+<dl class="facts">{facts.map((f) => (
+  <div><dt><T k={f.label} /></dt><dd>{f.value ?? <BarangayType barangay={b} />}</dd>{(f.note || f.noteKey) && <dd class="note">{f.note}{f.noteKey && <T k={f.noteKey} />}</dd>}</div>
+))}<div><dt>PSGC</dt><dd>{b.psgc}</dd></div></dl><Sources items={D.barangays_sources} />

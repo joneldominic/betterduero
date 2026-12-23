@@ -1,0 +1,29 @@
+---
+/** A place to visit: its photo or a placeholder, barangay, what it is, blanks and sources */
+import Blanks from './Blanks.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import Sources from './Sources.astro';
+import T from './T.astro';
+import { slug } from '../lib/format';
+import { PLACES } from '../lib/site';
+import type { Place } from '../lib/types';
+
+interface Props {
+  place: Place;
+  /** The way from this page to the barangay pages */
+  brgy?: string;
+  /** The way from this page to the site's root */
+  base: string;
+}
+
+const { place: s, brgy = '../government/barangays/', base } = Astro.props;
+const k = PLACES[s.name];
+---
+<div class="service-item-card">
+            {s.photo ? <Photo photo={s.photo} k={k + '-alt'} base={base} /> : <div class="place-photo place-photo--none"><Icon name="image" /> <T k="pl-nophoto" /></div>}
+            <h3 class="service-item-title"><Icon name="geo-alt-fill" /> <T k={k} /></h3>
+            {s.barangay && <p class="place-meta"><a href={`${brgy}${slug(s.barangay)}/`}>Barangay {s.barangay}</a></p>}<T k={k + '-d'} as="p" />{s.barangay_source && <T k="pl-unconf" as="p" class="data-source" />}
+            <Blanks keys={['svc-fee', 'pl-hours']} />
+            <Sources items={s.sources} />
+          </div>

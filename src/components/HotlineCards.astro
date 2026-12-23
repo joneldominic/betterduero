@@ -1,0 +1,32 @@
+---
+/** The emergency numbers, each with how sure we are of it and its sources */
+import Icon from './Icon.astro';
+import Sources from './Sources.astro';
+import type { HTMLTag } from 'astro/types';
+import T from './T.astro';
+import { tel } from '../lib/format';
+import { CONF, HL, hotline } from '../lib/site';
+
+interface Props {
+  /** The element of each name: h2, or h3 under a section heading */
+  heading?: HTMLTag;
+}
+
+const { heading = 'h2' } = Astro.props;
+const cards = HL.map(([k, icon, desc, label]) => {
+  const h = hotline(label);
+  const [conf, cls] = CONF[h.confidence];
+  return { k, icon, desc, h, conf, cls, num: h.numbers[0] };
+});
+---
+<ul class="hotline-list">{cards.map(({ k, icon, desc, h, conf, cls, num }) => (
+  <Fragment>
+            <li class="hotline-entry">
+              <T k={k} as={heading} />
+              <a class="hotline-number" href={tel(num)}><Icon name={icon} /> {num}</a>{h.email && <p><Icon name="envelope" /> <a href={`mailto:${h.email}`}>{h.email}</a></p>}
+              {desc ? <T k={desc} as="p" /> : ''}
+              <T k={conf} as="p" class={`confidence confidence--${cls}`} />
+              {h.sources?.length ? <Sources items={h.sources} /> : ''}
+            </li></Fragment>
+))}
+          </ul>

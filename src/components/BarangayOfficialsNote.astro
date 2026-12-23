@@ -1,0 +1,9 @@
+---
+/** Where the barangay officials' names come from, and how long their term runs */
+import Sources from './Sources.astro';
+import T from './T.astro';
+import { D } from '../lib/data';
+
+const bo = D.barangay_officials;
+---
+<T k="brgy-off" as="p" /><Sources items={[bo.source, bo.term_source]} />

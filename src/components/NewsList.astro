@@ -1,0 +1,25 @@
+---
+/** Plain rows: the date and kind as small text, what happened, then its sources or the page it changed */
+import Go from './Go.astro';
+import Sources from './Sources.astro';
+import T from './T.astro';
+import { longDate } from '../lib/format';
+import type { NewsItem } from '../lib/types';
+
+interface Props {
+  items: NewsItem[];
+  /** The way from this page to the site's root */
+  base: string;
+}
+
+const { items, base } = Astro.props;
+---
+<ul class="news-list">{items.map((x) => (
+  <Fragment>
+          <li class="news-item">
+            <p class="news-when"><time datetime={x.date}>{longDate(x.date)}</time> &middot; <T k={'nw-' + x.kind} /></p>
+            <T k={x.key} as="p" class="news-text" />
+            {x.sources?.length ? <Sources items={x.sources} /> : ''}<p class="news-link"><Go href={base + x.link} k="nw-see" /></p>
+          </li></Fragment>
+))}
+        </ul>

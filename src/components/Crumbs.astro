@@ -1,0 +1,25 @@
+---
+/** The breadcrumb trail: Home / parents / this page */
+import { aria, en } from '../lib/i18n';
+import { baseOf } from '../lib/format';
+
+interface Props {
+  path: string;
+  /** The key of this page's title, or null with a name */
+  titleKey: string | null;
+  /** [key, path] of each page above this one */
+  parents?: [string, string][];
+  name?: string;
+}
+
+const { path, titleKey, parents = [], name } = Astro.props;
+const base = baseOf(path);
+---
+<div class="container">
+        <nav class="breadcrumbs" {...aria('aria-breadcrumb')}>
+          <a href={base} data-i18n="nav-home">{en('nav-home')}</a>{parents.map(([k, p]) => (
+            <Fragment><span aria-hidden="true">/</span><a href={base + p} data-i18n={k}>{en(k)}</a></Fragment>
+          ))}<span aria-hidden="true">/</span>
+          {name ? <span aria-current="page">{name}</span> : <span aria-current="page" data-i18n={titleKey}>{en(titleKey!)}</span>}
+        </nav>
+      </div>

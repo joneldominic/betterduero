@@ -1,0 +1,19 @@
+---
+/** DPWH contracts: year, state, amount, and the description that links to the contract */
+import Ext from './Ext.astro';
+import T from './T.astro';
+import { CONTRACT_STATUS } from '../lib/budget';
+import { peso, short } from '../lib/format';
+import type { Contract } from '../lib/types';
+
+interface Props {
+  items: Contract[];
+}
+
+const { items } = Astro.props;
+---
+<ul class="contracts">{items.map((c) => (
+  <Fragment>
+          <li><p class="contract-line">{c.year} &middot; <T k={CONTRACT_STATUS[c.status]} />{c.status === 'On-Going' ? ` (${short(c.progress)}%)` : ''} &middot; <strong>{c.amount_php ? peso(c.amount_php) : <T k="con-no-amount" />}</strong></p>
+            <p lang="en"><Ext href={c.url}>{c.description}</Ext></p></li></Fragment>
+))}</ul>

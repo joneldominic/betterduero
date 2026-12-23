@@ -1,0 +1,27 @@
+---
+/** The pay of a position, as a range. Stops the build if the town's class or the arithmetic changes. */
+import Sources from './Sources.astro';
+import T from './T.astro';
+import { D, assert } from '../lib/data';
+import { peso } from '../lib/format';
+
+interface Props {
+  /** role-mayor, role-vice or gov-sb */
+  role: string;
+}
+
+const { role } = Astro.props;
+const sal = D.officials.salary;
+assert(sal.income_class === D.profile.income_class.value, "Duero's income class changed: update the salary table");
+const grade = String(sal.grades[role]);
+const years = ['2025', '2026'];
+const pay = years.map((y) => sal.fourth_class[y][grade]);
+years.forEach((y, i) => {
+  assert(Math.abs((sal.national[y][grade] * sal.percent_of_national) / 100 - pay[i]) < 1, `salary ${y} grade ${grade}`);
+});
+---
+<div class="salary"><T k="sal-h" as="h2" />
+              <p class="salary-range">{peso(pay[0])} {'\u2013'} {peso(pay[1])}</p>
+              <p>Salary Grade {grade}, Step {sal.step}. <T k="stat-class" />: <T k="stat-class-val" />.</p>
+              <T k="sal-d" as="p" />
+              <Sources items={sal.sources} /></div>

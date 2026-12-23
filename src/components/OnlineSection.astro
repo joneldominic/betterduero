@@ -1,0 +1,33 @@
+---
+/** The town's online services on Filipizen, as cards that open the service */
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import Sources from './Sources.astro';
+import T from './T.astro';
+import { D } from '../lib/data';
+import { FILIPIZEN, fzUrl } from '../lib/site';
+
+interface Props {
+  /** Keys of FILIPIZEN in src/lib/site.ts, in the order to show */
+  keys: string[];
+}
+
+const { keys } = Astro.props;
+---
+<section class="section online-services-section">
+        <div class="container">
+          <div class="online-services-header">
+            <span class="online-badge"><Icon name="globe" /> <T k="svc-online-badge" /></span>
+            <T k="svc-online-h" as="h2" />
+            <T k="svc-online-d" as="p" />
+          </div>
+          <div class="online-services-grid">{keys.map((k) => (
+            <Ext href={fzUrl(k)} class="online-service-card">
+            <span class="online-service-icon"><Icon name={FILIPIZEN[k][0]} /></span>
+            <span class="online-service-content"><T k={k} as="strong" /><br /><T k={k + '-d'} /></span>
+            <span class="online-service-link"><Icon name="box-arrow-up-right" /></span></Ext>
+          ))}
+          </div>
+          <Sources items={D.online_services_sources} />
+        </div>
+      </section>

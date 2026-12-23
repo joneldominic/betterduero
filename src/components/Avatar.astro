@@ -1,0 +1,28 @@
+---
+/**
+ * A round photo of an official, or a silhouette when we have no photo that we may use.
+ * To add one, put the file in public/assets/images/officials and give the person a "photo" in
+ * public/data/site-content.json with file, credit, license, license_url and url.
+ */
+import { existsSync } from 'node:fs';
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import T from './T.astro';
+import { assert, fromRoot } from '../lib/data';
+import type { Person } from '../lib/types';
+
+interface Props {
+  person: Person;
+  /** The way from this page to the site's root */
+  base: string;
+}
+
+const { person, base } = Astro.props;
+const p = person.photo;
+if (p) assert(existsSync(fromRoot('public/assets/images/officials/' + p.file)), p.file);
+---
+{p ? (
+  <figure class="avatar-photo"><img class="avatar" src={`${base}assets/images/officials/${p.file}`} alt={person.name} width="56" height="56" loading="lazy" /><figcaption><T k="pl-photo" /> <Ext href={p.url}>{p.credit}</Ext>, <Ext href={p.license_url}>{p.license}</Ext></figcaption></figure>
+) : (
+  <span class="avatar"><Icon name="person-fill" /></span>
+)}

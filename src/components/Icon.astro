@@ -1,0 +1,9 @@
+---
+/** A Bootstrap icon, drawn by assets/css/icons.css (scripts/build_icons.py) */
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+<i class={`bi bi-${name}`} aria-hidden="true"></i>

@@ -1,0 +1,15 @@
+---
+/** The logo: the town's outline and the sun (scripts/build_logo.py), then the name in the site's font */
+import { MARK_SIZE } from '../lib/site';
+
+interface Props {
+  base: string;
+  /** mark, or mark-white on the dark footer */
+  mark: 'mark' | 'mark-white';
+  lazy?: boolean;
+}
+
+const { base, mark, lazy = false } = Astro.props;
+const [w, h] = MARK_SIZE;
+---
+<img src={`${base}assets/images/logo/${mark}.svg`} alt="" class="logo-img" width={w} height={h} loading={lazy ? 'lazy' : undefined} /><span class="brand-name" aria-hidden="true"><span>Better</span><span>Duero <span class="brand-prov">Bohol</span></span></span>

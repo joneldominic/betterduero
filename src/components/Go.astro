@@ -1,0 +1,21 @@
+---
+/** A short action link with an arrow, the same as "View officials" on the home page */
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import T from './T.astro';
+
+interface Props {
+  href: string;
+  /** The key of the link's words */
+  k: string;
+  /** Another site: opens in a new tab */
+  external?: boolean;
+}
+
+const { href, k, external = false } = Astro.props;
+---
+{external ? (
+  <Ext href={href} class="home-section-link"><Icon name="arrow-right" /> <T k={k} /></Ext>
+) : (
+  <a href={href} class="home-section-link"><Icon name="arrow-right" /> <T k={k} /></a>
+)}

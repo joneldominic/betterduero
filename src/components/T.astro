@@ -1,0 +1,19 @@
+---
+/**
+ * An element whose text changes with the language. The HTML holds the English, and
+ * assets/js/i18n.js swaps it using the key: <T k="nav-home" as="h2" class="title" />
+ */
+import type { HTMLTag } from 'astro/types';
+import { en } from '../lib/i18n';
+
+interface Props {
+  /** The key in i18n/en.json */
+  k: string;
+  /** The element, span by default */
+  as?: HTMLTag;
+  class?: string;
+}
+
+const { k, as: Tag = 'span', class: cls } = Astro.props;
+---
+<Tag class={cls || undefined} data-i18n={k}>{en(k)}</Tag>
