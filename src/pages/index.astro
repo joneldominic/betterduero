@@ -128,7 +128,7 @@ const vice = D.officials.vice_mayor;
 
       <section class="section history-section">
         <div class="container">
-          <div class="home-stats-v2-header"><h2><Icon name="clock-history" /> <T k="home-history" /></h2></div>
+          <div class="home-stats-v2-header"><T k="home-history" as="h2" /></div>
           <div class="history-content">
             <ol class="history-timeline">{D.history.map((h) => (
               <Fragment>
@@ -143,9 +143,9 @@ const vice = D.officials.vice_mayor;
             ))}
             </ol>
             <div class="history-summary">
-              <div class="history-card"><Icon name="flower1" />
+              <div class="history-card">
                 <div><T k="hist-tagline" as="h3" /><p>{p.tagline.value}</p></div></div>
-              <div class="history-card"><Icon name="calendar-heart" />
+              <div class="history-card">
                 <div><T k="hist-fiesta" as="h3" /><T k="hist-fiesta-v" as="p" /></div></div>
             </div>
           </div>

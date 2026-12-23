@@ -18,7 +18,7 @@ const [key, cls] = GROUP_TAG[groupOf(l)];
 ---
 <article class="infra-project-v5 budget-line" data-years={got.map(([y]) => y).join(' ')} data-flagged={l.flags.length ? 'yes' : 'no'}>
             <div class="infra-project-main">
-              <div class="infra-project-tags">{got.map(([y]) => <span class="infra-tag-year">{y}</span>)}<T k={key} class={'tag-group' + cls} /></div>
+              <div class="infra-project-tags"><T k={key} class={'tag-group' + cls} /></div>
               <h3 lang="en"><a href={`${base}budget/${budgetSlug(l)}/`}>{l.title}</a></h3>
             </div>
             <div class="infra-project-details"><div class="infra-detail-row">

@@ -402,98 +402,70 @@
   align-items: start;
 }
 
+/* History: one row per year, the year on the left, the event and its sources beside it */
 .history-timeline {
-  position: relative;
-  padding-left: 28px;
-}
-
-.history-timeline::before {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--color-primary) 0%, rgba(0, 50, 160, 0.2) 100%);
+  margin: 0;
+  padding: 0;
 }
 
 .timeline-item {
-  position: relative;
-  padding-bottom: 20px;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 14px 0;
+  border-top: 1px solid #e5e7eb;
 }
 
 .timeline-item:last-child {
-  padding-bottom: 0;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .timeline-marker {
-  position: absolute;
-  left: -28px;
-  top: 4px;
-  width: 14px;
-  height: 14px;
-  background: var(--color-bg);
-  border: 3px solid var(--color-primary);
-  border-radius: 50%;
+  display: none;
 }
 
 .timeline-content {
-  background: var(--color-bg);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 10px;
-  padding: 16px 18px;
+  display: contents;
+}
+
+.timeline-year {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: var(--text-item);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--color-primary);
 }
 
 .timeline-content > p:not(.data-source) {
-  font-size: 0.9375rem;
+  grid-column: 2;
   margin: 0;
 }
 
 .timeline-content .data-source {
-  font-size: 0.8125rem;
-  margin: 6px 0 0;
+  grid-column: 2;
+  margin: 2px 0 0;
 }
 
-.timeline-year {
-  display: inline-block;
-  background: var(--color-primary);
-  color: white;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 20px;
-  margin-bottom: 8px;
-}
-
+/* Tagline and fiesta: two plain facts, a label over its value */
 .history-summary {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.history-card {
-  background: var(--color-bg);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.history-card i {
-  color: var(--color-primary);
-  font-size: 1.25rem;
+  gap: 20px;
 }
 
 .history-card h3 {
-  font-size: 0.9375rem;
-  margin-bottom: 2px;
+  margin: 0 0 2px;
+  color: var(--color-text-light);
+  font-size: var(--text-small);
+  font-weight: 600;
 }
 
 .history-card p {
-  font-size: 0.875rem;
   margin: 0;
+  font-size: var(--text-item);
+  font-weight: 600;
 }
 
 /* The shared cards fade in with a script; here they are simply visible */
@@ -1236,9 +1208,7 @@
   background: var(--color-bg-alt);
 }
 
-.history-timeline::before {
-  background: rgba(0, 50, 160, 0.25);
-}
+
 
 .online-services-section {
   background: var(--color-bg-alt);
@@ -1877,4 +1847,244 @@
 .news-link {
   margin: 6px 0 0;
   font-size: 0.875rem;
+}
+
+/* ===================================================================
+   Type, rhythm and surfaces: one system on top of the shared template.
+   Inter only. Scale: 36 page title, 28 section, 18 item, 16 body, 13 small.
+   Sections 56px apart (40px on phones). Cards 12px corners, inputs and banners 8px.
+   =================================================================== */
+:root {
+  --text-small: 0.8125rem;
+  --text-body: 1rem;
+  --text-item: 1.125rem;
+  --text-section: 1.75rem;
+  --text-title: 2.25rem;
+  --measure: 68ch;
+  --rhythm: 56px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-section: 1.5rem;
+    --text-title: 1.875rem;
+    --rhythm: 40px;
+  }
+}
+
+/* Page titles */
+.page-header h1,
+.stats-hero h1,
+.trans-hero-v2 h1,
+.legal-hero h1 {
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.page-header-desc,
+.stats-hero p,
+.trans-hero-v2 p,
+.legal-hero p {
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+/* Section headings: one size, one weight, one gap, all left-aligned */
+.section-intro h2,
+.home-section-header h2,
+.home-stats-v2-header h2,
+.history-section .home-stats-v2-header h2,
+.section-header-minimal h2 {
+  margin: 0 0 6px;
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.section-header-minimal {
+  margin-bottom: var(--spacing-md);
+  text-align: left;
+}
+
+.section-intro,
+.section-header-minimal {
+  max-width: var(--measure);
+}
+
+.section-intro p,
+.section-header-minimal p {
+  max-width: var(--measure);
+}
+
+.stats-section .data-source,
+.stats-section .stats-note {
+  text-align: left;
+}
+
+/* Item headings in cards */
+.service-item-title,
+.home-leader-card h3,
+.service-blanks h3 {
+  font-size: var(--text-item);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+/* Comfortable line length for running text */
+main p,
+main li {
+  max-width: var(--measure);
+}
+
+.home-leader-card p,
+.metric-card,
+.trend-stat {
+  margin-inline: auto;
+}
+
+/* Section rhythm */
+.section,
+.stats-section,
+.infra-section-v5,
+.home-stats-v2,
+.home-leadership-section,
+.home-news-section,
+.weather-map-section,
+.history-section,
+.online-services-section {
+  padding-block: var(--rhythm);
+}
+
+/* Two corner sizes: cards, and controls */
+.service-item-card,
+.home-service-card,
+.online-service-card,
+.home-leader-card,
+.weather-widget,
+.map-card,
+.infra-project-v5,
+.barangay-map {
+  border-radius: var(--radius-card);
+}
+
+.banner,
+.explorer-search input,
+.dist-sort select,
+.budget-filters input,
+.budget-filters select,
+.btn {
+  border-radius: var(--radius-control);
+}
+
+/* Figures line up: amounts, counts, ranks, votes, dates */
+.home-stat-card-value,
+.metric-value,
+.trend-stat-value,
+.barangay-row .pop,
+.barangay-row .rank,
+.data-table td,
+.amount-rows strong,
+.vote-list strong,
+.budget-line strong,
+.facts dd,
+.contract-line,
+.news-when,
+.explorer-n,
+.place-count,
+.hotline-number,
+.budget-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* No tracked all-caps labels */
+.footer-column h2,
+.footer-column h4,
+.infra-detail-label,
+.budget-line .infra-detail-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.footer-column h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.online-services-header h2,
+.barangay-detail > div > h2:first-child {
+  font-size: var(--text-section);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.barangay-detail .roster--lead h1 {
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Search shortcuts under the home search box: plain links, not pills */
+.home-search-tags {
+  gap: 4px 16px;
+}
+
+.home-search-tags a,
+.home-search-tags a:hover {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.home-hero-v2 {
+  background: var(--color-primary);
+}
+
+.search-submit-btn {
+  box-shadow: none;
+}
+
+/* Budget cards: the year and status as plain text, no grey band, amounts in ink.
+   These are budgeted amounts, so they are not shown in "money" green. */
+.budget-line .infra-project-tags {
+  gap: 4px 14px;
+  margin-bottom: 6px;
+}
+
+.budget-line .infra-tag-year,
+.budget-line .tag-group {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text-light);
+  font-size: var(--text-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-line .tag-group--out {
+  color: #8a4b00;
+}
+
+.budget-line .infra-project-details {
+  background: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.infra-detail-cost .infra-detail-value,
+.amount-list strong {
+  color: var(--color-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-line .notice h4 {
+  color: var(--color-text);
 }
