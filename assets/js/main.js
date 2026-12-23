@@ -289,9 +289,15 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     var unlockBodyScroll = function () {
+      // The menu takes up room while it folds away. Without this, the browser makes up for it
+      // by scrolling, and the visitor ends up somewhere else on the page.
+      document.body.style.overflowAnchor = 'none';
       document.body.classList.remove('mobile-menu-open');
       document.body.style.top = '';
       window.scrollTo(0, scrollY);
+      setTimeout(function () {
+        document.body.style.overflowAnchor = '';
+      }, 400);
     };
 
     var isAnimating = false;
@@ -312,10 +318,11 @@ document.addEventListener('DOMContentLoaded', () => {
     var openMobileMenu = function () {
       if (isAnimating) return;
       isAnimating = true;
+      // Remember the position first: the open menu makes the header taller and moves the page
+      lockBodyScroll();
       toggleBtn.setAttribute('aria-expanded', 'true');
       nav.classList.add('active');
       toggleBtn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
-      lockBodyScroll();
       setTimeout(function () {
         isAnimating = false;
       }, 320);

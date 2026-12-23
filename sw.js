@@ -5,7 +5,7 @@
  */
 
 // Change this when the site changes. scripts/build_pages.py fills it in.
-var CACHE_VERSION = '99cd05172b';
+var CACHE_VERSION = 'e455aeb074';
 var STATIC_CACHE = 'betterduero-static-' + CACHE_VERSION;
 var RUNTIME_CACHE = 'betterduero-runtime-' + CACHE_VERSION;
 
@@ -23,28 +23,25 @@ var PRECACHE_URLS = [
   'contact/',
   'manifest.webmanifest',
   'data/search.json',
-  'assets/css/style.css',
-  'assets/css/responsive.css',
-  'assets/css/accessibility.css',
-  'assets/css/footer.css',
-  'assets/css/duero.css',
-  'assets/js/translations.js',
-  'assets/js/i18n.js',
-  'assets/js/main.js',
-  'assets/js/info-bar.js',
-  'assets/js/search.js',
-  'assets/js/weather.js',
-  'assets/images/logo/better-duero-logo.svg',
-  'assets/images/logo/better-duero-logo-white.svg',
+  'assets/css/icons.css?v=0e041664',
+  'assets/css/style.css?v=708d1641',
+  'assets/css/responsive.css?v=137d9022',
+  'assets/css/accessibility.css?v=9e571e88',
+  'assets/css/footer.css?v=9d85226c',
+  'assets/css/duero.css?v=d88b602f',
+  'assets/fonts/inter-latin.woff2',
+  'assets/js/translations.js?v=757eb1f7',
+  'assets/js/i18n.js?v=0d06942f',
+  'assets/js/main.js?v=a02ea454',
+  'assets/js/info-bar.js?v=cb2b10be',
+  'assets/js/search.js?v=dd36c1a7',
+  'assets/js/weather.js?v=f296c4b9',
+  'assets/images/logo/mark.svg',
+  'assets/images/logo/mark-white.svg',
   'assets/images/logo/favicon.svg',
 ].map(function (path) {
   return ROOT + path;
 });
-
-// Nice to have offline, but the site must install even when these fail
-var OPTIONAL_URLS = [
-  'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css',
-];
 
 // Max items in runtime cache to prevent unbounded growth
 var RUNTIME_CACHE_LIMIT = 80;
@@ -52,17 +49,38 @@ var RUNTIME_CACHE_LIMIT = 80;
 // Max age for runtime-cached responses (7 days)
 var RUNTIME_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
+/**
+ * Save one of our own files.
+ * no-cache asks the server whether the browser's copy is still current. Without it, an update
+ * could save last month's stylesheet again.
+ * Hosts that redirect offline.html to /offline give a response that browsers refuse to show
+ * as a page, so a redirected one is saved as a plain copy.
+ */
+function save(cache, url) {
+  return fetch(url, { cache: 'no-cache' }).then(function (response) {
+    if (!response.ok) throw new Error(url + ' answered ' + response.status);
+    if (!response.redirected) return cache.put(url, response);
+    return response.blob().then(function (body) {
+      return cache.put(
+        url,
+        new Response(body, { headers: { 'Content-Type': response.headers.get('Content-Type') } })
+      );
+    });
+  });
+}
+
 // ─── Install ────────────────────────────────────────────────────────────────
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches
       .open(STATIC_CACHE)
       .then(function (cache) {
-        OPTIONAL_URLS.forEach(function (url) {
-          cache.add(url).catch(function () {});
-        });
         // All or nothing: if one of our own files is missing, install fails
-        return cache.addAll(PRECACHE_URLS);
+        return Promise.all(
+          PRECACHE_URLS.map(function (url) {
+            return save(cache, url);
+          })
+        );
       })
       .then(function () {
         return self.skipWaiting();
@@ -136,19 +154,20 @@ function isStaticAsset(url) {
 }
 
 /**
- * Determine if a request is for a data/API endpoint
+ * Determine if a request is for one of our data files
  */
 function isDataRequest(url) {
-  return url.pathname.indexOf('/data/') !== -1 || url.hostname !== self.location.hostname;
+  return url.pathname.indexOf('/data/') !== -1;
 }
 
 // ─── Fetch Strategies ───────────────────────────────────────────────────────
 self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
 
-  // Skip non-GET requests and chrome-extension/devtools
+  // Only our own files. Map tiles, weather and exchange rates go straight to the network:
+  // a saved copy would show old numbers as if they were current.
   if (event.request.method !== 'GET') return;
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (url.origin !== self.location.origin) return;
 
   // ── Navigation requests: Network-first with offline fallback ──
   if (event.request.mode === 'navigate') {
@@ -167,7 +186,13 @@ self.addEventListener('fetch', function (event) {
         .catch(function () {
           // Try cached version first, then offline page
           return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
-            return cached || caches.match(OFFLINE_URL);
+            if (cached) return cached;
+            if (url.pathname.slice(-1) === '/') return caches.match(OFFLINE_URL);
+            // /services is saved as /services/, so send the visitor there
+            var folder = url.origin + url.pathname + '/';
+            return caches.match(folder).then(function (page) {
+              return page ? Response.redirect(folder) : caches.match(OFFLINE_URL);
+            });
           });
         })
     );
@@ -199,7 +224,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // ── Data/API requests: Network-first with short cache ──
+  // ── Data files: Network-first with short cache ──
   if (isDataRequest(url)) {
     event.respondWith(
       fetch(event.request)

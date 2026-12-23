@@ -17,16 +17,31 @@ var PRECACHE_URLS = @@PRECACHE@@.map(function (path) {
   return ROOT + path;
 });
 
-// Nice to have offline, but the site must install even when these fail
-var OPTIONAL_URLS = [
-  'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css',
-];
-
 // Max items in runtime cache to prevent unbounded growth
 var RUNTIME_CACHE_LIMIT = 80;
 
 // Max age for runtime-cached responses (7 days)
 var RUNTIME_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * Save one of our own files.
+ * no-cache asks the server whether the browser's copy is still current. Without it, an update
+ * could save last month's stylesheet again.
+ * Hosts that redirect offline.html to /offline give a response that browsers refuse to show
+ * as a page, so a redirected one is saved as a plain copy.
+ */
+function save(cache, url) {
+  return fetch(url, { cache: 'no-cache' }).then(function (response) {
+    if (!response.ok) throw new Error(url + ' answered ' + response.status);
+    if (!response.redirected) return cache.put(url, response);
+    return response.blob().then(function (body) {
+      return cache.put(
+        url,
+        new Response(body, { headers: { 'Content-Type': response.headers.get('Content-Type') } })
+      );
+    });
+  });
+}
 
 // ─── Install ────────────────────────────────────────────────────────────────
 self.addEventListener('install', function (event) {
@@ -34,11 +49,12 @@ self.addEventListener('install', function (event) {
     caches
       .open(STATIC_CACHE)
       .then(function (cache) {
-        OPTIONAL_URLS.forEach(function (url) {
-          cache.add(url).catch(function () {});
-        });
         // All or nothing: if one of our own files is missing, install fails
-        return cache.addAll(PRECACHE_URLS);
+        return Promise.all(
+          PRECACHE_URLS.map(function (url) {
+            return save(cache, url);
+          })
+        );
       })
       .then(function () {
         return self.skipWaiting();
@@ -112,19 +128,20 @@ function isStaticAsset(url) {
 }
 
 /**
- * Determine if a request is for a data/API endpoint
+ * Determine if a request is for one of our data files
  */
 function isDataRequest(url) {
-  return url.pathname.indexOf('/data/') !== -1 || url.hostname !== self.location.hostname;
+  return url.pathname.indexOf('/data/') !== -1;
 }
 
 // ─── Fetch Strategies ───────────────────────────────────────────────────────
 self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
 
-  // Skip non-GET requests and chrome-extension/devtools
+  // Only our own files. Map tiles, weather and exchange rates go straight to the network:
+  // a saved copy would show old numbers as if they were current.
   if (event.request.method !== 'GET') return;
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (url.origin !== self.location.origin) return;
 
   // ── Navigation requests: Network-first with offline fallback ──
   if (event.request.mode === 'navigate') {
@@ -143,7 +160,13 @@ self.addEventListener('fetch', function (event) {
         .catch(function () {
           // Try cached version first, then offline page
           return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
-            return cached || caches.match(OFFLINE_URL);
+            if (cached) return cached;
+            if (url.pathname.slice(-1) === '/') return caches.match(OFFLINE_URL);
+            // /services is saved as /services/, so send the visitor there
+            var folder = url.origin + url.pathname + '/';
+            return caches.match(folder).then(function (page) {
+              return page ? Response.redirect(folder) : caches.match(OFFLINE_URL);
+            });
           });
         })
     );
@@ -175,7 +198,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // ── Data/API requests: Network-first with short cache ──
+  // ── Data files: Network-first with short cache ──
   if (isDataRequest(url)) {
     event.respondWith(
       fetch(event.request)

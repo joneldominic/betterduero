@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en" data-base="../" data-title="mp-title">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map of Duero | Better Duero</title>
+    <meta name="description" content="Schools, halls, health centers, churches and landmarks, as mapped on OpenStreetMap." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Map of Duero | Better Duero" />
+    <meta property="og:description" content="Schools, halls, health centers, churches and landmarks, as mapped on OpenStreetMap." />
+    <meta property="og:locale" content="en_PH" />
+    <meta property="og:site_name" content="Better Duero" />
+    <meta name="theme-color" content="#0032a0" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo/favicon.svg" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/icons.css?v=0e041664" />
+    <link rel="stylesheet" href="../assets/css/style.css?v=708d1641" />
+    <link rel="stylesheet" href="../assets/css/responsive.css?v=137d9022" />
+    <link rel="stylesheet" href="../assets/css/accessibility.css?v=9e571e88" />
+    <link rel="stylesheet" href="../assets/css/footer.css?v=9d85226c" />
+    <link rel="stylesheet" href="../assets/css/duero.css?v=d88b602f" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+
+    <div class="notice-strip" role="region" aria-labelledby="site-notice">
+      <div class="container">
+        <span id="site-notice" data-i18n="notice-text">Community-run site. Not an official government website.</span>
+        <a href="https://duerobohol.gov.ph/" target="_blank" rel="noopener noreferrer"><span data-i18n="notice-link">Official municipal website</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+      </div>
+    </div>
+
+    <div class="hotline-bar" role="region" aria-label="Emergency numbers" data-i18n-aria="aria-hotlines">
+      <div class="container">
+        <div class="hotline-inner">
+          <div class="hotline-items">
+            <a href="tel:911" class="hotline-item"><i class="bi bi-telephone-fill" aria-hidden="true"></i> <span><span data-i18n="hot-emergency">Emergency</span>: 911</span></a>
+            <a href="tel:09985986419" class="hotline-item"><i class="bi bi-shield-fill" aria-hidden="true"></i> <span><span data-i18n="hot-police">Police</span>: 0998-598-6419</span></a>
+            <a href="tel:09082048283" class="hotline-item"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> <span>MDRRMO: 0908-204-8283</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo-container">
+          <a href="../" class="brand" aria-label="Better Duero"><img src="../assets/images/logo/mark.svg" alt="" class="logo-img" width="45" height="49" /><span class="brand-name" aria-hidden="true"><span>Better</span><span>Duero <span class="brand-prov">Bohol</span></span></span></a>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="aria-main-nav">
+          <ul>
+            <li><a href="../" data-i18n="nav-home">Home</a></li>
+            <li class="has-dropdown"><a href="../services/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-services">Services</a><ul class="dropdown-menu"><li><a href="../services/" data-i18n="home-services-all">All services</a></li><li><a href="../services/business/" data-i18n="nav-business">Business</a></li><li><a href="../services/tax-payments/" data-i18n="nav-tax">Tax payments</a></li><li><a href="../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li></ul></li>
+            <li class="has-dropdown"><a href="../government/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-government">Government</a><ul class="dropdown-menu"><li><a href="../government/" data-i18n="nav-officials">Officials</a></li><li><a href="../government/barangays/" data-i18n="nav-barangays">Barangays</a></li><li><a href="../legislative/" data-i18n="nav-legislative">Ordinances and resolutions</a></li></ul></li>
+            <li><a href="../statistics/" data-i18n="nav-statistics">Statistics</a></li>
+            <li><a href="../budget/" data-i18n="nav-budget">Budget</a></li>
+            <li class="has-dropdown"><a href="../places/" class="active" aria-haspopup="true" aria-expanded="false" data-i18n="nav-places">Places</a><ul class="dropdown-menu"><li><a href="../places/" data-i18n="pl-title">Places and fiesta</a></li><li><a href="../map/" data-i18n="mp-title">Map of Duero</a></li></ul></li>
+            <li><a href="../contact/" data-i18n="nav-contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-selector" role="group" aria-label="Choose a language" data-i18n-aria="aria-language">
+              <button type="button" class="btn btn-secondary btn-sm lang-btn" data-lang="en" lang="en" aria-label="English">EN</button>
+              <button type="button" class="btn btn-secondary btn-sm lang-btn" data-lang="fil" lang="fil" aria-label="Filipino">FIL</button>
+              <button type="button" class="btn btn-secondary btn-sm lang-btn" data-lang="ceb" lang="ceb" aria-label="Cebuano">CEB</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="info-bar" role="complementary" aria-label="Exchange rate, weather and time" data-i18n-aria="aria-info-bar">
+      <div class="container">
+        <div class="info-bar-inner">
+          <div class="info-bar-item info-bar-rates"><i class="bi bi-currency-exchange" aria-hidden="true"></i>
+            <span class="rate-rotator"><span class="rate-display">1 USD = ₱ --</span></span></div>
+          <div class="info-bar-item info-bar-weather"><i class="bi bi-thermometer-half" aria-hidden="true"></i>
+            <span class="weather-location">Duero</span> <span class="weather-temp">--°C</span></div>
+          <div class="info-bar-item info-bar-datetime"><i class="bi bi-calendar3" aria-hidden="true"></i>
+            <span class="date-value">--- --, ----</span>
+            <span class="datetime-separator" aria-hidden="true">•</span>
+            <i class="bi bi-clock" aria-hidden="true"></i> <span class="time-value">--:-- --</span> <span class="time-label">PHT</span></div>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content" tabindex="-1">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria="aria-breadcrumb">
+          <a href="../" data-i18n="nav-home">Home</a><span aria-hidden="true">/</span><a href="../places/" data-i18n="nav-places">Places</a><span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="mp-title">Map of Duero</span>
+        </nav>
+      </div>
+      <section class="page-header">
+        <div class="container">
+          <div class="page-header-content">
+            <h1 data-i18n="mp-h1">Map of Duero</h1>
+            <p class="page-header-desc" data-i18n="mp-desc">Schools, halls, health centers, churches and landmarks, as mapped on OpenStreetMap.</p>
+          </div>
+        </div>
+      </section>
+    <section class="section">
+      <div class="container">
+
+        <div class="banner" role="note">
+        <div><p><strong data-i18n="mp-unchecked">Not checked.</strong> <span data-i18n="mp-about">Volunteers add these places to OpenStreetMap. A place can be missing, in the wrong spot or spelled differently, and names are shown as they were entered. Nobody from the municipality has checked them.</span></p></div>
+      </div>
+        <div class="explorer">
+          <div class="explorer-panel">
+            <div class="explorer-tools" hidden>
+              <label class="explorer-search"><span data-i18n="mp-search">Search places</span>
+                <input type="search" name="mp-q" autocomplete="off" aria-label="Search places" data-i18n-aria="mp-search" /></label>
+              <fieldset class="explorer-cats"><legend data-i18n="mp-groups">Show</legend><label><input type="checkbox" name="mp-cat" value="gov" checked /><span class="place-dot" style="background: #0032a0" aria-hidden="true"></span><span data-i18n="pc-gov">Town offices and safety</span> <span class="place-count">(11)</span></label><label><input type="checkbox" name="mp-cat" value="barangay" checked /><span class="place-dot" style="background: #0e7490" aria-hidden="true"></span><span data-i18n="pc-barangay">Barangay halls</span> <span class="place-count">(26)</span></label><label><input type="checkbox" name="mp-cat" value="health" checked /><span class="place-dot" style="background: #15803d" aria-hidden="true"></span><span data-i18n="pc-health">Health</span> <span class="place-count">(7)</span></label><label><input type="checkbox" name="mp-cat" value="school" checked /><span class="place-dot" style="background: #b45309" aria-hidden="true"></span><span data-i18n="pc-school">Schools and day care</span> <span class="place-count">(39)</span></label><label><input type="checkbox" name="mp-cat" value="church" checked /><span class="place-dot" style="background: #7c3aed" aria-hidden="true"></span><span data-i18n="pc-church">Churches and chapels</span> <span class="place-count">(22)</span></label><label><input type="checkbox" name="mp-cat" value="landmark" checked /><span class="place-dot" style="background: #be123c" aria-hidden="true"></span><span data-i18n="pc-landmark">Landmarks and transport</span> <span class="place-count">(14)</span></label></fieldset>
+              <p class="explorer-shown" aria-live="polite"><span class="explorer-n">119</span> <span data-i18n="mp-shown">places shown</span>
+                <button type="button" class="explorer-all"><span data-i18n="mp-all">Show all of Duero</span></button></p>
+            </div>
+            <div class="explorer-list">
+          <section class="place-group" data-cat="gov" data-color="#0032a0">
+            <h2><span class="place-dot" style="background: #0032a0" aria-hidden="true"></span><span data-i18n="pc-gov">Town offices and safety</span> <span class="place-count">(11)</span></h2>
+            <ul class="place-items">
+            <li class="place-item" data-lat="9.712063" data-lng="124.39785">
+              <h3 lang="en">Barangay San Pedro Prison Post</h3>
+              <p class="place-meta"><span data-i18n="k-jail">Jail or detention post</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730124148" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.712063,124.39785" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.693581" data-lng="124.399611">
+              <h3 lang="en">BNC Office</h3>
+              <p class="place-meta"><span data-i18n="k-gov-office">Government office</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730445900" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.693581,124.399611" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708273" data-lng="124.405789">
+              <h3 lang="en">Commission on Elections</h3>
+              <p class="place-meta"><span data-i18n="k-gov-office">Government office</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6648587226" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708273,124.405789" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.713321" data-lng="124.394173">
+              <h3 lang="en">Department of Environment and Natural Resources</h3>
+              <p class="place-meta"><span data-i18n="k-gov-office">Government office</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730092167" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.713321,124.394173" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.709108" data-lng="124.403717">
+              <h3 lang="en">Duero Agricultural Office</h3>
+              <p class="place-meta"><span data-i18n="k-gov-office">Government office</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/707506496" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.709108,124.403717" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708831" data-lng="124.404318">
+              <h3 lang="en">Duero Fire Station</h3>
+              <p class="place-meta"><span data-i18n="k-fire">Fire station</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/1302964786" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708831,124.404318" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708722" data-lng="124.40425">
+              <h3 lang="en">Duero Municipal Nutrition Office</h3>
+              <p class="place-meta"><span data-i18n="k-gov-office">Government office</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/707506497" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708722,124.40425" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.710184" data-lng="124.405519">
+              <h3 lang="en">Duero Municipal Police Station</h3>
+              <p class="place-meta"><span data-i18n="k-police">Police station</span> &middot; <a href="../government/barangays/san-antonio/">Barangay San Antonio</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/707506492" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.710184,124.405519" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708781" data-lng="124.405572">
+              <h3 lang="en">Municipality of Duero</h3>
+              <p class="place-meta"><span data-i18n="k-townhall">Municipal hall</span> &middot; <a href="../government/barangays/san-antonio/">Barangay San Antonio</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/332493960" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708781,124.405572" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.720284" data-lng="124.383393">
+              <h3 data-i18n="k-gov-office">Government office</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-gov-office">Government office</span> &middot; <a href="../government/barangays/angilan/">Barangay Angilan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727629146" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.720284,124.383393" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.716185" data-lng="124.389153">
+              <h3 data-i18n="k-gov-office">Government office</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-gov-office">Government office</span> &middot; <a href="../government/barangays/angilan/">Barangay Angilan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727646886" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.716185,124.389153" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            </ul>
+          </section>
+          <section class="place-group" data-cat="barangay" data-color="#0e7490">
+            <h2><span class="place-dot" style="background: #0e7490" aria-hidden="true"></span><span data-i18n="pc-barangay">Barangay halls</span> <span class="place-count">(26)</span></h2>
+            <ul class="place-items">
+            <li class="place-item" data-lat="9.682683" data-lng="124.400061">
+              <h3 lang="en">Alejawan Barangay Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/alejawan/">Barangay Alejawan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727628422" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.682683,124.400061" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.745819" data-lng="124.357469">
+              <h3 lang="en">Bangwalog Multi-Purpose Hall</h3>
+              <p class="place-meta"><span data-i18n="k-community">Multi-purpose hall</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721794630" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.745819,124.357469" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.757353" data-lng="124.386928">
+              <h3 lang="en">Barangay Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/imelda/">Barangay Imelda</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727979988" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.757353,124.386928" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.703059" data-lng="124.376282">
+              <h3 lang="en">Cansuhay Multi Purpose Hall</h3>
+              <p class="place-meta"><span data-i18n="k-community">Multi-purpose hall</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726600149" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.703059,124.376282" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.744071" data-lng="124.412436">
+              <h3 lang="en">Danao Multi-Purpose Building(Barangay Stage)</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/danao/">Barangay Danao</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/338721585" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.744071,124.412436" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.732818" data-lng="124.413041">
+              <h3 lang="en">Duay Barangay Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/duay/">Barangay Duay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730089690" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.732818,124.413041" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.72247" data-lng="124.428901">
+              <h3 lang="en">Guinsularan Multi-Purpose Hall</h3>
+              <p class="place-meta"><span data-i18n="k-community">Multi-purpose hall</span> &middot; <a href="../government/barangays/guinsularan/">Barangay Guinsularan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726998057" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.72247,124.428901" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.713533" data-lng="124.413041">
+              <h3 lang="en">Itum Multi-Purpose Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/itum/">Barangay Itum</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726997984" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.713533,124.413041" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.742006" data-lng="124.424078">
+              <h3 lang="en">Lobogon Multi Purpose Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/lobogon/">Barangay Lobogon</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726998118" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.742006,124.424078" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695753" data-lng="124.400914">
+              <h3 lang="en">Madua Norte Multi-Purpose Building</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727944276" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695753,124.400914" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695598" data-lng="124.402347">
+              <h3 lang="en">Madua Norte Purok 1</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727958134" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695598,124.402347" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695637" data-lng="124.401396">
+              <h3 lang="en">Madua Norte Purok 2</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727963384" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695637,124.401396" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.69626" data-lng="124.400893">
+              <h3 lang="en">Madua Norte Purok 3</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727967728" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.69626,124.400893" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.693674" data-lng="124.399469">
+              <h3 lang="en">Madua Sur Multi-purpose Building</h3>
+              <p class="place-meta"><span data-i18n="k-community">Multi-purpose hall</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730420870" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.693674,124.399469" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.687905" data-lng="124.38638">
+              <h3 lang="en">Mambool Barangay Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/mambool/">Barangay Mambool</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726600145" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.687905,124.38638" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.732257" data-lng="124.403749">
+              <h3 lang="en">Payao Multi-purpose Building</h3>
+              <p class="place-meta"><span data-i18n="k-community">Multi-purpose hall</span> &middot; <a href="../government/barangays/payao/">Barangay Payao</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730092205" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.732257,124.403749" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695231" data-lng="124.38816">
+              <h3 lang="en">San Isidro Barangay Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/san-isidro/">Barangay San Isidro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726600147" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695231,124.38816" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.706834" data-lng="124.40396">
+              <h3 lang="en">San Pedro Barangay Multipurpose Hall</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/708409118" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.706834,124.40396" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695756" data-lng="124.400947">
+              <h3 lang="en">Sangguniang Kabataan ng Madua Norte</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/12535548524" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695756,124.400947" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695739" data-lng="124.400952">
+              <h3 lang="en">Sangguniang Pambarangay ng Madua Norte</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/12535548525" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695739,124.400952" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.744254" data-lng="124.41254">
+              <h3 lang="en">SK Office/Tanod Outpost(BAPA Office)</h3>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/danao/">Barangay Danao</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727626072" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.744254,124.41254" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.760817" data-lng="124.354003">
+              <h3 lang="en">Taytay Multi-Purpose Hall</h3>
+              <p class="place-meta"><span data-i18n="k-community">Multi-purpose hall</span> &middot; <a href="../government/barangays/taytay/">Barangay Taytay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721529276" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.760817,124.354003" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.727313" data-lng="124.388428">
+              <h3 data-i18n="k-brgy-hall">Barangay hall or office</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/anibongan/">Barangay Anibongan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/342218435" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.727313,124.388428" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.720201" data-lng="124.38325">
+              <h3 data-i18n="k-brgy-hall">Barangay hall or office</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/angilan/">Barangay Angilan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727628566" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.720201,124.38325" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.720351" data-lng="124.383428">
+              <h3 data-i18n="k-brgy-hall">Barangay hall or office</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-brgy-hall">Barangay hall or office</span> &middot; <a href="../government/barangays/angilan/">Barangay Angilan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727653599" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.720351,124.383428" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.688281" data-lng="124.386185">
+              <h3 data-i18n="k-social">Social services</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-social">Social services</span> &middot; <a href="../government/barangays/mambool/">Barangay Mambool</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727943527" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.688281,124.386185" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            </ul>
+          </section>
+          <section class="place-group" data-cat="health" data-color="#15803d">
+            <h2><span class="place-dot" style="background: #15803d" aria-hidden="true"></span><span data-i18n="pc-health">Health</span> <span class="place-count">(7)</span></h2>
+            <ul class="place-items">
+            <li class="place-item" data-lat="9.745844" data-lng="124.357566">
+              <h3 lang="en">Bangwalog Health Center</h3>
+              <p class="place-meta"><span data-i18n="k-health">Health center</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721794631" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.745844,124.357566" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.722162" data-lng="124.428893">
+              <h3 lang="en">Guinsularan Barangay Health Station</h3>
+              <p class="place-meta"><span data-i18n="k-health-post">Barangay health station</span> &middot; <a href="../government/barangays/guinsularan/">Barangay Guinsularan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727944096" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.722162,124.428893" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.693736" data-lng="124.399602">
+              <h3 lang="en">Madua Sur Barangay Health Station</h3>
+              <p class="place-meta"><span data-i18n="k-health-post">Barangay health station</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730112335" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.693736,124.399602" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.704555" data-lng="124.405497">
+              <h3 lang="en">Palaca Dental Clinic</h3>
+              <p class="place-meta"><span data-i18n="k-dentist">Dental clinic</span> &middot; <a href="../government/barangays/mawi/">Barangay Mawi</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6839796936" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.704555,124.405497" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.73289" data-lng="124.402896">
+              <h3 lang="en">Payao Health Center</h3>
+              <p class="place-meta"><span data-i18n="k-health">Health center</span> &middot; <a href="../government/barangays/payao/">Barangay Payao</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730063874" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.73289,124.402896" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.760714" data-lng="124.354501">
+              <h3 lang="en">Taytay Barangay Health Center</h3>
+              <p class="place-meta"><span data-i18n="k-health">Health center</span> &middot; <a href="../government/barangays/taytay/">Barangay Taytay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721529212" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.760714,124.354501" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.718811" data-lng="124.422574">
+              <h3 data-i18n="k-clinic">Clinic</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-clinic">Clinic</span> &middot; <a href="../government/barangays/langkis/">Barangay Langkis</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726594818" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.718811,124.422574" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            </ul>
+          </section>
+          <section class="place-group" data-cat="school" data-color="#b45309">
+            <h2><span class="place-dot" style="background: #b45309" aria-hidden="true"></span><span data-i18n="pc-school">Schools and day care</span> <span class="place-count">(39)</span></h2>
+            <ul class="place-items">
+            <li class="place-item" data-lat="9.687444" data-lng="124.400063">
+              <h3 lang="en">Alejawan Primary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/alejawan/">Barangay Alejawan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727649387" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.687444,124.400063" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.720462" data-lng="124.385618">
+              <h3 lang="en">Angilan Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/angilan/">Barangay Angilan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727629771" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.720462,124.385618" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.72757" data-lng="124.389081">
+              <h3 lang="en">Anibongan Primary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/anibongan/">Barangay Anibongan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/756403164" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.72757,124.389081" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708301" data-lng="124.405825">
+              <h3 lang="en">Approtech Building</h3>
+              <p class="place-meta"><span data-i18n="k-library">Library or learning center</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/332493965" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708301,124.405825" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.745701" data-lng="124.357532">
+              <h3 lang="en">Badbad Day Care Center</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721794629" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.745701,124.357532" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.745562" data-lng="124.357126">
+              <h3 lang="en">Bangwalog Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/734361235" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.745562,124.357126" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.74495" data-lng="124.357153">
+              <h3 lang="en">Bangwalog High School – Annex</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/734361234" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.74495,124.357153" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.731225" data-lng="124.424048">
+              <h3 lang="en">Buayahan Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/langkis/">Barangay Langkis</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/812409349" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.731225,124.424048" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.703807" data-lng="124.377369">
+              <h3 lang="en">Cansuhay Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/756403159" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.703807,124.377369" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.745264" data-lng="124.412108">
+              <h3 lang="en">Danao Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/danao/">Barangay Danao</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727637823" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.745264,124.412108" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.719997" data-lng="124.38292">
+              <h3 lang="en">Day Care Center</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/angilan/">Barangay Angilan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727629237" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.719997,124.38292" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.732929" data-lng="124.413117">
+              <h3 lang="en">Duay Day Care Center</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/duay/">Barangay Duay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730086255" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.732929,124.413117" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.732809" data-lng="124.412454">
+              <h3 lang="en">Duay Primary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/duay/">Barangay Duay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730083467" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.732809,124.412454" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.707575" data-lng="124.405937">
+              <h3 lang="en">Duero Central Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/654191355" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.707575,124.405937" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695212" data-lng="124.390642">
+              <h3 lang="en">Duero National High School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/san-isidro/">Barangay San Isidro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730122132" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695212,124.390642" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.760652" data-lng="124.353789">
+              <h3 lang="en">Eskaya School Building</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/taytay/">Barangay Taytay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721529277" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.760652,124.353789" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.757107" data-lng="124.387002">
+              <h3 lang="en">Guba Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/imelda/">Barangay Imelda</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/802393923" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.757107,124.387002" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.7232" data-lng="124.432069">
+              <h3 lang="en">Guinsularan Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/guinsularan/">Barangay Guinsularan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727945249" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.7232,124.432069" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.722454" data-lng="124.432651">
+              <h3 lang="en">Guinsularan National High School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/guinsularan/">Barangay Guinsularan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/relation/19013842" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.722454,124.432651" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.75731" data-lng="124.386758">
+              <h3 lang="en">imelda Day Care</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/imelda/">Barangay Imelda</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727980156" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.75731,124.386758" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.70828" data-lng="124.405286">
+              <h3 lang="en">Immaculate Academy</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/708410947" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.70828,124.405286" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.725074" data-lng="124.410232">
+              <h3 lang="en">Itum Primary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/itum/">Barangay Itum</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/812408097" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.725074,124.410232" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.720384" data-lng="124.422211">
+              <h3 lang="en">Langkis Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/langkis/">Barangay Langkis</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727968619" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.720384,124.422211" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.718714" data-lng="124.422093">
+              <h3 lang="en">Langkis Multi-Purpose Building/Cover Court/ Day Care Center</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/langkis/">Barangay Langkis</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/726594819" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.718714,124.422093" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.74255" data-lng="124.423816">
+              <h3 lang="en">Lobogon Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/lobogon/">Barangay Lobogon</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727944362" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.74255,124.423816" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.694753" data-lng="124.402566">
+              <h3 lang="en">Madua Norte Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727944532" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.694753,124.402566" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.693634" data-lng="124.399481">
+              <h3 lang="en">Madua Sur Day Care Center</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/12535492079" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.693634,124.399481" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.691208" data-lng="124.398863">
+              <h3 lang="en">Madua Sur Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730441573" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.691208,124.398863" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.689572" data-lng="124.385304">
+              <h3 lang="en">Mambool Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/mambool/">Barangay Mambool</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727964655" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.689572,124.385304" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.745389" data-lng="124.393079">
+              <h3 lang="en">Pangpang day care</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/imelda/">Barangay Imelda</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727946893" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.745389,124.393079" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.732148" data-lng="124.403008">
+              <h3 lang="en">Payao Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/payao/">Barangay Payao</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730092381" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.732148,124.403008" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.697258" data-lng="124.38547">
+              <h3 lang="en">San Isidro Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/san-isidro/">Barangay San Isidro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730116149" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.697258,124.38547" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.711165" data-lng="124.394002">
+              <h3 lang="en">San Pedro Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730124143" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.711165,124.394002" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.761523" data-lng="124.354493">
+              <h3 lang="en">Taytay Elementary School</h3>
+              <p class="place-meta"><span data-i18n="k-school">School</span> &middot; <a href="../government/barangays/taytay/">Barangay Taytay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/800952489" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.761523,124.354493" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.737551" data-lng="124.406903">
+              <h3 lang="en">Wangonhan Day Care Center</h3>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/duay/">Barangay Duay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/339802311" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.737551,124.406903" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.730192" data-lng="124.417808">
+              <h3 data-i18n="k-daycare">Day care center</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/langkis/">Barangay Langkis</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6822082258" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.730192,124.417808" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695728" data-lng="124.400901">
+              <h3 data-i18n="k-kinder">Kindergarten</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-kinder">Kindergarten</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/7065041903" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695728,124.400901" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.727252" data-lng="124.388176">
+              <h3 data-i18n="k-daycare">Day care center</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/anibongan/">Barangay Anibongan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/342218411" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.727252,124.388176" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.687071" data-lng="124.387124">
+              <h3 data-i18n="k-daycare">Day care center</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-daycare">Day care center</span> &middot; <a href="../government/barangays/mambool/">Barangay Mambool</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727942841" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.687071,124.387124" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            </ul>
+          </section>
+          <section class="place-group" data-cat="church" data-color="#7c3aed">
+            <h2><span class="place-dot" style="background: #7c3aed" aria-hidden="true"></span><span data-i18n="pc-church">Churches and chapels</span> <span class="place-count">(22)</span></h2>
+            <ul class="place-items">
+            <li class="place-item" data-lat="9.708882" data-lng="124.405139">
+              <h3 lang="en">Berhin sa De la Paz</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/san-antonio/">Barangay San Antonio</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730092144" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708882,124.405139" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.730362" data-lng="124.411529">
+              <h3 lang="en">Birhen sa Barangay</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/itum/">Barangay Itum</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730058061" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.730362,124.411529" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.703115" data-lng="124.404882">
+              <h3 lang="en">christian baptist church</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/mawi/">Barangay Mawi</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730060474" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.703115,124.404882" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.707892" data-lng="124.404741">
+              <h3 lang="en">Immaculate Conception Church</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/312699599" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.707892,124.404741" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.701671" data-lng="124.377341">
+              <h3 lang="en">inahan sa kanunayng panabang chapel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727630709" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.701671,124.377341" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695331" data-lng="124.401107">
+              <h3 lang="en">Jesus Is Lord Church</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6821852195" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695331,124.401107" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.705414" data-lng="124.405688">
+              <h3 lang="en">Kingdom Hall of Jehovah&#x27;s Witnesses</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/4704932689" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.705414,124.405688" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.746659" data-lng="124.358004">
+              <h3 lang="en">Kingdom Hall of Jehovah&#x27;s Witnesses</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6741806788" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.746659,124.358004" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.736072" data-lng="124.42045">
+              <h3 lang="en">La Roca chapel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/lobogon/">Barangay Lobogon</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727956959" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.736072,124.42045" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.709283" data-lng="124.391742">
+              <h3 lang="en">Mahayag Chapel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730113398" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.709283,124.391742" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.702931" data-lng="124.375068">
+              <h3 lang="en">San Isidro Chapel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727632013" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.702931,124.375068" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.724889" data-lng="124.410125">
+              <h3 lang="en">San Isidro Chappel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/itum/">Barangay Itum</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727944700" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.724889,124.410125" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.705201" data-lng="124.383722">
+              <h3 lang="en">San Isidro Labrador Chapel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727638936" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.705201,124.383722" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.687777" data-lng="124.386403">
+              <h3 lang="en">Santa Cruz</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/mambool/">Barangay Mambool</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727943358" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.687777,124.386403" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.719846" data-lng="124.382936">
+              <h3 lang="en">Santa Cruz Chapel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/angilan/">Barangay Angilan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727629381" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.719846,124.382936" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.693026" data-lng="124.399795">
+              <h3 lang="en">Santa Cruz Chapel</h3>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730448109" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.693026,124.399795" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708177" data-lng="124.404556">
+              <h3 data-i18n="k-church">Church or chapel</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/708410265" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708177,124.404556" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.745852" data-lng="124.357019">
+              <h3 data-i18n="k-church">Church or chapel</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721794792" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.745852,124.357019" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.746114" data-lng="124.35728">
+              <h3 data-i18n="k-church">Church or chapel</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/bangwalog/">Barangay Bangwalog</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/721794799" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.746114,124.35728" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.703429" data-lng="124.373789">
+              <h3 data-i18n="k-church">Church or chapel</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727632298" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.703429,124.373789" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.692721" data-lng="124.400972">
+              <h3 data-i18n="k-church">Church or chapel</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730092421" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.692721,124.400972" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.691436" data-lng="124.400166">
+              <h3 data-i18n="k-church">Church or chapel</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-church">Church or chapel</span> &middot; <a href="../government/barangays/madua-sur/">Barangay Madua Sur</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730094199" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.691436,124.400166" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            </ul>
+          </section>
+          <section class="place-group" data-cat="landmark" data-color="#be123c">
+            <h2><span class="place-dot" style="background: #be123c" aria-hidden="true"></span><span data-i18n="pc-landmark">Landmarks and transport</span> <span class="place-count">(14)</span></h2>
+            <ul class="place-items">
+            <li class="place-item" data-lat="9.708417" data-lng="124.4065">
+              <h3 lang="en">Abueva&#x27;s Tomb</h3>
+              <p class="place-meta"><span data-i18n="k-historic">Historic site</span> &middot; <a href="../government/barangays/san-antonio/">Barangay San Antonio</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6648587264" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708417,124.4065" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.722048" data-lng="124.367594">
+              <h3 lang="en">Bangwalog Cliff Viewpoint</h3>
+              <p class="place-meta"><span data-i18n="k-viewpoint">Viewpoint</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/1758054119" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.722048,124.367594" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.70834" data-lng="124.405853">
+              <h3 lang="en">Bohol Abuev&#x27;s Art Collection Gallery</h3>
+              <p class="place-meta"><span data-i18n="k-attraction">Attraction</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6648587228" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.70834,124.405853" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.722168" data-lng="124.367447">
+              <h3 lang="en">Camp Verde</h3>
+              <p class="place-meta"><span data-i18n="k-historic">Historic site</span> &middot; <a href="../government/barangays/cansuhay/">Barangay Cansuhay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/1758054115" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.722168,124.367447" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708235" data-lng="124.406385">
+              <h3 lang="en">Duero Gymnasium</h3>
+              <p class="place-meta"><span data-i18n="k-park">Park or sports venue</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/332493963" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708235,124.406385" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.710117" data-lng="124.406107">
+              <h3 lang="en">Duero Public Market</h3>
+              <p class="place-meta"><span data-i18n="k-market">Public market</span> &middot; <a href="../government/barangays/san-antonio/">Barangay San Antonio</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/732867314" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.710117,124.406107" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.682839" data-lng="124.400388">
+              <h3 lang="en">habal-habal</h3>
+              <p class="place-meta"><span data-i18n="k-terminal">Terminal</span> &middot; <a href="../government/barangays/alejawan/">Barangay Alejawan</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727645370" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.682839,124.400388" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.710046" data-lng="124.406546">
+              <h3 lang="en">Habal-Habal Terminal</h3>
+              <p class="place-meta"><span data-i18n="k-terminal">Terminal</span> &middot; <a href="../government/barangays/san-antonio/">Barangay San Antonio</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/707510810" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.710046,124.406546" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.743681" data-lng="124.412464">
+              <h3 lang="en">Habal-Habal Terminal</h3>
+              <p class="place-meta"><span data-i18n="k-terminal">Terminal</span> &middot; <a href="../government/barangays/danao/">Barangay Danao</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/727632315" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.743681,124.412464" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.705149" data-lng="124.401503">
+              <h3 lang="en">lord of pardon hills</h3>
+              <p class="place-meta"><span data-i18n="k-attraction">Attraction</span> &middot; <a href="../government/barangays/san-pedro/">Barangay San Pedro</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6839197774" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.705149,124.401503" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.760502" data-lng="124.353709">
+              <h3 lang="en">Mariano Datahan Monument</h3>
+              <p class="place-meta"><span data-i18n="k-historic">Historic site</span> &middot; <a href="../government/barangays/taytay/">Barangay Taytay</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/730129033" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.760502,124.353709" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.756667" data-lng="124.395833">
+              <h3 lang="en">Sagungan Mountain</h3>
+              <p class="place-meta"><span data-i18n="k-peak">Mountain</span> &middot; <a href="../government/barangays/imelda/">Barangay Imelda</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/332020545" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.756667,124.395833" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.695165" data-lng="124.401027">
+              <h3 data-i18n="k-terminal">Terminal</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-terminal">Terminal</span> &middot; <a href="../government/barangays/madua-norte/">Barangay Madua Norte</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/node/6821861436" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.695165,124.401027" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            <li class="place-item" data-lat="9.708515" data-lng="124.406028">
+              <h3 data-i18n="k-park">Park or sports venue</h3><p class="place-noname" data-i18n="mp-noname">No name on OpenStreetMap yet</p>
+              <p class="place-meta"><span data-i18n="k-park">Park or sports venue</span> &middot; <a href="../government/barangays/san-antonio/">Barangay San Antonio</a></p>
+              <p class="place-links"><a href="https://www.openstreetmap.org/way/707506485" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-osm">OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a> | <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.708515,124.406028" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-directions">Directions</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
+                <button type="button" class="place-show" hidden><span data-i18n="mp-show">Show on map</span></button></p>
+            </li>
+            </ul>
+          </section>
+              <p class="explorer-empty" data-i18n="mp-none">No place matches. Try another word or turn on more groups.</p>
+            </div>
+          </div>
+          <div class="explorer-side">
+            <div id="places-map" class="barangay-map explorer-map" role="region" aria-label="Map of public places in Duero" data-i18n-aria="mp-map" hidden><p data-i18n="map-off">The map needs an internet connection.</p></div>
+          </div>
+        </div>
+        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="source">Source:</span> <span class="source-item source-item--short"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
+        <p class="data-source"><span data-i18n="mp-license">Map data © OpenStreetMap contributors, under the Open Database License.</span> <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer"><span data-i18n="mp-fix">Add or fix a place on OpenStreetMap</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></p>
+      </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main-new">
+          <div class="footer-brand">
+            <p class="brand brand--footer footer-logo" aria-label="Better Duero" role="img"><img src="../assets/images/logo/mark-white.svg" alt="" class="logo-img" width="45" height="49" loading="lazy" /><span class="brand-name" aria-hidden="true"><span>Better</span><span>Duero <span class="brand-prov">Bohol</span></span></span></p>
+            <p class="footer-tagline" data-i18n="footer-tagline">Public information about Duero, Bohol, gathered in one place by volunteers.</p>
+            <p class="footer-note" data-i18n="footer-disclaimer">Not an official government website. Please confirm with the municipal hall before you act on anything here.</p>
+          </div>
+          <div class="footer-column">
+            <h2 data-i18n="footer-quick">Quick links</h2>
+            <ul class="footer-links-new"><li><a href="../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li><li><a href="../news/" data-i18n="nw-title">News and updates</a></li><li><a href="../services/" data-i18n="nav-services">Services</a></li><li><a href="../budget/" data-i18n="nav-budget">Budget</a></li><li><a href="../faq/" data-i18n="footer-faq">Questions and answers</a></li><li><a href="../sitemap/" data-i18n="footer-sitemap">Site map</a></li></ul>
+          </div>
+          <div class="footer-column">
+            <h2 data-i18n="footer-resources">Resources</h2>
+            <ul class="footer-links-new"><li><a href="https://duerobohol.gov.ph/" target="_blank" rel="noopener noreferrer"><span data-i18n="notice-link">Official municipal website</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></li><li><a href="https://bohol.gov.ph/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-province">Provincial Government of Bohol</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></li><li><a href="https://www.foi.gov.ph/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-foi">Freedom of Information (FOI)</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></li><li><a href="https://data.gov.ph/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-opendata">Open Data Philippines</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></li><li><a href="https://bettergov.ph/" target="_blank" rel="noopener noreferrer">BetterGov.ph<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></li></ul>
+          </div>
+          <div class="footer-column">
+            <h2 data-i18n="footer-project">About this site</h2>
+            <ul class="footer-links-new"><li><a href="../data-sources/" data-i18n="footer-sources">Data sources and open items</a></li><li><a href="../privacy/" data-i18n="footer-privacy">Privacy</a></li><li><a href="../terms/" data-i18n="footer-terms">Terms of use</a></li><li><a href="../accessibility/" data-i18n="footer-accessibility">Accessibility</a></li><li><a href="https://github.com/joneldominic/betterduero" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-code">Source code on GitHub</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></li><li><a href="https://github.com/joneldominic/betterduero/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-report">Report a mistake</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></li></ul>
+          </div>
+        </div>
+        <div class="footer-bottom-new">
+          <div class="footer-copyright">
+            <span class="footer-copyright-license">&copy; 2026 Better Duero. MIT | CC BY 4.0</span>
+            <span class="footer-copyright-text"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-rates">Rates by Exchange Rate API</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
+            <span class="footer-copyright-text"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-weather">Weather by Open-Meteo</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
+            <span class="footer-version"><i class="bi bi-boxes" aria-hidden="true"></i> v0.1.0</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="../assets/js/translations.js?v=757eb1f7"></script>
+    <script defer src="../assets/js/i18n.js?v=0d06942f"></script>
+    <script defer src="../assets/js/main.js?v=a02ea454"></script>
+    <script defer src="../assets/js/info-bar.js?v=cb2b10be"></script>
+    <script defer src="../assets/js/places-map.js?v=72c312d7"></script>
+  </body>
+</html>

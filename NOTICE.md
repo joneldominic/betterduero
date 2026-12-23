@@ -22,16 +22,33 @@ Better Solano and its contributors do not endorse this site.
 
 ## Data
 
+- Public works contracts: DPWH contract list, downloaded and published by [BetterGov.ph](https://budget.bettergov.ph/docs).
+- Competitiveness ranking: [DTI](https://cmci.dti.gov.ph/).
 - National budget lines: [BetterGov.ph](https://budget.bettergov.ph/), CC BY 4.0. Grouped and flagged here.
 - Barangay boundaries: NAMRIA and the Philippine Statistics Authority, prepared by James Faeldon in
   [philippines-psgc-shapefiles](https://github.com/faeldon/philippines-psgc-shapefiles) (MIT; source data CC BY-IGO).
   Simplified here.
 - Other facts: see the source beside each one, and `data-sources/`.
 
+## Included in this repository
+
+- [Bootstrap Icons](https://icons.getbootstrap.com/) 1.11.1, Copyright (c) 2019-2023 The Bootstrap Authors, MIT.
+  Only the icons the site uses, in `assets/css/icons.css`.
+- [Inter](https://rsms.me/inter/), Copyright 2020 The Inter Project Authors, SIL Open Font License 1.1.
+  The Latin file from Google Fonts. License text: `assets/fonts/inter-OFL.txt`.
+
+## Photos
+
+Made smaller for this site, and the page crops their edges.
+
+- `assets/images/places/church.jpg`: [Inmaculada Concepcion Parish Church, Duero](https://www.flickr.com/photos/103413003@N02/10131610773)
+  by Project Kisame, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- `assets/images/places/eskaya-statue.jpg`: [Statue Mariano Datahan](https://commons.wikimedia.org/wiki/File:Statue_Mariano_Datahan.JPG)
+  by Piers Kelly, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
+
 ## Loaded from other services
 
-[Leaflet](https://leafletjs.com/) (BSD 2-Clause), [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT),
-[Inter](https://rsms.me/inter/) (SIL OFL), [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL),
+[Leaflet](https://leafletjs.com/) (BSD 2-Clause), [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL),
 [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, free for non-commercial use),
 [Exchange Rate API](https://www.exchangerate-api.com) (free tier, needs the credit link in the footer).
 

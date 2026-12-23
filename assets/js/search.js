@@ -608,6 +608,15 @@
       selectedIndex = -1;
     }
 
+    // Results for the text as it is now, even when Enter comes before the short typing delay ends
+    function resultsForNow() {
+      clearTimeout(debounceTimer);
+      const query = input.value.trim();
+      if (query.length < 2) return [];
+      performSearch(query);
+      return currentResults;
+    }
+
     // Handle keyboard navigation
     input.addEventListener('keydown', function (e) {
       const items = dropdown.querySelectorAll('.search-result-item, .search-suggestion-item');
@@ -631,7 +640,7 @@
             addRecentSearch(input.value.trim());
             item.click();
           }
-        } else if (currentResults.length > 0) {
+        } else if (resultsForNow().length > 0) {
           e.preventDefault();
           addRecentSearch(input.value.trim());
           const firstResult = dropdown.querySelector('.search-result-item');
@@ -710,9 +719,10 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         const query = input.value.trim();
-        if (query.length >= 2 && currentResults.length > 0) {
+        const results = resultsForNow();
+        if (results.length > 0) {
           addRecentSearch(query);
-          window.location.href = resolveUrl(currentResults[0].url);
+          window.location.href = resolveUrl(results[0].url);
         }
       });
     }
@@ -929,9 +939,6 @@
                 color: #0032a0;
                 margin-bottom: 6px;
                 font-size: 0.9375rem;
-                display: flex;
-                align-items: center;
-                gap: 8px;
             }
             
             .search-result-title mark {

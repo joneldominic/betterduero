@@ -204,8 +204,11 @@
    }
   },
   "vice_mayor": {
-   "status": "not_available",
-   "note": "No report names who became vice mayor after September 16, 2026. By law the highest-ranking council member moves up, but that is not confirmed here for Duero."
+   "name": "Soli Balasabas De Asis",
+   "status": "confirmed_locally",
+   "confirmed_on": "2026-12-23",
+   "sources": [],
+   "note": "Confirmed locally. No published source found on 2026-12-23. It fits the law: the council member with the most votes moves up, and De Asis had the most in 2025. Add the source here once there is one."
   },
   "sangguniang_bayan_elected_2025": {
    "note": "Top 8 by votes in the May 12, 2025 election. Seats may have changed since September 2026.",
@@ -267,6 +270,63 @@
   "ex_officio": {
    "status": "not_available",
    "note": "The Liga ng mga Barangay and SK Federation presidents were not found. The council page on the municipal website lists an earlier council."
+  },
+  "salary": {
+   "income_class": "4th",
+   "percent_of_national": 75,
+   "step": 1,
+   "grades": {
+    "role-mayor": 27,
+    "role-vice": 25,
+    "gov-sb": 24
+   },
+   "national": {
+    "2025": {
+     "27": 142663,
+     "25": 111727,
+     "24": 98185
+    },
+    "2026": {
+     "27": 148940,
+     "25": 116643,
+     "24": 102603
+    }
+   },
+   "fourth_class": {
+    "2025": {
+     "27": 106997,
+     "25": 83795,
+     "24": 73639
+    },
+    "2026": {
+     "27": 111705,
+     "25": 87482,
+     "24": 76952
+    }
+   },
+   "note": "Monthly basic pay at Step 1. DBM sets the tables, and the Sangguniang Bayan decides when to adopt each one and may set a lower or higher rate. We have not found Duero's ordinance, so the page shows the 2025 and 2026 amounts as a range.",
+   "sources": [
+    {
+     "label": "DBM Local Budget Circular 172, July 16, 2026 (2026 table, Annex A-6)",
+     "url": "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2026/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-172-DATED-JULY-16-2026.pdf",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "DBM Local Budget Circular 165 (2025 table)",
+     "url": "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2025/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-165.pdf",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Local Government Code, RA 7160 (salary grades)",
+     "url": "https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "DOF Department Order 074.2024 (Duero is 4th class; copy on WageIndicator)",
+     "url": "https://wageindicator.org/media/documents/DO_074.2024_with_table.pdf",
+     "checked": "2026-12-23"
+    }
+   ]
   }
  },
  "election_2025": {
@@ -452,8 +512,26 @@
   "note": "The municipal Citizen's Charter page is empty, and a search found no Duero charter elsewhere."
  },
  "offices": {
-  "status": "not_available",
-  "note": "The municipal Offices page is empty."
+  "status": "placeholders",
+  "note": "The Offices page on the municipal website is empty. The nine offices are the ones Section 443(a) of the Local Government Code requires, besides the elected officials.",
+  "required": [
+   "Secretary to the Sangguniang Bayan",
+   "Municipal Treasurer",
+   "Municipal Assessor",
+   "Municipal Accountant",
+   "Municipal Budget Officer",
+   "Municipal Planning and Development Coordinator",
+   "Municipal Engineer / Building Official",
+   "Municipal Health Officer",
+   "Municipal Civil Registrar"
+  ],
+  "sources": [
+   {
+    "label": "Local Government Code, RA 7160, Section 443",
+    "url": "https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html",
+    "checked": "2026-12-23"
+   }
+  ]
  },
  "ordinances": {
   "status": "not_available",
@@ -485,7 +563,22 @@
    "population_2020": 815,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/alejawan/"
+   "lgu_page": "https://duerobohol.gov.ph/alejawan/",
+   "officials": {
+    "captain": {
+     "name": "Ireneo R. Jamago"
+    },
+    "council": [
+     "Rolando Ocular",
+     "Rolando G. Cachero",
+     "Florida L. Abueva",
+     "Rey S. Ociones",
+     "Ana Fe M. Balabat",
+     "Rogelio R. Jamago",
+     "Zenaida S. Jamago"
+    ],
+    "sk": "Kaye N. Lim"
+   }
   },
   {
    "name": "Angilan",
@@ -495,7 +588,22 @@
    "population_2020": 512,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/angilan/"
+   "lgu_page": "https://duerobohol.gov.ph/angilan/",
+   "officials": {
+    "captain": {
+     "name": "Rodrigo B. Nalugon Sr."
+    },
+    "council": [
+     "Vicente L. Nalugon",
+     "Pio G. Ladica",
+     "Arlene C. Nuñez",
+     "Antonia M. Pico",
+     "Moises B. Macalam",
+     "Servando B. Ladica Sr.",
+     "Mercy L. Balabat"
+    ],
+    "sk": "Claudito J. Cagande Jr."
+   }
   },
   {
    "name": "Anibongan",
@@ -505,7 +613,22 @@
    "population_2020": 506,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/anibongan/"
+   "lgu_page": "https://duerobohol.gov.ph/anibongan/",
+   "officials": {
+    "captain": {
+     "name": "Neome S. Aguirre"
+    },
+    "council": [
+     "Richard L. Simodlan",
+     "Felisa B. Sajonia",
+     "Cris C. Madijanon",
+     "Gavino A. Cagaitan",
+     "Monica B. Sajonia",
+     "Waldemar R. Esclamado",
+     "Cora Angelie O. Balabat"
+    ],
+    "sk": "Prencess Mae M. Abueva"
+   }
   },
   {
    "name": "Bangwalog",
@@ -515,7 +638,22 @@
    "population_2020": 1432,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/bangwalog/"
+   "lgu_page": "https://duerobohol.gov.ph/bangwalog/",
+   "officials": {
+    "captain": {
+     "name": "Ernesto M. Besagas"
+    },
+    "council": [
+     "Cris M. Juyad",
+     "Geronima B. Alupit",
+     "Arcadio R. Gamit",
+     "Eleazar C. Besagas",
+     "Reynicson A. Ladaran",
+     "Alvin A. Escobal",
+     "Remy V. Paglinawan"
+    ],
+    "sk": "Harven L. Catulong"
+   }
   },
   {
    "name": "Cansuhay",
@@ -525,7 +663,22 @@
    "population_2020": 789,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/cansuhay/"
+   "lgu_page": "https://duerobohol.gov.ph/cansuhay/",
+   "officials": {
+    "captain": {
+     "name": "Jaime G. Verula"
+    },
+    "council": [
+     "Allan Sunday E. Gales",
+     "Jenit A. Abcede",
+     "Ireneo A. Lim",
+     "Jivilma A. Cagape",
+     "Quillano O. Oclarit",
+     "Edita J. Batulan",
+     "Jenet L. Estoque"
+    ],
+    "sk": "Apple Mae Balaba"
+   }
   },
   {
    "name": "Danao",
@@ -535,7 +688,22 @@
    "population_2020": 689,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/danao/"
+   "lgu_page": "https://duerobohol.gov.ph/danao/",
+   "officials": {
+    "captain": {
+     "name": "Elpidio R. Bernat"
+    },
+    "council": [
+     "Angelita Q. Ampo",
+     "Ritchie B. Briones",
+     "Crisaldo T. Ociones",
+     "Roel G. Berro",
+     "Daniel P. Enegente",
+     "Ignacio D. Lagare Sr.",
+     "Virginia B. Tenio"
+    ],
+    "sk": "Ronel P. Becera"
+   }
   },
   {
    "name": "Duay",
@@ -545,7 +713,22 @@
    "population_2020": 536,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/duay/"
+   "lgu_page": "https://duerobohol.gov.ph/duay/",
+   "officials": {
+    "captain": {
+     "name": "Lolita T. Acedo"
+    },
+    "council": [
+     "Catalino F. Peligro",
+     "Adriano F. Peligro",
+     "Roel A. Maghinay",
+     "Geralyn D. Peligro",
+     "Teodoro O. Beronio",
+     "Cleto C. Peligro",
+     "Genaro P. Felisilda"
+    ],
+    "sk": "Lara Mae P. Jandayan"
+   }
   },
   {
    "name": "Guinsularan",
@@ -555,7 +738,22 @@
    "population_2020": 1733,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/guinsularan/"
+   "lgu_page": "https://duerobohol.gov.ph/guinsularan/",
+   "officials": {
+    "captain": {
+     "name": "Marcelina C. Castillon"
+    },
+    "council": [
+     "Eutiquio P. Felisilda",
+     "Zosimo Q. Castino",
+     "Sotero B. Wapaño",
+     "Eda C. Estorba",
+     "Jeremie B. Acedo",
+     "Joel G. Felisco",
+     "Lea Grace B. Sy"
+    ],
+    "sk": "Kyle L. Bernat"
+   }
   },
   {
    "name": "Imelda",
@@ -565,7 +763,22 @@
    "population_2020": 574,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/imelda/"
+   "lgu_page": "https://duerobohol.gov.ph/imelda/",
+   "officials": {
+    "captain": {
+     "name": "Rosella S. Felisilda"
+    },
+    "council": [
+     "Nestor A. Marsamolo",
+     "Maria Rosa S. Gamo",
+     "Lucino A. Amoncio",
+     "Julio B. Ocmar",
+     "Ernesto S. Ampo",
+     "Liberato A. Orang",
+     "Manuela A. Gamo"
+    ],
+    "sk": "Synebelle A. Marsamolo"
+   }
   },
   {
    "name": "Itum",
@@ -575,7 +788,22 @@
    "population_2020": 1183,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/itum/"
+   "lgu_page": "https://duerobohol.gov.ph/itum/",
+   "officials": {
+    "captain": {
+     "name": "Jopseph Owenn T. Abueva"
+    },
+    "council": [
+     "Richard Q. Hamot",
+     "Cecilio H. Cagande",
+     "Ariel B. Cagasan",
+     "Edna C. Castino",
+     "Lilibeth G. Daplin",
+     "Homer A. Ambrosio",
+     "Alijandro B. Tenio"
+    ],
+    "sk": "Alfie P. Bersamina"
+   }
   },
   {
    "name": "Langkis",
@@ -585,7 +813,22 @@
    "population_2020": 1095,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/langkis/"
+   "lgu_page": "https://duerobohol.gov.ph/langkis/",
+   "officials": {
+    "captain": {
+     "name": "Angelito T. Betonio"
+    },
+    "council": [
+     "Marivic L. Felisilda",
+     "Pedro T. Gamana",
+     "Rosalina E. Terrania",
+     "Adelo G. Esclamado",
+     "Patrick Gerald B. Beniga",
+     "Marcial O. Esclamado",
+     "Dionesio E. Escolano Sr."
+    ],
+    "sk": "Nikko Rey A. Betonio"
+   }
   },
   {
    "name": "Lobogon",
@@ -595,7 +838,22 @@
    "population_2020": 1389,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/lobogon/"
+   "lgu_page": "https://duerobohol.gov.ph/lobogon/",
+   "officials": {
+    "captain": {
+     "name": "Josephine M. Valloso"
+    },
+    "council": [
+     "Rogelia G. Daganato",
+     "Romie G. Escolania",
+     "Ranulfa G. Bernat",
+     "Nicanora S. Amorio",
+     "Maria Ailene Q. Galia",
+     "Mylyn A. Clavecilla",
+     "Silvanita B. Janiola"
+    ],
+    "sk": "Romel G. Tenio"
+   }
   },
   {
    "name": "Madua Norte",
@@ -605,7 +863,22 @@
    "population_2020": 570,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/madua-norte/"
+   "lgu_page": "https://duerobohol.gov.ph/madua-norte/",
+   "officials": {
+    "captain": {
+     "name": "Roland S. Alderite"
+    },
+    "council": [
+     "Nador R. Villamor",
+     "Stephanie B. Diao",
+     "Hermanieto B. Tenio Jr.",
+     "Melagros B. Bajao",
+     "Gerald B. Salamaña",
+     "Analiza M. Apiag",
+     "Reinerio C. Balabat"
+    ],
+    "sk": "Jeus Nelson M. Balabat"
+   }
   },
   {
    "name": "Madua Sur",
@@ -615,7 +888,22 @@
    "population_2020": 823,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/madua-sur/"
+   "lgu_page": "https://duerobohol.gov.ph/madua-sur/",
+   "officials": {
+    "captain": {
+     "name": "Rodrigo G. Edquilag"
+    },
+    "council": [
+     "Renato A. Galope",
+     "Roseller L. Tabacon",
+     "Mark Anthony A. Raña",
+     "Mattew A. Cagasan",
+     "Ana Richele B. Mangubat",
+     "Hazel Ann B. Ranara",
+     "Lenie F. De La Calzada"
+    ],
+    "sk": "Ian Kent Casingal"
+   }
   },
   {
    "name": "Mambool",
@@ -625,7 +913,22 @@
    "population_2020": 668,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/mambool/"
+   "lgu_page": "https://duerobohol.gov.ph/mambool/",
+   "officials": {
+    "captain": {
+     "name": "Maria Cicilia D. Wenceslao"
+    },
+    "council": [
+     "Michelle N. Galorio",
+     "Anecita D. Daling",
+     "Giovanni A. Cadorna",
+     "Isabelita D. Aguilar",
+     "Diosilina D. Macas",
+     "Ronald A. Ladores",
+     "Ceprel R. Macas"
+    ],
+    "sk": "Sherwin S. Macas"
+   }
   },
   {
    "name": "Mawi",
@@ -635,7 +938,22 @@
    "population_2020": 521,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/mawi/"
+   "lgu_page": "https://duerobohol.gov.ph/mawi/",
+   "officials": {
+    "captain": {
+     "name": "Marilyn C. Berro"
+    },
+    "council": [
+     "Marilyn T. Corona",
+     "Edgar U. Cagasan",
+     "Neri N. Licayan",
+     "Elvira B. Estrella",
+     "Jenelyn R. Berro",
+     "Chereyll L. Maghinay",
+     "Arnold S. Sagocsoc"
+    ],
+    "sk": "John Michael S. Licayan"
+   }
   },
   {
    "name": "Payao",
@@ -645,7 +963,22 @@
    "population_2020": 617,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/payao/"
+   "lgu_page": "https://duerobohol.gov.ph/payao/",
+   "officials": {
+    "captain": {
+     "name": "Joseph P. Balabat"
+    },
+    "council": [
+     "Elizabeth B. Divinagracia",
+     "Geraldo B. Becera",
+     "Amado L. Becera",
+     "Marilyn M. Salo",
+     "Adela D. Ayag",
+     "Adelo B. Balabat",
+     "Rufina S. Mapute"
+    ],
+    "sk": "Loreto B. Licayan Jr."
+   }
   },
   {
    "name": "San Antonio",
@@ -655,7 +988,22 @@
    "population_2020": 1189,
    "type": "coastal",
    "poblacion": true,
-   "lgu_page": "https://duerobohol.gov.ph/san-antonio/"
+   "lgu_page": "https://duerobohol.gov.ph/san-antonio/",
+   "officials": {
+    "captain": {
+     "name": "Windy P. Sarmiento"
+    },
+    "council": [
+     "Peter B. Aguiman II",
+     "Victor R. Orjaleza",
+     "Raul M. Jano",
+     "Visitacion A. Tan",
+     "Manuel A. Abueva",
+     "Maria Liza C. Alejandro",
+     "Edna E. Ferguson"
+    ],
+    "sk": "Jean Marie C. Omolon"
+   }
   },
   {
    "name": "San Isidro",
@@ -665,7 +1013,22 @@
    "population_2020": 933,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/san-isidro/"
+   "lgu_page": "https://duerobohol.gov.ph/san-isidro/",
+   "officials": {
+    "captain": {
+     "name": "Ronald R. Galupo"
+    },
+    "council": [
+     "Margarito A. Era",
+     "Mario O. Salabe",
+     "Marlon B. Salas",
+     "Kenith Olano",
+     "Herminio S. Dagahuya",
+     "Arnel R. Imbo",
+     "Galo B. Berro"
+    ],
+    "sk": "Joshua B. Nayve"
+   }
   },
   {
    "name": "San Pedro",
@@ -675,7 +1038,22 @@
    "population_2020": 1575,
    "type": "coastal",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/san-pedro/"
+   "lgu_page": "https://duerobohol.gov.ph/san-pedro/",
+   "officials": {
+    "captain": {
+     "name": "Rene G. Achacoso"
+    },
+    "council": [
+     "Virgelia B. Dolosa",
+     "Dioscoro A. Cagaitan",
+     "Juanita S. Paurom",
+     "Mario B. Acaylar",
+     "Armando M. Acaylar",
+     "Mariodiac G. Aceberos",
+     "Gena T. Acaylar"
+    ],
+    "sk": "Christian D. Salaga"
+   }
   },
   {
    "name": "Taytay",
@@ -685,7 +1063,22 @@
    "population_2020": 712,
    "type": "inland",
    "poblacion": false,
-   "lgu_page": "https://duerobohol.gov.ph/taytay/"
+   "lgu_page": "https://duerobohol.gov.ph/taytay/",
+   "officials": {
+    "captain": {
+     "name": "Candelario C. Bag-o"
+    },
+    "council": [
+     "Noel A. Bag O",
+     "Rhickey B. Tadena",
+     "Baja D. Roque",
+     "Pedro B. Deloso",
+     "Ricky B. Deloso",
+     "Bonifacio L. Bagotsay",
+     "Dario D. Bag-o"
+    ],
+    "sk": "Aljohn P. Bag-o"
+   }
   }
  ],
  "barangays_sources": [
@@ -706,17 +1099,17 @@
   }
  ],
  "barangay_officials": {
-  "status": "not_available",
-  "note": "The barangay pages on the municipal website hold placeholder text. DILG's Region VII masterlist link answered 403 Forbidden.",
-  "where_to_look": {
-   "label": "DILG Barangay Officials Directory (search by barangay)",
-   "url": "https://www.dilg.gov.ph/barangay-officials-directory",
-   "checked": "2026-12-23"
-  },
+  "status": "listed",
+  "note": "Names are in barangays[].officials, from DILG's Barangay Information System through its public directory. Only elected positions are kept. The directory does not show when it was last updated. Its search page failed to show results in a browser on 2026-12-23, so the names were read from the answer its own server gives to that search. Email and phone fields were not copied. Spelling follows DILG.",
   "term_note": "RA 12326 moved the barangay and SK elections to November 13, 2028, so officials elected in October 2023 stay in office until then.",
   "term_source": {
    "label": "SunStar Cebu",
    "url": "https://www.sunstar.com.ph/cebu/village-polls-moved",
+   "checked": "2026-12-23"
+  },
+  "source": {
+   "label": "DILG Barangay Officials Directory",
+   "url": "https://www.dilg.gov.ph/barangay-officials-directory",
    "checked": "2026-12-23"
   }
  },
@@ -834,7 +1227,18 @@
      "url": "https://duerobohol.gov.ph/slider-3/",
      "checked": "2026-12-23"
     }
-   ]
+   ],
+   "photo": {
+    "file": "church.jpg",
+    "width": 640,
+    "height": 425,
+    "credit": "Project Kisame",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://www.flickr.com/photos/103413003@N02/10131610773",
+    "taken": "2013-02-25",
+    "checked": "2026-12-23"
+   }
   },
   {
    "name": "Lord of Pardon Hill",
@@ -877,7 +1281,18 @@
      "url": "https://thebohotravels.com/meeting-the-eskaya-tribe-in-duero-bohol/",
      "checked": "2026-12-23"
     }
-   ]
+   ],
+   "photo": {
+    "file": "eskaya-statue.jpg",
+    "width": 640,
+    "height": 426,
+    "credit": "Piers Kelly",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "url": "https://commons.wikimedia.org/wiki/File:Statue_Mariano_Datahan.JPG",
+    "taken": "2006-03",
+    "checked": "2026-12-23"
+   }
   },
   {
    "name": "Anibongan Massacre site",
@@ -891,12 +1306,34 @@
     }
    ],
    "barangay_source": "older municipal blog, unconfirmed"
+  },
+  {
+   "name": "Mt. Sagungan",
+   "barangay": "Danao",
+   "text": "Mountain that people hike, also called Buko-Buko sa Anay. Ask the Municipal Tourism Office before going.",
+   "sources": [
+    {
+     "label": "Municipal website (title only)",
+     "url": "https://duerobohol.gov.ph/mt-sagungan-buko-bukos-anay/",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Homes.ph, Aug 6, 2026",
+     "url": "https://homes.ph/cavite/tourism/mount-sagungan-opens-new-adventure-for-hikers-and-outdoor-enthusiasts-in-bohol",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "The Bisaya Traveler, Mar 1, 2026",
+     "url": "https://bisayatraveler.com/2026/03/01/buko-buko-sa-anay-bohol/",
+     "checked": "2026-12-23"
+    }
+   ],
+   "note": "Barangay Danao: confirmed locally on 2026-12-23. The Bisaya Traveler says Danao and Imelda, and OpenStreetMap has the pin inside Imelda. OpenStreetMap also has another Mount Sagungan in Jagna. The municipal website spells it Buko-Buko's Anay. Trail length, starting point and fees are not confirmed."
   }
  ],
- "tourist_spots_note": "Fees and hours were not found for any spot. The municipal pages for Mt. Sagungan, Wangonhan Spring and Duero Underwater have photos and no text.",
+ "tourist_spots_note": "Fees and hours were not found for any spot. The municipal page for Mt. Sagungan has a title and no text. The pages for Wangonhan Spring and Duero Underwater have photos and no text.",
  "images": {
-  "status": "not_available",
-  "note": "No photo with a clear free license was found. The municipal seal and officials' photos were not copied."
+  "note": "Photos sit beside their place in tourist_spots, each with its license. No free photo was found for Lord of Pardon Hill, Camp Verde, the Anibongan site or Mt. Sagungan. The municipal seal and officials' photos were not copied."
  },
  "national_budget": {
   "file": "national-budget.json",
@@ -937,5 +1374,142 @@
    }
   },
   "note": "Only the Duero-only group belongs in a Duero total. The Jagna-shared line has one amount with no split. The likely Pilar line is listed but not counted. 17 lines may repeat another project, so even the Duero-only totals are provisional."
+ },
+ "competitiveness": {
+  "group": "3rd to 4th class municipalities",
+  "years": [
+   {
+    "year": 2024,
+    "rank": 594,
+    "towns": 661,
+    "score": 23.7424
+   },
+   {
+    "year": 2023,
+    "rank": 502,
+    "towns": 661,
+    "score": 24.6196
+   },
+   {
+    "year": 2022,
+    "rank": 247,
+    "towns": 658,
+    "score": 30.64
+   },
+   {
+    "year": 2021,
+    "rank": 345,
+    "towns": 650,
+    "score": 31.4734
+   },
+   {
+    "year": 2020,
+    "rank": 171,
+    "towns": 612,
+    "score": 38.7377
+   },
+   {
+    "year": 2019,
+    "rank": 194,
+    "towns": 611,
+    "score": 37.829
+   },
+   {
+    "year": 2018,
+    "rank": 188,
+    "towns": 610,
+    "score": null
+   },
+   {
+    "year": 2017,
+    "rank": 135,
+    "towns": 600,
+    "score": 36.2728
+   },
+   {
+    "year": 2016,
+    "rank": 311,
+    "towns": 564,
+    "score": 23.4781
+   },
+   {
+    "year": 2015,
+    "rank": 308,
+    "towns": 399,
+    "score": 23.5636
+   }
+  ],
+  "pillars_year": 2024,
+  "pillars": [
+   {
+    "key": "cmci-ed",
+    "rank": 282,
+    "score": 4.3626
+   },
+   {
+    "key": "cmci-ge",
+    "rank": 601,
+    "score": 4.9287
+   },
+   {
+    "key": "cmci-in",
+    "rank": 390,
+    "score": 2.5675
+   },
+   {
+    "key": "cmci-re",
+    "rank": 521,
+    "score": 10.547
+   },
+   {
+    "key": "cmci-iv",
+    "rank": 597,
+    "score": 1.3366
+   }
+  ],
+  "note": "The site lists a score of 0 for every town in 2018, so none is shown. Resiliency was added in 2017 and innovation in 2022.",
+  "sources": [
+   {
+    "label": "DTI Cities and Municipalities Competitive Index, Duero profile",
+    "url": "https://cmci.dti.gov.ph/lgu-profile.php?lgu=Duero",
+    "checked": "2026-12-23"
+   },
+   {
+    "label": "DTI rankings, 3rd to 4th class municipalities",
+    "url": "https://cmci.dti.gov.ph/rankings-data.php?unit=3rd%20to%204th%20Class%20Municipalities",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ "budget_2027": {
+  "stage": "Committee report ratified by both chambers on 2026-12-23. Not yet signed.",
+  "school": "Duero National High School",
+  "lines": [
+   {
+    "key": "b27-1",
+    "amount_php": 8441000
+   },
+   {
+    "key": "b27-2",
+    "amount_php": 965000
+   },
+   {
+    "key": "b27-3",
+    "amount_php": 365000
+   }
+  ],
+  "note": "Every department was searched for the word Duero. The amounts are the same in the President's proposal, the House, the Senate and the final report. No public works project names Duero.",
+  "sources": [
+   {
+    "label": "Final 2027 budget, page 927 (PDF, via BetterGov.ph)",
+    "url": "https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ib.pdf#page=927",
+    "checked": "2026-12-23"
+   },
+   {
+    "label": "BetterGov.ph Budget API, Bicam 2027",
+    "url": "https://budget.bettergov.ph/docs",
+    "checked": "2026-12-23"
+   }
+  ]
  }
 }

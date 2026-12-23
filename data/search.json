@@ -431,6 +431,70 @@
    ]
   },
   {
+   "id": "contracts",
+   "title": {
+    "en": "Public works contracts",
+    "fil": "Mga kontrata sa public works",
+    "ceb": "Mga kontrata sa public works"
+   },
+   "description": {
+    "en": "DPWH contracts that name Duero, 2016 to 2026.",
+    "fil": "Mga kontrata ng DPWH na bumabanggit sa Duero, 2016 hanggang 2026.",
+    "ceb": "Mga kontrata sa DPWH nga naghisgot sa Duero, 2016 hangtod 2026."
+   },
+   "category": {
+    "en": "Budget",
+    "fil": "Badyet",
+    "ceb": "Badyet"
+   },
+   "categoryId": "nav-budget",
+   "url": "budget/contracts/",
+   "keywords": [
+    "dpwh",
+    "contract",
+    "kontrata",
+    "project",
+    "proyekto",
+    "road",
+    "kalsada",
+    "dalan",
+    "bridge",
+    "tulay",
+    "taytayan",
+    "flood",
+    "control",
+    "building"
+   ]
+  },
+  {
+   "id": "ranking",
+   "title": {
+    "en": "Competitiveness ranking",
+    "fil": "Ranggo sa pagiging competitive",
+    "ceb": "Ranggo sa pagka-competitive"
+   },
+   "description": {
+    "en": "How the Department of Trade and Industry ranks Duero among 3rd and 4th class towns. 1 is the best.",
+    "fil": "Kung pang-ilan ang Duero sa mga bayang 3rd at 4th class, ayon sa Department of Trade and Industry. 1 ang pinakamataas.",
+    "ceb": "Kung ikapila ang Duero sa mga lungsod nga 3rd ug 4th class, sumala sa Department of Trade and Industry. 1 ang pinakataas."
+   },
+   "category": {
+    "en": "Statistics",
+    "fil": "Estadistika",
+    "ceb": "Estadistika"
+   },
+   "categoryId": "nav-statistics",
+   "url": "statistics/",
+   "keywords": [
+    "competitiveness",
+    "cmci",
+    "dti",
+    "ranking",
+    "ranggo",
+    "index"
+   ]
+  },
+  {
    "id": "places",
    "title": {
     "en": "Places and fiesta",
@@ -457,7 +521,14 @@
     "camp",
     "verde",
     "fiesta",
-    "pista"
+    "pista",
+    "sagungan",
+    "buko-buko",
+    "anay",
+    "hiking",
+    "mountain",
+    "bundok",
+    "bukid"
    ]
   },
   {
@@ -487,6 +558,216 @@
    ]
   },
   {
+   "id": "hernes-a-bajao",
+   "title": {
+    "en": "Hernes A. Bajao"
+   },
+   "description": {
+    "en": "Municipal Mayor",
+    "fil": "Municipal Mayor",
+    "ceb": "Municipal Mayor"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/hernes-a-bajao/",
+   "keywords": [
+    "hernes",
+    "a.",
+    "bajao"
+   ]
+  },
+  {
+   "id": "soli-balasabas-de-asis",
+   "title": {
+    "en": "Soli Balasabas De Asis"
+   },
+   "description": {
+    "en": "Municipal Vice Mayor",
+    "fil": "Municipal Vice Mayor",
+    "ceb": "Municipal Vice Mayor"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/soli-balasabas-de-asis/",
+   "keywords": [
+    "soli",
+    "balasabas",
+    "de",
+    "asis"
+   ]
+  },
+  {
+   "id": "ma-rowena-cadorna-sajonia",
+   "title": {
+    "en": "Ma. Rowena Cadorna Sajonia"
+   },
+   "description": {
+    "en": "Sangguniang Bayan",
+    "fil": "Sangguniang Bayan",
+    "ceb": "Sangguniang Bayan"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/ma-rowena-cadorna-sajonia/",
+   "keywords": [
+    "ma.",
+    "rowena",
+    "cadorna",
+    "sajonia"
+   ]
+  },
+  {
+   "id": "zenass-cesar-penales-salazar",
+   "title": {
+    "en": "Zenass Cesar Penales Salazar"
+   },
+   "description": {
+    "en": "Sangguniang Bayan",
+    "fil": "Sangguniang Bayan",
+    "ceb": "Sangguniang Bayan"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/zenass-cesar-penales-salazar/",
+   "keywords": [
+    "zenass",
+    "cesar",
+    "penales",
+    "salazar"
+   ]
+  },
+  {
+   "id": "jennifer-castrudes-taculad",
+   "title": {
+    "en": "Jennifer Castrudes Taculad"
+   },
+   "description": {
+    "en": "Sangguniang Bayan",
+    "fil": "Sangguniang Bayan",
+    "ceb": "Sangguniang Bayan"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/jennifer-castrudes-taculad/",
+   "keywords": [
+    "jennifer",
+    "castrudes",
+    "taculad"
+   ]
+  },
+  {
+   "id": "conrada-castino-amparo",
+   "title": {
+    "en": "Conrada Castino Amparo"
+   },
+   "description": {
+    "en": "Sangguniang Bayan",
+    "fil": "Sangguniang Bayan",
+    "ceb": "Sangguniang Bayan"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/conrada-castino-amparo/",
+   "keywords": [
+    "conrada",
+    "castino",
+    "amparo"
+   ]
+  },
+  {
+   "id": "gillian-ranga-achacoso",
+   "title": {
+    "en": "Gillian Ranga Achacoso"
+   },
+   "description": {
+    "en": "Sangguniang Bayan",
+    "fil": "Sangguniang Bayan",
+    "ceb": "Sangguniang Bayan"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/gillian-ranga-achacoso/",
+   "keywords": [
+    "gillian",
+    "ranga",
+    "achacoso"
+   ]
+  },
+  {
+   "id": "lourdes-anino-dancel",
+   "title": {
+    "en": "Lourdes Anino Dancel"
+   },
+   "description": {
+    "en": "Sangguniang Bayan",
+    "fil": "Sangguniang Bayan",
+    "ceb": "Sangguniang Bayan"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/lourdes-anino-dancel/",
+   "keywords": [
+    "lourdes",
+    "anino",
+    "dancel"
+   ]
+  },
+  {
+   "id": "christopher-asilo-salaan",
+   "title": {
+    "en": "Christopher Asilo Salaan"
+   },
+   "description": {
+    "en": "Sangguniang Bayan",
+    "fil": "Sangguniang Bayan",
+    "ceb": "Sangguniang Bayan"
+   },
+   "category": {
+    "en": "Officials",
+    "fil": "Mga opisyal",
+    "ceb": "Mga opisyal"
+   },
+   "categoryId": "nav-government",
+   "url": "government/officials/christopher-asilo-salaan/",
+   "keywords": [
+    "christopher",
+    "asilo",
+    "salaan"
+   ]
+  },
+  {
    "id": "alejawan",
    "title": {
     "en": "Barangay Alejawan"
@@ -498,9 +779,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221001",
+   "url": "government/barangays/alejawan/",
    "keywords": [
-    "alejawan"
+    "alejawan",
+    "ireneo",
+    "r.",
+    "jamago"
    ]
   },
   {
@@ -515,9 +799,13 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221002",
+   "url": "government/barangays/angilan/",
    "keywords": [
-    "angilan"
+    "angilan",
+    "rodrigo",
+    "b.",
+    "nalugon",
+    "sr."
    ]
   },
   {
@@ -532,9 +820,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221003",
+   "url": "government/barangays/anibongan/",
    "keywords": [
-    "anibongan"
+    "anibongan",
+    "neome",
+    "s.",
+    "aguirre"
    ]
   },
   {
@@ -549,9 +840,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221004",
+   "url": "government/barangays/bangwalog/",
    "keywords": [
-    "bangwalog"
+    "bangwalog",
+    "ernesto",
+    "m.",
+    "besagas"
    ]
   },
   {
@@ -566,9 +860,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221005",
+   "url": "government/barangays/cansuhay/",
    "keywords": [
-    "cansuhay"
+    "cansuhay",
+    "jaime",
+    "g.",
+    "verula"
    ]
   },
   {
@@ -583,9 +880,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221006",
+   "url": "government/barangays/danao/",
    "keywords": [
-    "danao"
+    "danao",
+    "elpidio",
+    "r.",
+    "bernat"
    ]
   },
   {
@@ -600,9 +900,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221007",
+   "url": "government/barangays/duay/",
    "keywords": [
-    "duay"
+    "duay",
+    "lolita",
+    "t.",
+    "acedo"
    ]
   },
   {
@@ -617,9 +920,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221008",
+   "url": "government/barangays/guinsularan/",
    "keywords": [
-    "guinsularan"
+    "guinsularan",
+    "marcelina",
+    "c.",
+    "castillon"
    ]
   },
   {
@@ -634,9 +940,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221020",
+   "url": "government/barangays/imelda/",
    "keywords": [
-    "imelda"
+    "imelda",
+    "rosella",
+    "s.",
+    "felisilda"
    ]
   },
   {
@@ -651,9 +960,13 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221009",
+   "url": "government/barangays/itum/",
    "keywords": [
-    "itum"
+    "itum",
+    "jopseph",
+    "owenn",
+    "t.",
+    "abueva"
    ]
   },
   {
@@ -668,9 +981,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221010",
+   "url": "government/barangays/langkis/",
    "keywords": [
-    "langkis"
+    "langkis",
+    "angelito",
+    "t.",
+    "betonio"
    ]
   },
   {
@@ -685,9 +1001,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221011",
+   "url": "government/barangays/lobogon/",
    "keywords": [
-    "lobogon"
+    "lobogon",
+    "josephine",
+    "m.",
+    "valloso"
    ]
   },
   {
@@ -702,9 +1021,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221012",
+   "url": "government/barangays/madua-norte/",
    "keywords": [
-    "madua norte"
+    "madua norte",
+    "roland",
+    "s.",
+    "alderite"
    ]
   },
   {
@@ -719,9 +1041,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221013",
+   "url": "government/barangays/madua-sur/",
    "keywords": [
-    "madua sur"
+    "madua sur",
+    "rodrigo",
+    "g.",
+    "edquilag"
    ]
   },
   {
@@ -736,9 +1061,13 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221014",
+   "url": "government/barangays/mambool/",
    "keywords": [
-    "mambool"
+    "mambool",
+    "maria",
+    "cicilia",
+    "d.",
+    "wenceslao"
    ]
   },
   {
@@ -753,9 +1082,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221015",
+   "url": "government/barangays/mawi/",
    "keywords": [
-    "mawi"
+    "mawi",
+    "marilyn",
+    "c.",
+    "berro"
    ]
   },
   {
@@ -770,9 +1102,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221016",
+   "url": "government/barangays/payao/",
    "keywords": [
-    "payao"
+    "payao",
+    "joseph",
+    "p.",
+    "balabat"
    ]
   },
   {
@@ -787,9 +1122,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221017",
+   "url": "government/barangays/san-antonio/",
    "keywords": [
-    "san antonio"
+    "san antonio",
+    "windy",
+    "p.",
+    "sarmiento"
    ]
   },
   {
@@ -804,9 +1142,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221018",
+   "url": "government/barangays/san-isidro/",
    "keywords": [
-    "san isidro"
+    "san isidro",
+    "ronald",
+    "r.",
+    "galupo"
    ]
   },
   {
@@ -821,9 +1162,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221019",
+   "url": "government/barangays/san-pedro/",
    "keywords": [
-    "san pedro"
+    "san pedro",
+    "rene",
+    "g.",
+    "achacoso"
    ]
   },
   {
@@ -838,9 +1182,12 @@
     "ceb": "Mga barangay"
    },
    "categoryId": "nav-barangays",
-   "url": "government/barangays/#brgy-0701221021",
+   "url": "government/barangays/taytay/",
    "keywords": [
-    "taytay"
+    "taytay",
+    "candelario",
+    "c.",
+    "bag-o"
    ]
   }
  ]

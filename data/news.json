@@ -1,0 +1,73 @@
+{
+ "about": "News about Duero, each with where it was reported, and changes to this site. Newest first. Each news item needs at least one source with a checked date; a site update links to the page it changed. The words are in i18n/*.json under the item's key.",
+ "items": [
+  {
+   "date": "2026-12-23",
+   "kind": "news",
+   "key": "nw-b27",
+   "link": "budget/",
+   "sources": [
+    {
+     "label": "Final 2027 budget, page 927 (PDF, via BetterGov.ph)",
+     "url": "https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ib.pdf#page=927",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "site",
+   "key": "nw-map",
+   "link": "map/"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "site",
+   "key": "nw-pop",
+   "link": "statistics/"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "site",
+   "key": "nw-con",
+   "link": "budget/contracts/"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "site",
+   "key": "nw-off",
+   "link": "government/"
+  },
+  {
+   "date": "2026-09-16",
+   "kind": "news",
+   "key": "nw-mayor",
+   "link": "government/",
+   "sources": [
+    {
+     "label": "Inquirer, Sep 17, 2026",
+     "url": "https://newsinfo.inquirer.net/2307143/duero-mayor-steps-down-after-ombudsman-dismissal-order",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "The Bohol Chronicle, Sep 19, 2026",
+     "url": "https://thechronicle.com.ph/duero-mayor-steps-down-on-ombudsmans-dismissal/",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-12",
+   "kind": "news",
+   "key": "nw-elec",
+   "link": "statistics/",
+   "sources": [
+    {
+     "label": "Rappler 2025 results (100% of precincts, partial and unofficial, Comelec media server)",
+     "url": "https://ph.rappler.com/elections/2025/local-race/bohol/duero",
+     "checked": "2026-12-23"
+    }
+   ]
+  }
+ ]
+}

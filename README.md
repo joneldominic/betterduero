@@ -36,9 +36,22 @@ python3 scripts/check_site.py
 | Page layout | `scripts/build_pages.py` |
 | Duero's own styles | `assets/css/duero.css` |
 | Web address, version, repo link | `data/site.json` |
+| Icons | Use any [Bootstrap Icons](https://icons.getbootstrap.com/) name, build, run `scripts/build_icons.py`, then build again |
+| Logo | `scripts/build_logo.py` draws the mark from the town outline in `data/barangay-boundaries.geojson`. Run it after the boundary changes, then build |
 
 A string missing in Filipino or Cebuano shows in English. Both translations are first drafts;
 [docs/CEBUANO_REVIEW.md](docs/CEBUANO_REVIEW.md) lists the Cebuano strings to check first.
+
+### Add a photo
+
+Use your own photo, or one with a license that allows it, about 640 pixels wide.
+
+- **Place:** put it in `assets/images/places/`, then add a `photo` to that place in `data/site-content.json`,
+  like the church has, and a caption string ending in `-alt` in all three languages.
+- **Official:** put it in `assets/images/officials/`, then add a `photo` with `file`, `credit`, `license`,
+  `license_url` and `url` to that person.
+
+A place or person without a photo gets a placeholder. List each photo in `NOTICE.md`.
 
 ### Refresh the budget lines
 
@@ -46,6 +59,8 @@ A string missing in Filipino or Cebuano shows in English. Both translations are 
 python3 scripts/pull_duero_budget.py --raw duero_budget_raw.json --out data/national-budget.json
 python3 scripts/build_pages.py
 ```
+
+The DPWH contracts come from `python3 scripts/pull_dpwh_contracts.py`, which downloads about 15 MB.
 
 The build stops if the totals or flags no longer add up, so that a person looks at them.
 
@@ -64,6 +79,7 @@ Any static host works. Serve the folder as it is; there is no build step on the 
 ## Rules for the content
 
 - Every fact has a source and the date it was checked.
+  The date is `checked` beside each source in `data/site-content.json`, and the pages print it.
 - If no reliable source exists, the page says "Not yet available". Never guess.
 - Phone numbers show how many sources agree. One source is marked as not confirmed.
 - Budget lines are budgeted amounts, not money spent. Flags stay visible and no line is removed.
@@ -71,6 +87,6 @@ Any static host works. Serve the folder as it is; there is no build step on the 
 
 ## Known gaps
 
-The vice mayor after September 16, 2026; the Citizen's Charter; office heads, hours and numbers;
-barangay officials; ordinances and resolutions; one agreed land area; a second source for the fire
+A published source for the vice mayor; the Citizen's Charter; office heads, hours and numbers;
+photos of officials; ordinances and resolutions; one agreed land area; a second source for the fire
 station and Rural Health Unit numbers. The site lists these on `data-sources/`.

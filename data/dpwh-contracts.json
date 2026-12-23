@@ -1,0 +1,801 @@
+{
+ "about": {
+  "source": "https://budget-assets.bettergov.ph/hgab/2027/contractors/downloads/manifest.json",
+  "notice": "Independent and unofficial: our reading of DPWH’s contract list and the GAA, not an official record. Contractor names, license numbers, amounts and statuses are as DPWH’s list publishes them; amounts are contract amounts, not payments. DPWH does not publish which GAA line a contract carries: the links are our match by title, office and amount, and may be wrong. A contract, a total or a ranking alone does not establish irregularity or wrongdoing by any contractor, office or official.",
+  "retrieved": "2026-12-23",
+  "match": "Descriptions that contain the word \"Duero\". DPWH cuts them at 255 characters.",
+  "list_downloaded": "2026-11-03"
+ },
+ "contracts": [
+  {
+   "id": "26HB0002",
+   "url": "https://transparency.dpwh.gov.ph/?project=26HB0002",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATION (TOURISM ROAD INFRASTRUCTURE PROGRAM-TRIP) JCT. (TER) ITUM-DUAY-PAYAO ROAD, DUERO LEADING TO CAMP VERDE NATURE PARK, DUERO, BOHOL, S",
+   "status": "For Procurement",
+   "progress": 0.0,
+   "amount_php": null,
+   "completed": null,
+   "year": 2026
+  },
+  {
+   "id": "26HB0039",
+   "url": "https://transparency.dpwh.gov.ph/?project=26HB0039",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - BASIC INFRASTRUCTURE PROGRAM (BIP) - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/STRATEGIC PUBLIC BUILDINGS/FACILITIES - CONSTRUCTION OF ROAD AT BARANGAY SAN ISIDRO, DUERO, BOHOL",
+   "status": "For Procurement",
+   "progress": 0.0,
+   "amount_php": null,
+   "completed": null,
+   "year": 2026
+  },
+  {
+   "id": "26HB0062",
+   "url": "https://transparency.dpwh.gov.ph/?project=26HB0062",
+   "description": "CSSP - BASIC INFRASTRUCTURE PROGRAM - BIP - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROADS CONNECTING TO INDIGENOUS PEOPLE (IP) COMMUNITIES - CONSTRUCTION OF ROAD IN LUNDAG, PILAR-TAYTAY, DUERO ROAD LEADING TO ESKAYA TRIBE COMMUNITY PILAR, BOHOL",
+   "status": "For Procurement",
+   "progress": 0.0,
+   "amount_php": null,
+   "completed": null,
+   "year": 2026
+  },
+  {
+   "id": "25HB0037",
+   "url": "https://transparency.dpwh.gov.ph/?project=25HB0037",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM -BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/FACILITIES TO SUPPORT SOCIAL SERVICES - CONSTRUCTION (COMPLETION) OF MULTI-PURPOSE BUILDING, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4930474,
+   "completed": "2025-06-16",
+   "year": 2025
+  },
+  {
+   "id": "25HB0049",
+   "url": "https://transparency.dpwh.gov.ph/?project=25HB0049",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTRUCTURE PROGRAM - TRIP) - JCT. (TER) ITUM - DUAY - PAYAO ROAD, DUERO LEADING TO CAMP VERDE NATURE PARK, DUERO,",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9749999,
+   "completed": "2025-06-04",
+   "year": 2025
+  },
+  {
+   "id": "25HB0135",
+   "url": "https://transparency.dpwh.gov.ph/?project=25HB0135",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM BASIC INFRASTRUCTURE PROGRAM (BIP) MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SOCIAL SERVICES CONSTRUCTION (COMPLETION) OF DUERO LEGISLATIVE BUILDING, BRGY. SAN PEDRO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 14399249,
+   "completed": "2026-06-18",
+   "year": 2025
+  },
+  {
+   "id": "25HB0151",
+   "url": "https://transparency.dpwh.gov.ph/?project=25HB0151",
+   "description": "CONCRETING OF BRGY. MAWI FMR, BRGY. MAWI, DUERO, BOHOL STA. 0+000.00 - STA. 0+093.50; STA. 0+299.40 - STA. 0+492.00",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 14475084,
+   "completed": "2026-01-08",
+   "year": 2025
+  },
+  {
+   "id": "25HB0153",
+   "url": "https://transparency.dpwh.gov.ph/?project=25HB0153",
+   "description": "CONSTRUCTION OF ELEMENTARY AND SECONDARY CLASSROOMS - CONSTRUCTION OF SCHOOL BUILDING 1STY 1CL WITH TOILET, GUINSULARAN ELEMENTARY SCHOOL, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4820931,
+   "completed": "2026-05-03",
+   "year": 2025
+  },
+  {
+   "id": "24H00031",
+   "url": "https://transparency.dpwh.gov.ph/?project=24H00031",
+   "description": "CSSP, SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - FLOOD MITIGATION STRUCTURES PROTECTING MAJOR/STRATEGIC PUBLIC BUILDINGS/FACILITIES, CONSTRUCTION OF DIKE AT SAN ANTONIO RIVER, BRGY. SAN ANTONIO, DUERO, BOHOL",
+   "status": "On-Going",
+   "progress": 95.0,
+   "amount_php": 173600000,
+   "completed": null,
+   "year": 2024
+  },
+  {
+   "id": "24HB0023",
+   "url": "https://transparency.dpwh.gov.ph/?project=24HB0023",
+   "description": "ORGANIZATIONAL OUTCOME 2: PROTECT LIVES AND PROPERTIES AGAINST MAJOR FLOODS - FLOOD MANAGEMENT PROGRAM - CONSTRUCTION/MAITENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEM - CONST. OF FLOOD CONTROL AT ALEJAWAN RIVER (BOTH SIDES), DUERO AND JAGNA,",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 39199915,
+   "completed": "2024-06-15",
+   "year": 2024
+  },
+  {
+   "id": "24HB0037",
+   "url": "https://transparency.dpwh.gov.ph/?project=24HB0037",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - CONSTRUCTION/ IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTRUCTURE PROGRAM - TRIP) - JCT. (TER) ITUM - DUAY - PAYAO ROAD, DUERO LEADING TO CAMP VERDE NATURE PARK, DUERO",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9767887,
+   "completed": "2024-05-06",
+   "year": 2024
+  },
+  {
+   "id": "24HB0072",
+   "url": "https://transparency.dpwh.gov.ph/?project=24HB0072",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS / FACILITIES TO SUPPORT SOCIAL SERVICES - CONSTRUCTION OF MULTI-PURPOSE BUILDING, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4950000,
+   "completed": "2024-07-13",
+   "year": 2024
+  },
+  {
+   "id": "24HB0115",
+   "url": "https://transparency.dpwh.gov.ph/?project=24HB0115",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - BASIC INFRASTRUCTURE PROGRAM (BIP) - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/STRATEGIC PUBLIC BUILDINGS/FACILITIES - CONSTRUCTION OF ROADS, DUERO, BOHOL STA. 0+300.00 - STA. 1+368.80;",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 34620168,
+   "completed": "2024-09-20",
+   "year": 2024
+  },
+  {
+   "id": "24HB0117",
+   "url": "https://transparency.dpwh.gov.ph/?project=24HB0117",
+   "description": "CONSTRUCTION OF 1-STOREY, 2-CLASSROOM SCHOOL BUILDING IN SAN ISIDRO ELEMENTARY SCHOOL, BRGY. SAN ISIDRO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4945596,
+   "completed": "2024-09-08",
+   "year": 2024
+  },
+  {
+   "id": "24HB0137",
+   "url": "https://transparency.dpwh.gov.ph/?project=24HB0137",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI - PURPOSE BUILDINGS/FACILITIES TO SUPPORT SOCIAL SERVICES -CONSTRUCTION OF MULTI-PURPOSE BUILDING IN DUERO, BOHOL PHASE II",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9800535,
+   "completed": "2024-11-25",
+   "year": 2024
+  },
+  {
+   "id": "24HB0172",
+   "url": "https://transparency.dpwh.gov.ph/?project=24HB0172",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - BASIC INFRASTRUCTURE PROGRAM (BIP) - PUBLIC WATER SUPPLY SYSTEM - CONSTRUCTION OF DUERO WATERWORKS SYSTEM, BRGYS. MADUA SUR, ALEJAWAN, SAN PEDRO, DUERO, BOHOL",
+   "status": "On-Going",
+   "progress": 87.9,
+   "amount_php": 9800000,
+   "completed": null,
+   "year": 2024
+  },
+  {
+   "id": "23HB0026",
+   "url": "https://transparency.dpwh.gov.ph/?project=23HB0026",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SOCIAL SERVICES CONSTRUCTION OF MULTI-PURPOSE BUILDING AT DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9900000,
+   "completed": "2023-09-15",
+   "year": 2023
+  },
+  {
+   "id": "23HB0040",
+   "url": "https://transparency.dpwh.gov.ph/?project=23HB0040",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM CONSTRUCTION/ IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTRUCTURE PROGRAM - TRIP) JCT. (TER) ITUM -DUAY - PAYAO ROAD, DUERO LEADING T",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 3395692,
+   "completed": "2023-03-27",
+   "year": 2023
+  },
+  {
+   "id": "23HB0070",
+   "url": "https://transparency.dpwh.gov.ph/?project=23HB0070",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM BASIC INFRASTRUCTURE PROGRAM BIP - FLOOD MITIGATION STRUCTURES PROTECTING PUBLIC INFRASTRUCTURES/FACILITIES CONSTRUCTION OF GUINSULARAN RIVER CONTROL LOBOGON, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 79000000,
+   "completed": "2024-03-13",
+   "year": 2023
+  },
+  {
+   "id": "23HB0161",
+   "url": "https://transparency.dpwh.gov.ph/?project=23HB0161",
+   "description": "REPAIR/REHABILITATION OF ALEJAWAN RIVER CONTROL (BOTH SIDES), DUERO & JAGNA, BOHOL STA.0+000.00 - STA.0+250.00 B/S",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 96284962,
+   "completed": "2024-03-06",
+   "year": 2023
+  },
+  {
+   "id": "23HB0163",
+   "url": "https://transparency.dpwh.gov.ph/?project=23HB0163",
+   "description": "REHABILITATION/RECONSTRUCTION OF MADUA RIVER CONTROL, DUERO, BOHOL STA.0+000.00 - STA. 0+500.00",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 96280926,
+   "completed": "2024-04-22",
+   "year": 2023
+  },
+  {
+   "id": "22HB0006",
+   "url": "https://transparency.dpwh.gov.ph/?project=22HB0006",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM -CONSTRUCTION/ IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTRUCTURE PROGRAM - TRIP)- JCT. (TER) ITUM - DUAY - PAYAO ROAD, DUERO LEADING TO CAMP VERDE NATURE PARK IN DUERO",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 7349997,
+   "completed": "2022-04-19",
+   "year": 2022
+  },
+  {
+   "id": "22HB0015",
+   "url": "https://transparency.dpwh.gov.ph/?project=22HB0015",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM -BASIC INFRASTRUCTURE PROGRAM (BIP)-ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES- CONSTRUCTION OF ROAD AT BARANGAY LANGKIS, DUERO, BOHOL STA.0+000.00-",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4851000,
+   "completed": "2022-04-10",
+   "year": 2022
+  },
+  {
+   "id": "22HB0017",
+   "url": "https://transparency.dpwh.gov.ph/?project=22HB0017",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM -BASIC INFRASTRUTURE PROGRAM (BIP)- MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SOCIAL SERVICES- CONSTRUCTION OF MULTI-PURPOSE BUILDING, BARANGAY IMELDA, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4872628,
+   "completed": "2022-06-27",
+   "year": 2022
+  },
+  {
+   "id": "22HB0039",
+   "url": "https://transparency.dpwh.gov.ph/?project=22HB0039",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM- SUSTAINABLE INFTRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - MULTI-PURPOSE BUILDINGS/FACILITIES TO SUPPORT SOCIAL SERVICES - CONSTRUCTION (COMPLETION) OF MULTI-PURPOSE BUILDING AT BARANGAY SAN PEDRO, DUERO, BOHO",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2763600,
+   "completed": "2022-05-29",
+   "year": 2022
+  },
+  {
+   "id": "22HB0049",
+   "url": "https://transparency.dpwh.gov.ph/?project=22HB0049",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/FACILITIES TO SUPPORT SOCIAL SERVICS - CONSTRUCTION OF MULTI-PURPOSE BUILDING, BARANGAY SAN ANTONIO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4932087,
+   "completed": "2022-08-13",
+   "year": 2022
+  },
+  {
+   "id": "22HB0146",
+   "url": "https://transparency.dpwh.gov.ph/?project=22HB0146",
+   "description": "REPAIR/REHABILITATION OF SAN ANTONIO RIVER CONTROL, DUERO, BOHOL STA. 0+000-STA. 0+099.43, BOTH SIDE, STA. 0+800.00-STA. 0+867.50 RIGHT SIDE, STA. 0+910.00-STA. 0+925.83 LEFT SIDE",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 28948912,
+   "completed": "2022-11-02",
+   "year": 2022
+  },
+  {
+   "id": "21HB0002",
+   "url": "https://transparency.dpwh.gov.ph/?project=21HB0002",
+   "description": "LOCAL PROGRAM-LOCAL INFRASTRUCTURE PROGRAM BUILDINGS AND OTHER STRUCTURES MULTIPURPOSE/FACILITIES CONSTRUCTION OF MULTI-PURPOSE BUILDING, BARANGAY ALEJAWAN, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4850745,
+   "completed": "2021-07-06",
+   "year": 2021
+  },
+  {
+   "id": "21HB0026",
+   "url": "https://transparency.dpwh.gov.ph/?project=21HB0026",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - CONSTRUCTION/IMPROVEMENT TO ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTURE PROGRAM -TRIP), JCT. (TER) ITUM-DUAY-PAYAO ROAD, DUERO LEADING TO CAMP VERDE NATURE PARK IN DUERO, BOHOL,",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4891325,
+   "completed": "2021-05-20",
+   "year": 2021
+  },
+  {
+   "id": "21HB0070",
+   "url": "https://transparency.dpwh.gov.ph/?project=21HB0070",
+   "description": "LOCAL PROGRAM - LOCAL INFRASTRUCTURE PROGRAM - BUILDINGS AND OTHER STRUCTURES - MULTI-PURPOSE/FACILITIES, CONSTRUCTION OF MULTI-PURPOSE BUILDING, BRGY. SAN PEDRO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 3957449,
+   "completed": "2021-08-25",
+   "year": 2021
+  },
+  {
+   "id": "21HB0071",
+   "url": "https://transparency.dpwh.gov.ph/?project=21HB0071",
+   "description": "LOCAL PROGRAM-LOCAL INFRASTRUCTURE PROGRAM - BUILDINGS AND OTHER STRUCTURES MULTIPURPOSE/FACILITIES CONSTRUCTION OF EVACUATION CENTER IN BARANGAY MADUA NORTE, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2380085,
+   "completed": "2021-07-25",
+   "year": 2021
+  },
+  {
+   "id": "21HB0072",
+   "url": "https://transparency.dpwh.gov.ph/?project=21HB0072",
+   "description": "LOCAL PROGRAM - LOCAL INFRASTRUCTURE PROGRAM - BUILDINGS AND OTHER STRUCTURES - MULTI-PURPOSE/FACILITIES, CONSTRUCTION OF EVACUATION CENTER, BARANGAY MADUA NORTE, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 1939248,
+   "completed": "2021-11-06",
+   "year": 2021
+  },
+  {
+   "id": "21HB0100",
+   "url": "https://transparency.dpwh.gov.ph/?project=21HB0100",
+   "description": "LOCAL PROGRAM - LOCAL INFRASTRUCTURE PROGRAM - BUILDINGS AND OTHER STRUCTURES - MULTIPURPOSE/FACILITIES - CONSTRUCTION (COMPLETION) OF MULTI-PURPOSE BUILDING (MUNICIPAL GYM), BRGY. SAN PEDRO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2898498,
+   "completed": "2021-07-25",
+   "year": 2021
+  },
+  {
+   "id": "21HB0125",
+   "url": "https://transparency.dpwh.gov.ph/?project=21HB0125",
+   "description": "LOCAL PROGRAM - LOCAL INFRASTRUCTURE PROGRAM -BUILDINGS AND OTHER STRUCTURES - MULTIPURPOSE/FACILITIES - CONSTRUCTION OF MULTI-PURPOSE BUILDING AT ITUM, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4851000,
+   "completed": "2021-08-24",
+   "year": 2021
+  },
+  {
+   "id": "20HB0008",
+   "url": "https://transparency.dpwh.gov.ph/?project=20HB0008",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM, CONST./IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS, JCT. (TER) ITUM-DUAY-PAYAO ROAD, DUERO LEADING TO CAMP VERDE NATURE PARK IN DUERO, BOHOL, STA. 003+788.26 - STA. 004+188.26",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9799996,
+   "completed": "2020-07-24",
+   "year": 2020
+  },
+  {
+   "id": "20HB0011",
+   "url": "https://transparency.dpwh.gov.ph/?project=20HB0011",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM, CONST./IMPROVEMENT OF ACCESS ROADS LEADING TO TRADES, INDUSTRIES AND ECONOMIC ZONES, JCT. (TER) ITUM-DUAY-PAYAO-ESKAYA ROAD IN SUPPORT OF THE AGRIBUSINESS INDUSTRY, DUERO, BOHOL, STA. 03+331.07 - STA. 03+603.30; ST",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9459821,
+   "completed": "2020-07-24",
+   "year": 2020
+  },
+  {
+   "id": "20HB0083",
+   "url": "https://transparency.dpwh.gov.ph/?project=20HB0083",
+   "description": "LOCAL PROGRAM- CONSTRUCTION/REPAIR/REHABILITATION/IMPROVEMENT OF VARIOUS INFRASTRUCTURE INCLUDING LOCAL PROJECTS - BUILDING AND OTHER STRUCTURES - MULTIPURPOSE/FACILITIES -CONSTRUCTION OF MULTI-PURPOSE BUILDING BRGY. POBLACION (SAN PEDRO), DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4654997,
+   "completed": "2020-06-29",
+   "year": 2020
+  },
+  {
+   "id": "20HB0104",
+   "url": "https://transparency.dpwh.gov.ph/?project=20HB0104",
+   "description": "LOCAL PROGRAM-LOCAL INFRA PROGRAM-BUILDINGS & OTHER STRUCTURES - MULTIPURPOSE/FACILITIES - CONSTRUCTION OF MULTI-PURPOSE BUILDING AT BRGY. SAN ISIDRO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4826286,
+   "completed": "2021-01-23",
+   "year": 2020
+  },
+  {
+   "id": "19HB0017",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0017",
+   "description": "CONSTRUCTION OF FLOOD MITIGATION STRUCTURE - CONSTRUCTION OF DUERO SHORE PROTECTION (PHASE III), DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9305168,
+   "completed": "2019-09-29",
+   "year": 2019
+  },
+  {
+   "id": "19HB0026",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0026",
+   "description": "PROTECT LIVES AND PROPERTIES AGAINST MAJOR FLOOD CONTROL, CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS, ALEJAWAN RIVER CONTROL, ALEJAWAN JAGNA & DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9305168,
+   "completed": "2019-11-02",
+   "year": 2019
+  },
+  {
+   "id": "19HB0058",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0058",
+   "description": "ORGANIZATIONAL OUTCOME 2: PROTECT LIVES AND PROPERTIES AGAINST MAJOR FLOODS-CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS-CONSTRUCTION OF SAN ANTONIO RIVER CONTROL, DUERO, BOHOL STA. 0+620.00-STA. 0+674.00(REPAIR OF DAMAGED",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9302168,
+   "completed": "2019-10-23",
+   "year": 2019
+  },
+  {
+   "id": "19HB0093",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0093",
+   "description": "CONSTRUCTION OF LEVEL III WATERWORKS SYSTEM, BRGY. ANGILAN, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 1913031,
+   "completed": "2019-08-25",
+   "year": 2019
+  },
+  {
+   "id": "19HB0105",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0105",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS JCT. (TER) ITUM-DUAY-PAYAO ROAD, DUERO LEADING TO CAMP VERDE NATURE PARK IN DUERO, BOHOL STA. 2+340 - STA. 2+740",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9305168,
+   "completed": "2019-10-17",
+   "year": 2019
+  },
+  {
+   "id": "19HB0118",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0118",
+   "description": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO TRADES, INDUSTRIES AND ECONOMIC ZONES-JCT. (TER) ITUM-DUAY-PAYAO-ESKAYA ROAD IN SUPPORT OF THE AGRIBUSINESS INDUSTRY, DUERO, BOHOL STA.002+740.00-STA.003+169.54 W/",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9310168,
+   "completed": "2019-08-18",
+   "year": 2019
+  },
+  {
+   "id": "19HB0138",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0138",
+   "description": "LOCAL INFRASTRUCTURE PROGRAM BUILDINGS AND OTHER STRUCTURES MULTIPURPOSE/FACILITIES IMPROVEMENT OF MULTI-PURPOSE BUILDING (DUERO MUNICIPAL GYM) DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4801168,
+   "completed": "2019-11-06",
+   "year": 2019
+  },
+  {
+   "id": "19HB0174",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0174",
+   "description": "LOCAL INFRASTRUCTURE PROGRAM BUILDINGS AND OTHER STRUCTURES MULTI-PURPOSE/FACILITIES CONSTRUCTION OF COVERED COURT IN SAN PEDRO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 1900791,
+   "completed": "2019-11-15",
+   "year": 2019
+  },
+  {
+   "id": "19HB0204",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HB0204",
+   "description": "CONSTRUCTION/REHABILITATION OF WATER SUPPLY/SEPTAGE & SEWERAGE RAIN WATER COLLECTOR SYSTEM CLUSTER 2:1. CONSTRUCTION/REHABILITATION OF WATER SUPPLY/RAIN WATER COLLECTORS DUAY PRIMARY SCHOOL, DUERO, BOHOL2. CONSTRUCTION/REHABILITATION OF WATER SUPPLY/",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 1622237,
+   "completed": "2020-01-14",
+   "year": 2019
+  },
+  {
+   "id": "19HC0032",
+   "url": "https://transparency.dpwh.gov.ph/?project=19HC0032",
+   "description": "CONSTRUCTION/COMPLETION OF MULTI-PURPOSE BUILDING, MAWI, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 950000,
+   "completed": "2019-10-15",
+   "year": 2019
+  },
+  {
+   "id": "18HB0023",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0023",
+   "description": "RETROFITTING/STRENGTHENING OF PERMANENT BRIDGES, ALEJAWAN BRIDGE ALONG TER (TAGBILARAN-JAGNA), K0191+967, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 11115916,
+   "completed": "2018-04-27",
+   "year": 2018
+  },
+  {
+   "id": "18HB0040",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0040",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF GUINSULARAN RIVER CONTROL, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9050000,
+   "completed": "2018-05-26",
+   "year": 2018
+  },
+  {
+   "id": "18HB0041",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0041",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF SAN ANTONIO RIVER CONTROL, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9457000,
+   "completed": "2018-05-26",
+   "year": 2018
+  },
+  {
+   "id": "18HB0042",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0042",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF DUERO SHORE PROTECTION, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9457012,
+   "completed": "2018-06-08",
+   "year": 2018
+  },
+  {
+   "id": "18HB0059",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0059",
+   "description": "CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO TRADES, INDUSTRIES AND ECONOMIC ZONES, JCT. (TER) ITUM-DUAY-PAYAO-ESKAYA ROAD IN SUPPORT OF THE AGRIBUSINESS INDUSTRY, DUERO, BOHOL KO 2+040.00-KO 2+855.00",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 18619000,
+   "completed": "2018-08-16",
+   "year": 2018
+  },
+  {
+   "id": "18HB0077",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0077",
+   "description": "CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO TOURISM DESTINATIONS, JCT. (TER) ITUM-DUAY-PAYAO ROAD, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 22661509,
+   "completed": "2018-08-23",
+   "year": 2018
+  },
+  {
+   "id": "18HB0099",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0099",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF MADUA NORTE RIVER CONTROL, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4655000,
+   "completed": "2018-07-08",
+   "year": 2018
+  },
+  {
+   "id": "18HB0100",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0100",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF MADUA SUR RIVER CONTROL, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4655000,
+   "completed": "2018-07-08",
+   "year": 2018
+  },
+  {
+   "id": "18HB0110",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0110",
+   "description": "CONSTRUCTION OF MULTI-PURPOSE BUILDING BANGWALOG, DUERO,BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4748547,
+   "completed": "2018-08-22",
+   "year": 2018
+  },
+  {
+   "id": "18HB0139",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0139",
+   "description": "COMPLETION OF COVERED COURT, BARANGAY SAN ANTONIO, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4753168,
+   "completed": "2018-10-09",
+   "year": 2018
+  },
+  {
+   "id": "18HB0175",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0175",
+   "description": "CONSTRUCTION AND COMPLETION OF 2 STOREYT-8 CLASSROOMS DUERO NATIONAL HIGH SCHOOL DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 16536948,
+   "completed": "2018-12-26",
+   "year": 2018
+  },
+  {
+   "id": "18HB0179",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HB0179",
+   "description": "CONSTRUCTION AND COMPLETION OF 3 STOREYT-6 CLASSROOMS DUERO CENTRAL ELEMENTARY SCHOOL DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 13411897,
+   "completed": "2018-12-29",
+   "year": 2018
+  },
+  {
+   "id": "18HC0038",
+   "url": "https://transparency.dpwh.gov.ph/?project=18HC0038",
+   "description": "CY 2018 LOCAL INFRASTRUCTURE PROGRAM - REPAIR/REHABILITATION OF MULTI-PURPOSE BUILDING BARANGAY MAWI, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2112660,
+   "completed": "2018-07-15",
+   "year": 2018
+  },
+  {
+   "id": "17HB0026",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0026",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF DUERO SHORE PROTECTION, DUERO, BOHOL, SECTION 1: STA. 00+000 - STA.00+157.30; SECTION 2: STA. 00+000 - STA. 00+178.00",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9303336,
+   "completed": "2017-08-25",
+   "year": 2017
+  },
+  {
+   "id": "17HB0027",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0027",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF SAN ANTONIO RIVER CONTROL, SAN ANTONIO, DUERO, BOHOL, STA. 0+220.00 - STA. 0+391.00 (RIGHT SIDE); STA. 0+220.00 - STA. 0+269.48, STA. 0+370.65 - STA.0+492 (LEF",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9310000,
+   "completed": "2017-08-23",
+   "year": 2017
+  },
+  {
+   "id": "17HB0028",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0028",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF ALEJAWAN RIVER CONTROL, ALEJAWAN JAGNA & DUERO, BOHOL, STA. 1+160.00 - STA. 1+368.00 - ALEJAWAN, JAGNA SECTION; STA. 0+960.00 - STA. 1+168.00 - ALEJAWAN, DUERO",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9310000,
+   "completed": "2017-09-08",
+   "year": 2017
+  },
+  {
+   "id": "17HB0038",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0038",
+   "description": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF GUINSULARAN RIVER CONTROL, STA. 0+000 - STA. 0+299.50, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9309000,
+   "completed": "2017-09-14",
+   "year": 2017
+  },
+  {
+   "id": "17HB0079",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0079",
+   "description": "(P00142462VS-CW1) - CONSTRUCTION OF SAN ANTONIO RIVER CONTROL, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9309000,
+   "completed": "2017-12-31",
+   "year": 2017
+  },
+  {
+   "id": "17HB0082",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0082",
+   "description": "(POO141453VS-CW1) COMPLETION OF MUNICIPAL CULTURAL CENTER AT BRGY. SAN PEDRO (POBLACION), DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 1837472,
+   "completed": "2017-10-22",
+   "year": 2017
+  },
+  {
+   "id": "17HB0084",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0084",
+   "description": "(P00143735VS-CW1) CONCRETING OF TOURISM ROAD FROM ILAYA-ANGILAN-BANGWALOG-TAYTAY, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 9405000,
+   "completed": "2018-02-08",
+   "year": 2017
+  },
+  {
+   "id": "17HB0089",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0089",
+   "description": "CONSTRUCTION/REHABILITATION OF WATER SUPPLY/SEPTAGE AND SEWERAGE/RAINWATER COLLECTORS - RAINWATER COLLECTION SYSTEM, SAN ISIDRO E/S, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 168933,
+   "completed": "2017-08-04",
+   "year": 2017
+  },
+  {
+   "id": "17HB0090",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0090",
+   "description": "CONSTRUCTION/REHABILITATION OF WATER SUPPLY/SEPTAGE AND SEWERAGE/RAINWATER COLLECTORS - RAINWATER COLLECTION SYSTEM, GUBA E/S, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 168933,
+   "completed": "2017-08-04",
+   "year": 2017
+  },
+  {
+   "id": "17HB0091",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0091",
+   "description": "CONSTRUCTION/REHABILITATION OF WATER SUPPLY/SEPTAGE AND SEWERAGE/RAINWATER COLLECTORS - RAINWATER COLLECTION SYSTEM, MADUA SUR E/S, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 168933,
+   "completed": "2017-08-04",
+   "year": 2017
+  },
+  {
+   "id": "17HB0092",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0092",
+   "description": "CONSTRUCTION/REHABILITATION OF WATER SUPPLY/SEPTAGE AND SEWERAGE/RAINWATER COLLECTORS - RAINWATER COLLECTION SYSTEM, BANGWALOG NHS, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 168933,
+   "completed": "2017-08-04",
+   "year": 2017
+  },
+  {
+   "id": "17HB0112",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0112",
+   "description": "CONSTRUCTION/REHABILITATION OF WATER SUPPLY/SEPTAGE AND SEWERAGE/RAINWATER COLLECTOR - RAINWATER COLLECTION SYSTEM, BUAYAHA E/S, BUAYAHAN, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 168660,
+   "completed": "2017-09-06",
+   "year": 2017
+  },
+  {
+   "id": "17HB0127",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0127",
+   "description": "CONSTRUCTION OF BANGWALOG H/S (1-STOREY/2 CLASSROOMS 7M X 9M) UNDER K-10 SCHOOL BUILDING PROGRAM, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2607339,
+   "completed": "2018-03-19",
+   "year": 2017
+  },
+  {
+   "id": "17HB0128",
+   "url": "https://transparency.dpwh.gov.ph/?project=17HB0128",
+   "description": "CONSTRUCTION OF TAYTAY ELEM. SCHOOL (1-STOREY/2 CLASSROOMS 7M X 9M) UNDER K-10 SCHOOL BUILDING PROGRAM, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2608649,
+   "completed": "2018-03-19",
+   "year": 2017
+  },
+  {
+   "id": "16HB0020",
+   "url": "https://transparency.dpwh.gov.ph/?project=16HB0020",
+   "description": "CONCRETING/IMPROVEMENT OF LOBOGON-DANAO-DUAY ROAD, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 4775283,
+   "completed": "2016-06-26",
+   "year": 2016
+  },
+  {
+   "id": "16HB0048",
+   "url": "https://transparency.dpwh.gov.ph/?project=16HB0048",
+   "description": "CONCRETING/IMPROVEMENT OF FMR (LOBOGON-DANAO-DUAY), DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 1925000,
+   "completed": "2016-08-16",
+   "year": 2016
+  },
+  {
+   "id": "16HB0068",
+   "url": "https://transparency.dpwh.gov.ph/?project=16HB0068",
+   "description": "LOCAL BRIDGES, DUAY BRIDGE ALONG ITUM-DUAY-PAYAO ROAD, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2460120,
+   "completed": "2016-11-30",
+   "year": 2016
+  },
+  {
+   "id": "16HB0069",
+   "url": "https://transparency.dpwh.gov.ph/?project=16HB0069",
+   "description": "LOCAL BRIDGES, LA ROCA BRIDGE, LOBOGON, DUERO, BOHOL",
+   "status": "Completed",
+   "progress": 100.0,
+   "amount_php": 2616564,
+   "completed": "2016-11-30",
+   "year": 2016
+  }
+ ]
+}

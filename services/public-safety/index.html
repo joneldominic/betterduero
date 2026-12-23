@@ -13,22 +13,20 @@
     <meta name="theme-color" content="#0032a0" />
     <link rel="icon" type="image/svg+xml" href="../../assets/images/logo/favicon.svg" />
     <link rel="manifest" href="../../manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous" />
-    <link rel="stylesheet" href="../../assets/css/style.css" />
-    <link rel="stylesheet" href="../../assets/css/responsive.css" />
-    <link rel="stylesheet" href="../../assets/css/accessibility.css" />
-    <link rel="stylesheet" href="../../assets/css/footer.css" />
-    <link rel="stylesheet" href="../../assets/css/duero.css" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/css/icons.css?v=0e041664" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=708d1641" />
+    <link rel="stylesheet" href="../../assets/css/responsive.css?v=137d9022" />
+    <link rel="stylesheet" href="../../assets/css/accessibility.css?v=9e571e88" />
+    <link rel="stylesheet" href="../../assets/css/footer.css?v=9d85226c" />
+    <link rel="stylesheet" href="../../assets/css/duero.css?v=d88b602f" />
   </head>
   <body>
     <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
 
-    <div class="notice-strip">
+    <div class="notice-strip" role="region" aria-labelledby="site-notice">
       <div class="container">
-        <span data-i18n="notice-text">Community-run site. Not an official government website.</span>
+        <span id="site-notice" data-i18n="notice-text">Community-run site. Not an official government website.</span>
         <a href="https://duerobohol.gov.ph/" target="_blank" rel="noopener noreferrer"><span data-i18n="notice-link">Official municipal website</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
       </div>
     </div>
@@ -48,16 +46,16 @@
     <header class="site-header">
       <div class="container header-inner">
         <div class="logo-container">
-          <a href="../../"><img src="../../assets/images/logo/better-duero-logo.svg" alt="Better Duero" class="logo-img" width="202" height="48" /></a>
+          <a href="../../" class="brand" aria-label="Better Duero"><img src="../../assets/images/logo/mark.svg" alt="" class="logo-img" width="45" height="49" /><span class="brand-name" aria-hidden="true"><span>Better</span><span>Duero <span class="brand-prov">Bohol</span></span></span></a>
         </div>
         <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="aria-main-nav">
           <ul>
             <li><a href="../../" data-i18n="nav-home">Home</a></li>
-            <li class="has-dropdown"><a href="../../services/" class="active" aria-haspopup="true" aria-expanded="false" data-i18n="nav-services">Services</a><ul class="dropdown-menu"><li><a href="../../services/business/" data-i18n="nav-business">Business</a></li><li><a href="../../services/tax-payments/" data-i18n="nav-tax">Tax payments</a></li><li><a href="../../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li></ul></li>
+            <li class="has-dropdown"><a href="../../services/" class="active" aria-haspopup="true" aria-expanded="false" data-i18n="nav-services">Services</a><ul class="dropdown-menu"><li><a href="../../services/" data-i18n="home-services-all">All services</a></li><li><a href="../../services/business/" data-i18n="nav-business">Business</a></li><li><a href="../../services/tax-payments/" data-i18n="nav-tax">Tax payments</a></li><li><a href="../../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li></ul></li>
             <li class="has-dropdown"><a href="../../government/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-government">Government</a><ul class="dropdown-menu"><li><a href="../../government/" data-i18n="nav-officials">Officials</a></li><li><a href="../../government/barangays/" data-i18n="nav-barangays">Barangays</a></li><li><a href="../../legislative/" data-i18n="nav-legislative">Ordinances and resolutions</a></li></ul></li>
             <li><a href="../../statistics/" data-i18n="nav-statistics">Statistics</a></li>
             <li><a href="../../budget/" data-i18n="nav-budget">Budget</a></li>
-            <li><a href="../../places/" data-i18n="nav-places">Places</a></li>
+            <li class="has-dropdown"><a href="../../places/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-places">Places</a><ul class="dropdown-menu"><li><a href="../../places/" data-i18n="pl-title">Places and fiesta</a></li><li><a href="../../map/" data-i18n="mp-title">Map of Duero</a></li></ul></li>
             <li><a href="../../contact/" data-i18n="nav-contact">Contact</a></li>
           </ul>
         </nav>
@@ -96,7 +94,6 @@
       <section class="page-header">
         <div class="container">
           <div class="page-header-content">
-            <span class="page-header-badge"><i class="bi bi-telephone-fill" aria-hidden="true"></i> <span data-i18n="safe-title">Emergency and safety</span></span>
             <h1 data-i18n="safe-h1">Emergency numbers</h1>
             <p class="page-header-desc" data-i18n="safe-desc">In an emergency, call 911 first.</p>
           </div>
@@ -118,28 +115,28 @@
               <a class="hotline-number" href="tel:09985986419"><i class="bi bi-shield-fill" aria-hidden="true"></i> 0998-598-6419</a>
 
               <p class="confidence confidence--two" data-i18n="conf-two">Two sources agree on this number</p>
-              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="sources">Sources:</span> <a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>; <a href="https://www.facebook.com/people/Duero-Police-Station-e-Reklamo/100067044835960/" target="_blank" rel="noopener noreferrer">Duero Police Station e-Reklamo Facebook page<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item source-item--short" title="Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)"><a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item"><a href="https://www.facebook.com/people/Duero-Police-Station-e-Reklamo/100067044835960/" target="_blank" rel="noopener noreferrer">Duero Police Station e-Reklamo Facebook page<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
             </li>
             <li class="hotline-entry">
               <h2 data-i18n="hl-mdrrmo">MDRRMO Duero, disaster and rescue</h2>
               <a class="hotline-number" href="tel:09082048283"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> 0908-204-8283</a><p><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:mdrrmoduero@gmail.com">mdrrmoduero@gmail.com</a></p>
 
               <p class="confidence confidence--two" data-i18n="conf-two">Two sources agree on this number</p>
-              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="sources">Sources:</span> <a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>; <a href="https://www.facebook.com/MDRRMODuero/" target="_blank" rel="noopener noreferrer">MDRRMO Duero Facebook page<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item source-item--short" title="Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)"><a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item source-item--short"><a href="https://www.facebook.com/MDRRMODuero/" target="_blank" rel="noopener noreferrer">MDRRMO Duero Facebook page<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
             </li>
             <li class="hotline-entry">
               <h2 data-i18n="hl-bfp">Duero Fire Station</h2>
               <a class="hotline-number" href="tel:09811886037"><i class="bi bi-fire" aria-hidden="true"></i> 0981-188-6037</a>
 
               <p class="confidence confidence--one" data-i18n="conf-one">One source only. Not confirmed yet; in an emergency call 911.</p>
-              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="source">Source:</span> <a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="source">Source:</span> <span class="source-item source-item--short" title="Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)"><a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
             </li>
             <li class="hotline-entry">
               <h2 data-i18n="hl-rhu">Rural Health Unit</h2>
               <a class="hotline-number" href="tel:09616180608"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> 0961-618-0608</a>
 
               <p class="confidence confidence--one" data-i18n="conf-one">One source only. Not confirmed yet; in an emergency call 911.</p>
-              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="source">Source:</span> <a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+              <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="source">Source:</span> <span class="source-item source-item--short" title="Public Safety Directory, bfpr7.com (Bohol tab; page carries DILG logo, footer names only a developer)"><a href="https://psd.bfpr7.com/" target="_blank" rel="noopener noreferrer">Public Safety Directory, bfpr7.com<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
             </li>
             <li class="hotline-entry">
               <h2 data-i18n="hl-8888">Citizens&#x27; Complaint Hotline</h2>
@@ -153,14 +150,7 @@
     </section>
     <section class="section bg-alt">
       <div class="container">
-        <div class="pending-box">
-        <i class="bi bi-hourglass-split" aria-hidden="true"></i>
-        <div>
-          <span class="pending-label" data-i18n="pending-title">Not yet available</span>
-          <h2 data-i18n="safe-missing-h">Hospital, ambulance and evacuation centers</h2>
-          <p data-i18n="safe-missing">We have no confirmed direct numbers for a hospital or an ambulance, and no confirmed list of evacuation centers. Call 911 or MDRRMO Duero.</p>
-        </div>
-      </div>
+        <div class="section-intro"><h2 data-i18n="safe-missing-h">Hospital, ambulance and evacuation centers</h2><p data-i18n="safe-missing">We have no confirmed direct numbers for a hospital or an ambulance, and no confirmed list of evacuation centers. Call 911 or MDRRMO Duero.</p></div><ul class="service-blanks"><li><h3 data-i18n="safe-hosp">Nearest hospital</h3><ul class="blank-list"><li class="blank-line"><b data-i18n="st-name">Name</b><span data-i18n="pending-title">Not yet available</span></li><li class="blank-line"><b data-i18n="blank-phone">Phone</b><span data-i18n="pending-title">Not yet available</span></li><li class="blank-line"><b data-i18n="blank-address">Address</b><span data-i18n="pending-title">Not yet available</span></li></ul></li><li><h3 data-i18n="safe-amb">Ambulance</h3><ul class="blank-list"><li class="blank-line"><b data-i18n="blank-phone">Phone</b><span data-i18n="pending-title">Not yet available</span></li><li class="blank-line"><b data-i18n="blank-runs">Who runs it</b><span data-i18n="pending-title">Not yet available</span></li></ul></li><li><h3 data-i18n="safe-evac">Evacuation centers</h3><ul class="blank-list"><li class="blank-line"><b data-i18n="blank-locations">Locations</b><span data-i18n="pending-title">Not yet available</span></li><li class="blank-line"><b data-i18n="blank-contact">Who to call</b><span data-i18n="pending-title">Not yet available</span></li></ul></li></ul>
         <p class="data-source" data-i18n="safe-offline">This page is saved on your phone after your first visit, so you can open it without a signal.</p>
       </div>
     </section>
@@ -170,13 +160,13 @@
       <div class="container">
         <div class="footer-main-new">
           <div class="footer-brand">
-            <img src="../../assets/images/logo/better-duero-logo-white.svg" alt="Better Duero" class="footer-logo" width="236" height="56" loading="lazy" />
+            <p class="brand brand--footer footer-logo" aria-label="Better Duero" role="img"><img src="../../assets/images/logo/mark-white.svg" alt="" class="logo-img" width="45" height="49" loading="lazy" /><span class="brand-name" aria-hidden="true"><span>Better</span><span>Duero <span class="brand-prov">Bohol</span></span></span></p>
             <p class="footer-tagline" data-i18n="footer-tagline">Public information about Duero, Bohol, gathered in one place by volunteers.</p>
             <p class="footer-note" data-i18n="footer-disclaimer">Not an official government website. Please confirm with the municipal hall before you act on anything here.</p>
           </div>
           <div class="footer-column">
             <h2 data-i18n="footer-quick">Quick links</h2>
-            <ul class="footer-links-new"><li><a href="../../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li><li><a href="../../services/" data-i18n="nav-services">Services</a></li><li><a href="../../budget/" data-i18n="nav-budget">Budget</a></li><li><a href="../../faq/" data-i18n="footer-faq">Questions and answers</a></li><li><a href="../../sitemap/" data-i18n="footer-sitemap">Site map</a></li></ul>
+            <ul class="footer-links-new"><li><a href="../../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li><li><a href="../../news/" data-i18n="nw-title">News and updates</a></li><li><a href="../../services/" data-i18n="nav-services">Services</a></li><li><a href="../../budget/" data-i18n="nav-budget">Budget</a></li><li><a href="../../faq/" data-i18n="footer-faq">Questions and answers</a></li><li><a href="../../sitemap/" data-i18n="footer-sitemap">Site map</a></li></ul>
           </div>
           <div class="footer-column">
             <h2 data-i18n="footer-resources">Resources</h2>
@@ -189,8 +179,7 @@
         </div>
         <div class="footer-bottom-new">
           <div class="footer-copyright">
-            <span class="footer-copyright-license">MIT | CC BY 4.0</span>
-            <span class="footer-copyright-text"><a href="https://github.com/BetterSolano/bettersolano" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-credit">Built from Better Solano by Ramon Logan Jr. and contributors, with changes for Duero.</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
+            <span class="footer-copyright-license">&copy; 2026 Better Duero. MIT | CC BY 4.0</span>
             <span class="footer-copyright-text"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-rates">Rates by Exchange Rate API</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
             <span class="footer-copyright-text"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-weather">Weather by Open-Meteo</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
             <span class="footer-version"><i class="bi bi-boxes" aria-hidden="true"></i> v0.1.0</span>
@@ -199,9 +188,9 @@
       </div>
     </footer>
 
-    <script defer src="../../assets/js/translations.js"></script>
-    <script defer src="../../assets/js/i18n.js"></script>
-    <script defer src="../../assets/js/main.js"></script>
-    <script defer src="../../assets/js/info-bar.js"></script>
+    <script defer src="../../assets/js/translations.js?v=757eb1f7"></script>
+    <script defer src="../../assets/js/i18n.js?v=0d06942f"></script>
+    <script defer src="../../assets/js/main.js?v=a02ea454"></script>
+    <script defer src="../../assets/js/info-bar.js?v=cb2b10be"></script>
   </body>
 </html>

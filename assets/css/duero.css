@@ -1,6 +1,17 @@
 /* Better Duero - additions on top of the Better Solano stylesheets.
    Same variables, same card shapes. Nothing here changes the shared design. */
 
+/* Inter, latin letters only (SIL Open Font License, see assets/fonts/inter-OFL.txt).
+   The peso sign is not in this file, so it comes from the device's own font. The Inter file that
+   has it is another 83 KB. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+
 [hidden] {
   display: none !important;
 }
@@ -39,70 +50,71 @@
   text-decoration: underline;
 }
 
-/* Something we could not source, or sources that disagree */
-.pending-box {
+/* A short note */
+.notice :is(h2, h3, h4) {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.notice p {
+  max-width: 75ch;
+  margin: 0 0 6px;
+}
+
+.notice + *,
+.note-list + .notice {
+  margin-top: var(--spacing-md);
+}
+
+/* Something we could not find: like a blank on a form */
+.blank-line {
   display: flex;
-  gap: var(--spacing-sm);
-  align-items: flex-start;
-  background: var(--color-bg-alt);
-  border: 1px dashed #9aa3b2;
-  border-radius: 12px;
-  padding: var(--spacing-md);
-}
-
-.pending-box > i {
-  color: var(--color-primary);
-  font-size: 1.25rem;
-  line-height: 1.4;
-}
-
-.pending-box h2,
-.pending-box h3 {
-  font-size: 1.0625rem;
-  margin-bottom: 4px;
-}
-
-.pending-box p {
-  margin-bottom: 8px;
-  font-size: 0.9375rem;
-}
-
-.pending-box p:last-child {
-  margin-bottom: 0;
-}
-
-.pending-box--warn {
-  background: #fff8e6;
-  border: 1px solid #e0b84a;
-}
-
-.pending-label {
-  display: inline-block;
-  background: #e5e7eb;
-  color: #374151;
-  border-radius: 50px;
-  padding: 2px 10px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  align-items: baseline;
+  gap: 12px;
   margin-bottom: 6px;
 }
 
-.pending-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 8px 24px;
-  margin: var(--spacing-md) 0 0;
+.blank-line :is(h2, h3) {
+  margin: 0;
+  font-size: 1.25rem;
 }
 
-.pending-list li {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  font-size: 0.9375rem;
+.blank-line::before {
+  content: '';
+  order: 1;
+  flex: 1 1 24px;
+  min-width: 24px;
+  border-bottom: 2px dotted #6b7280;
 }
 
-.pending-list i {
-  color: var(--color-text-light);
+.blank-line > span {
+  order: 2;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.blank p {
+  max-width: 70ch;
+  margin-bottom: 8px;
+}
+
+.blank-list {
+  max-width: 640px;
+  margin: var(--spacing-md) 0;
+}
+
+.blank-list .blank-line {
+  margin-bottom: var(--spacing-sm);
+}
+
+@media (max-width: 600px) {
+  .blank .blank-line {
+    flex-wrap: wrap;
+  }
+
+  .blank .blank-line :is(h2, h3) {
+    flex-basis: 100%;
+  }
 }
 
 .stack > * + * {
@@ -137,7 +149,6 @@
 .hotline-entry {
   background: white;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #b91c1c;
   border-radius: 12px;
   padding: var(--spacing-md);
 }
@@ -206,8 +217,47 @@
   padding: var(--spacing-sm) var(--spacing-md);
 }
 
-.barangay-tile:focus {
-  outline: 3px solid var(--color-primary);
+/* The whole card opens the barangay's page */
+.barangay-tile {
+  position: relative;
+}
+
+.barangay-tile h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.barangay-tile:hover {
+  border-color: var(--color-primary);
+}
+
+.barangay-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--spacing-lg);
+}
+
+.barangay-detail .roster--lead {
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+
+.barangay-detail .roster--lead h3 {
+  margin: 0;
+}
+
+.barangay-detail .roster--lead .official {
+  align-items: center;
+}
+
+.barangay-detail .barangay-map {
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+
+@media (max-width: 991px) {
+  .barangay-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .barangay-tile h3 {
@@ -218,10 +268,6 @@
 .barangay-tile p {
   font-size: 0.875rem;
   margin: 0;
-}
-
-.barangay-tile .muted {
-  color: var(--color-text-light);
 }
 
 .pill {
@@ -327,30 +373,6 @@
 .tag-group--out {
   background: #e5e7eb;
   color: #1f2937;
-}
-
-.budget-flags {
-  padding: 16px 24px;
-  background: #fff8e6;
-  border-top: 1px solid #f0d58a;
-}
-
-.budget-flags h4 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #6b4400;
-  font-size: 0.875rem;
-  margin-bottom: 6px;
-}
-
-.budget-flags li {
-  font-size: 0.875rem;
-  color: #3d2a00;
-}
-
-.budget-flags li + li {
-  margin-top: 6px;
 }
 
 .note-list {
@@ -480,25 +502,161 @@
   transform: none;
 }
 
-.councilor-card h3,
-.executive-card h3 {
-  font-size: 1.0625rem;
-  margin-bottom: 4px;
-}
-
-.executive-card .executive-card-header h3 {
-  color: white;
-  font-size: 1.375rem;
-}
-
-.executive-card-body p {
-  font-size: 0.9375rem;
-}
-
 .source-list li {
   padding: 8px 0;
   border-bottom: 1px solid #e5e7eb;
   overflow-wrap: anywhere;
+}
+
+/* Photos on the places page */
+.place-photo {
+  margin: 0 0 var(--spacing-sm);
+}
+
+.place-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 8px;
+}
+
+.place-photo figcaption {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.place-photo figcaption a {
+  text-decoration: underline;
+}
+
+.place-photo--none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 3 / 2;
+  background: var(--color-bg-alt);
+  border: 1px dashed #9aa3b2;
+  border-radius: 8px;
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+/* Officials: a photo, or a silhouette until we have one */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e8eefb;
+  color: #5a6b94;
+  font-size: 1.75rem;
+  object-fit: cover;
+}
+
+.avatar-photo {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.official {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* The council, as a plain list in two columns */
+.roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.roster li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.roster h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.roster .avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 1.375rem;
+}
+
+/* Mayor and vice mayor: the same list, larger */
+.roster--lead .official {
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.roster--lead h3 {
+  font-size: 1.375rem;
+  margin-bottom: 8px;
+}
+
+.roster--lead .avatar {
+  width: 88px;
+  height: 88px;
+  font-size: 2.75rem;
+}
+
+.role {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 600px) {
+  .roster {
+    grid-template-columns: 1fr;
+  }
+
+  .roster--lead {
+    row-gap: var(--spacing-md);
+  }
+
+  .roster--lead .official {
+    gap: 14px;
+  }
+
+  .roster--lead .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+  }
+}
+
+/* The home page shows the same two people: a plain role, no pill */
+.home-leader-card .home-leader-badge {
+  background: none;
+  color: var(--color-text-light);
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.barangay-tile .official {
+  margin-top: 10px;
+}
+
+.source-day {
+  color: var(--color-text-light);
+  font-size: 0.8125rem;
 }
 
 .footer-note {
@@ -587,4 +745,1136 @@
 .grid + p,
 .barangay-grid + p {
   margin-top: var(--spacing-md);
+}
+
+/* The questions page drew its arrow with the icon font. The shape now comes from icons.css. */
+.faq-accordion summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .faq-accordion summary::after {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* The last breadcrumb had its spacing twice */
+.breadcrumbs span[aria-current] {
+  margin: 0;
+}
+
+.year-row + p {
+  margin-top: var(--spacing-sm);
+}
+
+/* The shared table styles keep 300px for the second column, meant for resolution titles */
+.table-responsive .data-table th,
+.table-responsive .data-table td {
+  min-width: 0;
+}
+
+.search-submit-btn {
+  flex-shrink: 0;
+}
+
+.home-search-box .service-search-input {
+  min-width: 0;
+}
+
+/* Small laptops: seven menu items, the logo and three language buttons on one line */
+@media (min-width: 1025px) {
+  .main-nav > ul > li > a {
+    white-space: nowrap;
+  }
+
+  /* Visible at once, so that the keyboard can move into the list as it opens */
+  .main-nav .has-dropdown.dropdown-open .dropdown-menu {
+    transition-property: opacity, transform;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+  .logo-img {
+    height: 40px;
+  }
+
+  .main-nav > ul {
+    gap: 14px;
+  }
+
+  .main-nav > ul > li > a {
+    font-size: 0.9rem;
+  }
+}
+
+/* A folded sub-menu must not be reachable with the Tab key */
+@media (max-width: 1024px) {
+  .main-nav .has-dropdown:not(.dropdown-open) .dropdown-menu {
+    visibility: hidden;
+  }
+}
+
+/* The narrowest phones: date and time go on a second line */
+@media (max-width: 380px) {
+  .info-bar-inner {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .info-bar-datetime {
+    border-left: 0;
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* With less motion the emergency numbers stand still, so let people swipe to the last one */
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hotline-items {
+    overflow-x: auto;
+  }
+
+  .hotline-items-track {
+    animation: none !important;
+    padding: 8px var(--spacing-xs);
+  }
+
+  .hotline-items-track [aria-hidden='true'].hotline-item {
+    display: none;
+  }
+}
+
+/* The rate slides in without fading, so its text never drops below readable contrast */
+@keyframes rateFadeIn {
+  0% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* The page of one budget line */
+.budget-line {
+  position: relative;
+}
+
+.budget-line h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.budget-line:hover {
+  border-color: var(--color-primary);
+}
+
+.budget-header h1 {
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.budget-single {
+  max-width: 760px;
+}
+
+.amount-list li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 1.125rem;
+}
+
+.amount-list strong {
+  font-size: 1.5rem;
+  color: #04664d;
+}
+
+.stack h2 {
+  font-size: 1.25rem;
+}
+
+.link-list li {
+  padding: 6px 0;
+}
+
+.source-list .sub {
+  padding-left: 24px;
+}
+
+/* "To check" at the foot of a budget card */
+.budget-line .budget-flags {
+  padding: 14px 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.budget-line .notice h4 {
+  font-size: 0.9375rem;
+}
+
+.budget-flags li {
+  font-size: 0.9375rem;
+}
+
+.budget-flags li + li {
+  margin-top: 6px;
+}
+
+.map-card .barangay-map {
+  flex: 1;
+  height: auto;
+  min-height: 300px;
+  border: 0;
+  border-radius: 0;
+}
+
+.weather-hour {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+@media (max-width: 380px) {
+  .weather-hourly {
+    gap: 4px;
+  }
+}
+
+/* Officials: the whole row opens the person's page */
+.roster li {
+  position: relative;
+}
+
+.roster li h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.roster h3 a {
+  color: var(--color-text);
+}
+
+.roster h3 a:hover,
+.roster li:hover h3 a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.barangay-detail h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+/* Votes, with this person in the same orange as this barangay on the map */
+.vote-list {
+  margin: var(--spacing-sm) 0;
+}
+
+.vote-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 6px 0;
+}
+
+.vote-list .bar-wrap {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.vote-list .bar {
+  height: 100%;
+  background: #8ea3d4;
+}
+
+.vote-list .here span {
+  font-weight: 700;
+}
+
+.vote-list .here .bar {
+  background: #f97316;
+}
+
+/* A click on a barangay opens its page. The browser's box around the shape only gets in the way,
+   and the shapes cannot be reached with the keyboard: the list below the map can. */
+.barangay-map path:focus {
+  outline: none;
+}
+
+/* What we know about a barangay, in numbers */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px var(--spacing-md);
+  margin: 0 0 var(--spacing-md);
+}
+
+.facts > div {
+  padding-top: 10px;
+  border-top: 1px solid #cbd2df;
+}
+
+.facts dt {
+  color: var(--color-text-light);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.facts .note {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts dd {
+    font-size: 1.25rem;
+  }
+
+  .facts .note {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Pay of a position */
+.salary {
+  margin: var(--spacing-md) 0;
+}
+
+.salary h2 {
+  margin-bottom: 4px;
+  font-size: 1.25rem;
+}
+
+.salary-range {
+  margin: 0 0 4px;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* One set of blanks for each service */
+.service-blanks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md) var(--spacing-lg);
+}
+
+.service-blanks h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.service-blanks .blank-list {
+  margin: 8px 0 0;
+}
+
+.blank-list .blank-line:has(b) {
+  margin-bottom: 6px;
+}
+
+.blank-line b {
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .service-blanks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.amount-rows {
+  max-width: 560px;
+  margin: 8px 0 var(--spacing-md);
+}
+
+.amount-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #cbd2df;
+}
+
+.contracts li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.contracts p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contracts p + p {
+  font-size: 0.875rem;
+}
+
+.contract-line {
+  font-size: 1rem;
+}
+
+.stats-note {
+  max-width: 75ch;
+  margin: var(--spacing-sm) auto;
+  text-align: center;
+}
+
+/* The logo: the mark from scripts/build_logo.py and the name as text, so it uses Inter */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 24px;
+  color: #111827;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand .logo-img {
+  height: 2.1em;
+  width: auto;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand-prov {
+  margin-left: 0.1em;
+  font-size: 0.46em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.brand--footer {
+  width: fit-content;
+  height: auto;
+  margin-top: 0;
+  font-size: 26px;
+  color: #ffffff;
+}
+
+.brand--footer .brand-prov {
+  color: #9db7ff;
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+  .site-header .brand {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-header .brand {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-header .brand {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header .brand {
+    font-size: 16px;
+  }
+}
+
+/* Plain surfaces. The shared template adds lifts, glows, edge bars, gradients and colored icon
+   tiles; the owner asked for none of these. Links change only their text on hover. */
+.page-header,
+.stats-hero,
+.trans-hero-v2,
+.legal-hero {
+  background: var(--color-primary);
+}
+
+.hotline-bar {
+  background: #b00000;
+}
+
+.site-footer {
+  background: #141414;
+}
+
+.history-section {
+  background: var(--color-bg-alt);
+}
+
+.history-timeline::before {
+  background: rgba(0, 50, 160, 0.25);
+}
+
+.online-services-section {
+  background: var(--color-bg-alt);
+}
+
+.search-submit-btn,
+.search-submit-btn:hover {
+  background: var(--color-primary);
+  transform: none;
+}
+
+.search-submit-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.bar-wrap .bar {
+  background: var(--color-primary);
+}
+
+/* No lift or glow; cards that are not links do not react at all */
+.home-stat-card:hover,
+.online-service-card:hover,
+.home-service-card:hover,
+.map-card:hover,
+.weather-widget:hover,
+.weather-hour:hover,
+.metric-card:hover,
+.service-item-card:hover,
+.barangay-row:hover,
+.infra-project-v5:hover,
+.hotline-item:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.map-card:hover,
+.weather-widget:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.weather-widget:hover .weather-current-icon {
+  transform: none;
+}
+
+.weather-hour:hover {
+  background: none;
+}
+
+.service-item-card:hover,
+.home-service-card:hover,
+.online-service-card:hover {
+  border-color: #e5e7eb;
+}
+
+.barangay-row:hover {
+  border-color: rgba(0, 0, 0, 0.04);
+}
+
+.infra-project-v5:hover {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.metric-card,
+.metric-card.visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 8px 0;
+}
+
+/* Population over time: three plain figures and the change, no filled boxes */
+.trend-stat,
+.trend-stat-current,
+.trend-stat-growth {
+  background: none;
+  border: 0;
+  padding: 8px 12px;
+}
+
+.trend-stat-current .trend-stat-label,
+.trend-stat-current .trend-stat-value {
+  color: var(--color-text);
+}
+
+.trend-stat-growth .trend-stat-value {
+  color: #047857;
+}
+
+.barangay-row[data-rank] {
+  border-left: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.home-service-card:hover .home-service-arrow {
+  transform: none;
+}
+
+/* Icons sit next to the text, without a colored tile */
+.online-service-icon,
+.home-service-icon,
+.metric-icon {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  color: var(--color-primary);
+}
+
+.online-service-icon i {
+  color: var(--color-primary);
+}
+
+.metric-icon {
+  margin-bottom: 8px;
+}
+
+.home-service-card:hover h3,
+.online-service-card:hover h3 {
+  text-decoration: underline;
+}
+
+/* "Online through Filipizen": a plain label, not a pill */
+.online-badge {
+  background: none;
+  color: var(--color-text-light);
+  padding: 0;
+  border-radius: 0;
+  font-weight: 600;
+}
+
+/* Town at a glance: four plain figures, no cards */
+.home-stats-v2-grid .home-stat-card {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.home-stat-card::before {
+  content: none;
+}
+
+.home-stat-card-value {
+  font-size: 2rem;
+  color: var(--color-text);
+}
+
+.home-stat-card-label {
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.home-stat-card:hover .home-stat-card-value {
+  color: var(--color-text);
+}
+
+.home-stat-card:hover .home-stat-card-label {
+  text-decoration: underline;
+}
+
+/* Population by barangay: plain rows, controls, and a map beside the list */
+.dist-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.dist-controls[hidden] {
+  display: none;
+}
+
+.dist-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dist-choice legend {
+  float: left;
+  margin-right: 4px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.dist-choice label,
+.dist-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.dist-choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.dist-sort {
+  font-weight: 600;
+}
+
+.dist-sort select {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 400;
+}
+
+.dist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.distribution-list {
+  gap: 0;
+}
+
+.distribution-list .barangay-row,
+.distribution-list .barangay-row:hover,
+.distribution-list .barangay-row[data-rank] {
+  border: 0;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.distribution-list .barangay-row.is-current {
+  background: #fff7ed;
+}
+
+.bar-wrap .bar {
+  transition: width 0.3s ease;
+}
+
+.bar-wrap .bar.bar--down {
+  background: #9ca3af;
+}
+
+.dist-map {
+  height: 420px;
+}
+
+.dist-map[hidden] {
+  display: none;
+}
+
+.dist-hint {
+  margin-top: 8px;
+}
+
+.dist-note {
+  margin-top: var(--spacing-sm);
+}
+
+.dist-note[hidden] {
+  display: none;
+}
+
+.dist-note > p {
+  max-width: 70ch;
+  margin-bottom: 4px;
+}
+
+@media (min-width: 1024px) {
+  .dist-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    align-items: start;
+  }
+
+  .dist-side {
+    position: sticky;
+    top: 104px; /* below the sticky site header */
+  }
+
+  .dist-map {
+    height: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-wrap .bar {
+    transition: none;
+  }
+}
+
+/* Map explorer (map/): a list by group beside the map. Plain rows, no cards. */
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.explorer-tools[hidden],
+.explorer-map[hidden],
+.place-group[hidden],
+.place-item[hidden],
+.explorer-empty[hidden] {
+  display: none;
+}
+
+.explorer-search {
+  display: block;
+  font-weight: 600;
+}
+
+.explorer-search input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.explorer-cats {
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.explorer-cats legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.explorer-cats label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.explorer-cats input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.place-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.place-count {
+  color: var(--color-text-light);
+  font-weight: 400;
+}
+
+.explorer-shown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: var(--spacing-sm) 0;
+  color: var(--color-text-light);
+}
+
+.explorer-all,
+.place-show {
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.place-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: var(--spacing-md) 0 4px;
+  font-size: 1.125rem;
+}
+
+.place-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place-item {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.place-item.is-current {
+  background: #fff7ed;
+}
+
+.place-item h3,
+.place-popup h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.place-noname {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.place-meta,
+.place-links {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+}
+
+.place-meta {
+  color: var(--color-text-light);
+}
+
+.place-links .place-show {
+  margin-left: 8px;
+  min-height: 0;
+  padding: 0;
+}
+
+.explorer-map {
+  height: 60vh;
+  min-height: 320px;
+}
+
+.place-popup {
+  min-width: 200px;
+  font-size: 0.875rem;
+}
+
+.place-popup p {
+  margin: 4px 0 0;
+}
+
+@media (min-width: 1024px) {
+  .explorer {
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .explorer-list {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .explorer-side {
+    position: sticky;
+    top: 104px; /* below the sticky site header */
+  }
+
+  .explorer-map {
+    height: calc(100vh - 140px);
+    max-height: 760px;
+  }
+}
+
+/* On a phone the map comes first, so a tap on "Show on map" lands on it */
+@media (max-width: 1023px) {
+  .explorer-side {
+    order: -1;
+  }
+}
+
+.map-more {
+  margin: 4px 16px 12px;
+}
+
+/* Source lines: a small label, each source as one unit, then the date it was checked */
+.data-source,
+.statistics-page .data-source,
+.home-leader-card .data-source {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-light);
+}
+
+.data-source > .bi {
+  margin-right: 2px;
+}
+
+/* The dot ends a source, so a wrapped line never starts with one */
+.data-source .source-item:not(:last-child)::after {
+  content: '\00b7';
+  margin-left: 6px;
+  color: #9ca3af;
+}
+
+.data-source .source-checked {
+  white-space: nowrap;
+}
+
+.data-source a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(0, 50, 160, 0.4);
+}
+
+.data-source a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The leadership cards: role, name, one short fact, then its sources */
+.home-leader-card > p:not(.data-source) {
+  margin-bottom: 8px;
+}
+
+.home-leader-card .data-source {
+  margin: 4px 0 0;
+}
+
+.data-source .source-item--short {
+  white-space: nowrap;
+}
+
+.data-source:has(+ .data-source) {
+  margin-bottom: 0;
+}
+
+.data-source + .data-source {
+  margin-top: 2px;
+}
+
+/* Sources that disagree: a neutral band above the figures (not the cream, yellow or highlighter
+   styles the owner turned down) */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 var(--spacing-md);
+  padding: 12px 16px;
+  background: #eef2fa;
+  border: 1px solid #c9d4ec;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-align: left;
+}
+
+
+.banner p {
+  max-width: 80ch;
+  margin: 0;
+}
+
+.banner .data-source {
+  margin: 4px 0 0;
+  text-align: left;
+}
+
+.section-header-minimal + .banner {
+  margin-top: 0;
+}
+
+.banner-list {
+  margin: 6px 0 8px;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.banner-list li {
+  display: list-item;
+}
+
+.banner-list li + li {
+  margin-top: 2px;
+}
+
+.banner p + p {
+  margin-top: 6px;
+}
+
+.go-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* News and updates: plain rows, newest first */
+.news-list {
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.news-item:first-child {
+  padding-top: 0;
+}
+
+.news-when {
+  margin: 0 0 4px;
+  color: var(--color-text-light);
+  font-size: 0.8125rem;
+}
+
+.news-text {
+  max-width: 70ch;
+  margin: 0;
+}
+
+.news-item .data-source {
+  margin: 4px 0 0;
+}
+
+.news-link {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
 }

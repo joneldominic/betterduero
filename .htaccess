@@ -49,7 +49,7 @@
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
     
     # Content Security Policy: only the services the pages really use
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; frame-src https://www.openstreetmap.org; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self'; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://open.er-api.com; frame-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     
     # Strict Transport Security (HSTS) - Enable after confirming HTTPS works
     # Tells browsers to only use HTTPS for 1 year
@@ -111,8 +111,8 @@ AddDefaultCharset UTF-8
     # Default expiration
     ExpiresDefault "access plus 1 month"
     
-    # HTML - short cache for dynamic content
-    ExpiresByType text/html "access plus 1 hour"
+    # HTML - always checked again, see Cache-Control below
+    ExpiresByType text/html "access plus 0 seconds"
     
     # CSS and JavaScript
     ExpiresByType text/css "access plus 1 month"
@@ -147,9 +147,9 @@ AddDefaultCharset UTF-8
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
     
-    # Don't cache HTML (or cache briefly)
+    # Pages: ask the server each time, so corrections show at once. Unchanged pages are not sent again.
     <FilesMatch "\.(html|htm)$">
-        Header set Cache-Control "public, max-age=3600, must-revalidate"
+        Header set Cache-Control "no-cache"
     </FilesMatch>
     
     # Don't cache JSON data files

@@ -13,23 +13,21 @@
     <meta name="theme-color" content="#0032a0" />
     <link rel="icon" type="image/svg+xml" href="../assets/images/logo/favicon.svg" />
     <link rel="manifest" href="../manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous" />
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/statistics.css" />
-    <link rel="stylesheet" href="../assets/css/responsive.css" />
-    <link rel="stylesheet" href="../assets/css/accessibility.css" />
-    <link rel="stylesheet" href="../assets/css/footer.css" />
-    <link rel="stylesheet" href="../assets/css/duero.css" />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/icons.css?v=0e041664" />
+    <link rel="stylesheet" href="../assets/css/style.css?v=708d1641" />
+    <link rel="stylesheet" href="../assets/css/statistics.css?v=30c27ebe" />
+    <link rel="stylesheet" href="../assets/css/responsive.css?v=137d9022" />
+    <link rel="stylesheet" href="../assets/css/accessibility.css?v=9e571e88" />
+    <link rel="stylesheet" href="../assets/css/footer.css?v=9d85226c" />
+    <link rel="stylesheet" href="../assets/css/duero.css?v=d88b602f" />
   </head>
   <body>
     <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
 
-    <div class="notice-strip">
+    <div class="notice-strip" role="region" aria-labelledby="site-notice">
       <div class="container">
-        <span data-i18n="notice-text">Community-run site. Not an official government website.</span>
+        <span id="site-notice" data-i18n="notice-text">Community-run site. Not an official government website.</span>
         <a href="https://duerobohol.gov.ph/" target="_blank" rel="noopener noreferrer"><span data-i18n="notice-link">Official municipal website</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>
       </div>
     </div>
@@ -49,16 +47,16 @@
     <header class="site-header">
       <div class="container header-inner">
         <div class="logo-container">
-          <a href="../"><img src="../assets/images/logo/better-duero-logo.svg" alt="Better Duero" class="logo-img" width="202" height="48" /></a>
+          <a href="../" class="brand" aria-label="Better Duero"><img src="../assets/images/logo/mark.svg" alt="" class="logo-img" width="45" height="49" /><span class="brand-name" aria-hidden="true"><span>Better</span><span>Duero <span class="brand-prov">Bohol</span></span></span></a>
         </div>
         <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="aria-main-nav">
           <ul>
             <li><a href="../" data-i18n="nav-home">Home</a></li>
-            <li class="has-dropdown"><a href="../services/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-services">Services</a><ul class="dropdown-menu"><li><a href="../services/business/" data-i18n="nav-business">Business</a></li><li><a href="../services/tax-payments/" data-i18n="nav-tax">Tax payments</a></li><li><a href="../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li></ul></li>
+            <li class="has-dropdown"><a href="../services/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-services">Services</a><ul class="dropdown-menu"><li><a href="../services/" data-i18n="home-services-all">All services</a></li><li><a href="../services/business/" data-i18n="nav-business">Business</a></li><li><a href="../services/tax-payments/" data-i18n="nav-tax">Tax payments</a></li><li><a href="../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li></ul></li>
             <li class="has-dropdown"><a href="../government/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-government">Government</a><ul class="dropdown-menu"><li><a href="../government/" data-i18n="nav-officials">Officials</a></li><li><a href="../government/barangays/" data-i18n="nav-barangays">Barangays</a></li><li><a href="../legislative/" data-i18n="nav-legislative">Ordinances and resolutions</a></li></ul></li>
             <li><a href="../statistics/" class="active" aria-current="page" data-i18n="nav-statistics">Statistics</a></li>
             <li><a href="../budget/" data-i18n="nav-budget">Budget</a></li>
-            <li><a href="../places/" data-i18n="nav-places">Places</a></li>
+            <li class="has-dropdown"><a href="../places/" aria-haspopup="true" aria-expanded="false" data-i18n="nav-places">Places</a><ul class="dropdown-menu"><li><a href="../places/" data-i18n="pl-title">Places and fiesta</a></li><li><a href="../map/" data-i18n="mp-title">Map of Duero</a></li></ul></li>
             <li><a href="../contact/" data-i18n="nav-contact">Contact</a></li>
           </ul>
         </nav>
@@ -95,57 +93,87 @@
         </nav>
       </div>
       <section class="stats-hero"><div class="container"><div class="stats-hero-content">
-        <span class="stats-hero-badge"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i> <span data-i18n="st-title">Statistics</span></span>
         <h1 data-i18n="st-h1">Duero in numbers</h1><p data-i18n="st-desc">Population, barangays and the 2025 local election.</p>
       </div></div></section>
       <section class="stats-metrics"><div class="container"><div class="metrics-grid">
             <div class="metric-card">
-              <div class="metric-icon"><i class="bi bi-people-fill" aria-hidden="true"></i></div>
               <div class="metric-value">19,136</div>
               <div class="metric-label" data-i18n="stat-pop">Population</div>
               <div class="metric-source" data-i18n="stat-pop-src">2024 census</div>
             </div>
             <div class="metric-card">
-              <div class="metric-icon"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></div>
               <div class="metric-value">21</div>
               <div class="metric-label" data-i18n="stat-brgy">Barangays</div>
               <div class="metric-source" data-i18n="stat-brgy-src">Philippine Statistics Authority</div>
             </div>
             <div class="metric-card">
-              <div class="metric-icon"><i class="bi bi-award-fill" aria-hidden="true"></i></div>
               <div class="metric-value" data-i18n="stat-class-val">4th class</div>
               <div class="metric-label" data-i18n="stat-class">Income class</div>
               <div class="metric-source" data-i18n="stat-class-src">Philippine Statistics Authority</div>
             </div>
             <div class="metric-card">
-              <div class="metric-icon"><i class="bi bi-person-check-fill" aria-hidden="true"></i></div>
               <div class="metric-value">14,421</div>
               <div class="metric-label" data-i18n="st-voters">Registered voters</div>
               <div class="metric-source" data-i18n="st-elec">May 12, 2025 local election</div>
             </div>
       </div></div></section>
       <section class="stats-section stats-trends"><div class="container">
-        <div class="section-header-minimal"><span class="section-tag"><i class="bi bi-graph-up" aria-hidden="true"></i> <span data-i18n="st-growth-tag">Growth</span></span><h2 data-i18n="st-growth">Population over time</h2><p data-i18n="st-growth-d">Census counts for 2015, 2020 and 2024</p></div>
+        <div class="section-header-minimal"><h2 data-i18n="st-growth">Population over time</h2><p data-i18n="st-growth-d">Census counts for 2015, 2020 and 2024</p></div>
         <div class="trends-summary"><div class="trend-stat"><span class="trend-stat-label">2015</span><span class="trend-stat-value">17,876</span></div><div class="trend-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div><div class="trend-stat"><span class="trend-stat-label">2020</span><span class="trend-stat-value">18,861</span></div><div class="trend-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div><div class="trend-stat trend-stat-current"><span class="trend-stat-label">2024</span><span class="trend-stat-value">19,136</span></div><div class="trend-stat trend-stat-growth"><span class="trend-stat-label" data-i18n="st-since">Change since 2015</span><span class="trend-stat-value">+7.0%</span></div></div>
-        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="sources">Sources:</span> <a href="https://psa.gov.ph/classification/psgc/barangays/0701221000" target="_blank" rel="noopener noreferrer">PSA PSGC, 2024 POPCEN (as of Jul 31, 2025)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>; <a href="https://www.philatlas.com/visayas/r07/bohol/duero.html" target="_blank" rel="noopener noreferrer">PhilAtlas (PSA 2015 and 2020 census figures)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item source-item--short" title="PSA PSGC, 2024 POPCEN (as of Jul 31, 2025)"><a href="https://psa.gov.ph/classification/psgc/barangays/0701221000" target="_blank" rel="noopener noreferrer">PSA PSGC, 2024 POPCEN<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item source-item--short" title="PhilAtlas (PSA 2015 and 2020 census figures)"><a href="https://www.philatlas.com/visayas/r07/bohol/duero.html" target="_blank" rel="noopener noreferrer">PhilAtlas<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
       </div></section>
       <section class="stats-section"><div class="container">
-        <div class="section-header-minimal"><span class="section-tag"><i class="bi bi-pie-chart-fill" aria-hidden="true"></i> <span data-i18n="st-dist-tag">Distribution</span></span><h2 data-i18n="st-dist">Population by barangay</h2><p data-i18n="stat-pop-src">2024 census</p></div>
-        <div class="distribution-list"><div class="barangay-row" data-rank="1"><span class="rank">#1</span><span class="name">Guinsularan</span><div class="bar-wrap"><div class="bar" style="width: 100%"></div></div><span class="pop">1,770</span></div><div class="barangay-row" data-rank="2"><span class="rank">#2</span><span class="name">San Pedro</span><div class="bar-wrap"><div class="bar" style="width: 86%"></div></div><span class="pop">1,518</span></div><div class="barangay-row" data-rank="3"><span class="rank">#3</span><span class="name">Lobogon</span><div class="bar-wrap"><div class="bar" style="width: 79%"></div></div><span class="pop">1,395</span></div><div class="barangay-row"><span class="rank">#4</span><span class="name">Bangwalog</span><div class="bar-wrap"><div class="bar" style="width: 73%"></div></div><span class="pop">1,292</span></div><div class="barangay-row"><span class="rank">#5</span><span class="name">San Antonio</span><div class="bar-wrap"><div class="bar" style="width: 68%"></div></div><span class="pop">1,196</span></div><div class="barangay-row"><span class="rank">#6</span><span class="name">Itum</span><div class="bar-wrap"><div class="bar" style="width: 67%"></div></div><span class="pop">1,184</span></div><div class="barangay-row"><span class="rank">#7</span><span class="name">Taytay</span><div class="bar-wrap"><div class="bar" style="width: 57%"></div></div><span class="pop">1,005</span></div><div class="barangay-row"><span class="rank">#8</span><span class="name">Langkis</span><div class="bar-wrap"><div class="bar" style="width: 55%"></div></div><span class="pop">972</span></div><div class="barangay-row"><span class="rank">#9</span><span class="name">Cansuhay</span><div class="bar-wrap"><div class="bar" style="width: 50%"></div></div><span class="pop">891</span></div><div class="barangay-row"><span class="rank">#10</span><span class="name">Madua Sur</span><div class="bar-wrap"><div class="bar" style="width: 47%"></div></div><span class="pop">824</span></div>
-          <details class="more-barangays"><summary><span data-i18n="st-more">Show the other barangays</span></summary><div class="barangay-row"><span class="rank">#11</span><span class="name">San Isidro</span><div class="bar-wrap"><div class="bar" style="width: 46%"></div></div><span class="pop">806</span></div><div class="barangay-row"><span class="rank">#12</span><span class="name">Alejawan</span><div class="bar-wrap"><div class="bar" style="width: 45%"></div></div><span class="pop">791</span></div><div class="barangay-row"><span class="rank">#13</span><span class="name">Danao</span><div class="bar-wrap"><div class="bar" style="width: 41%"></div></div><span class="pop">718</span></div><div class="barangay-row"><span class="rank">#14</span><span class="name">Mambool</span><div class="bar-wrap"><div class="bar" style="width: 37%"></div></div><span class="pop">663</span></div><div class="barangay-row"><span class="rank">#15</span><span class="name">Payao</span><div class="bar-wrap"><div class="bar" style="width: 36%"></div></div><span class="pop">643</span></div><div class="barangay-row"><span class="rank">#16</span><span class="name">Madua Norte</span><div class="bar-wrap"><div class="bar" style="width: 36%"></div></div><span class="pop">639</span></div><div class="barangay-row"><span class="rank">#17</span><span class="name">Imelda</span><div class="bar-wrap"><div class="bar" style="width: 34%"></div></div><span class="pop">608</span></div><div class="barangay-row"><span class="rank">#18</span><span class="name">Duay</span><div class="bar-wrap"><div class="bar" style="width: 34%"></div></div><span class="pop">604</span></div><div class="barangay-row"><span class="rank">#19</span><span class="name">Mawi</span><div class="bar-wrap"><div class="bar" style="width: 33%"></div></div><span class="pop">579</span></div><div class="barangay-row"><span class="rank">#20</span><span class="name">Angilan</span><div class="bar-wrap"><div class="bar" style="width: 30%"></div></div><span class="pop">533</span></div><div class="barangay-row"><span class="rank">#21</span><span class="name">Anibongan</span><div class="bar-wrap"><div class="bar" style="width: 29%"></div></div><span class="pop">505</span></div></details>
+        <div class="section-header-minimal"><h2 data-i18n="st-dist">Population by barangay</h2><p data-i18n="stat-pop-src">2024 census</p></div>
+        <div class="dist-controls" hidden>
+          <fieldset class="dist-choice"><legend data-i18n="st-show">Show</legend>
+            <label><input type="radio" name="dist-measure" value="pop" checked /> <span data-i18n="st-m-pop">People in 2024</span></label><label><input type="radio" name="dist-measure" value="change" /> <span data-i18n="brgy-change">Change since 2020</span></label><label><input type="radio" name="dist-measure" value="density" /> <span data-i18n="st-m-dens">People per km²</span></label>
+          </fieldset>
+          <label class="dist-sort"><span data-i18n="st-sort">Sort</span>
+            <select name="dist-sort"><option value="big"><span data-i18n="st-sort-big">Largest first</span></option><option value="small"><span data-i18n="st-sort-small">Smallest first</span></option><option value="az"><span data-i18n="st-sort-az">A to Z</span></option></select>
+          </label>
         </div>
-        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="source">Source:</span> <a href="https://psa.gov.ph/classification/psgc/barangays/0701221000" target="_blank" rel="noopener noreferrer">PSA PSGC, 2024 POPCEN (as of Jul 31, 2025)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+        <div class="dist-layout">
+          <div class="distribution-list"><div class="barangay-row" data-psgc="0701221008" data-p24="1770" data-p20="1733" data-area="1.84"><span class="rank">#1</span><span class="name"><a href="../government/barangays/guinsularan/">Guinsularan</a></span><div class="bar-wrap"><div class="bar" style="width: 100%"></div></div><span class="pop">1,770</span></div><div class="barangay-row" data-psgc="0701221019" data-p24="1518" data-p20="1575" data-area="1.361"><span class="rank">#2</span><span class="name"><a href="../government/barangays/san-pedro/">San Pedro</a></span><div class="bar-wrap"><div class="bar" style="width: 86%"></div></div><span class="pop">1,518</span></div><div class="barangay-row" data-psgc="0701221011" data-p24="1395" data-p20="1389" data-area="1.432"><span class="rank">#3</span><span class="name"><a href="../government/barangays/lobogon/">Lobogon</a></span><div class="bar-wrap"><div class="bar" style="width: 79%"></div></div><span class="pop">1,395</span></div><div class="barangay-row" data-psgc="0701221004" data-p24="1292" data-p20="1432" data-area="9.703"><span class="rank">#4</span><span class="name"><a href="../government/barangays/bangwalog/">Bangwalog</a></span><div class="bar-wrap"><div class="bar" style="width: 73%"></div></div><span class="pop">1,292</span></div><div class="barangay-row" data-psgc="0701221017" data-p24="1196" data-p20="1189" data-area="0.563"><span class="rank">#5</span><span class="name"><a href="../government/barangays/san-antonio/">San Antonio</a></span><div class="bar-wrap"><div class="bar" style="width: 68%"></div></div><span class="pop">1,196</span></div><div class="barangay-row" data-psgc="0701221009" data-p24="1184" data-p20="1183" data-area="1.841"><span class="rank">#6</span><span class="name"><a href="../government/barangays/itum/">Itum</a></span><div class="bar-wrap"><div class="bar" style="width: 67%"></div></div><span class="pop">1,184</span></div><div class="barangay-row" data-psgc="0701221021" data-p24="1005" data-p20="712" data-area="10.204"><span class="rank">#7</span><span class="name"><a href="../government/barangays/taytay/">Taytay</a></span><div class="bar-wrap"><div class="bar" style="width: 57%"></div></div><span class="pop">1,005</span></div><div class="barangay-row" data-psgc="0701221010" data-p24="972" data-p20="1095" data-area="2.023"><span class="rank">#8</span><span class="name"><a href="../government/barangays/langkis/">Langkis</a></span><div class="bar-wrap"><div class="bar" style="width: 55%"></div></div><span class="pop">972</span></div><div class="barangay-row" data-psgc="0701221005" data-p24="891" data-p20="789" data-area="4.328"><span class="rank">#9</span><span class="name"><a href="../government/barangays/cansuhay/">Cansuhay</a></span><div class="bar-wrap"><div class="bar" style="width: 50%"></div></div><span class="pop">891</span></div><div class="barangay-row" data-psgc="0701221013" data-p24="824" data-p20="823" data-area="0.547"><span class="rank">#10</span><span class="name"><a href="../government/barangays/madua-sur/">Madua Sur</a></span><div class="bar-wrap"><div class="bar" style="width: 47%"></div></div><span class="pop">824</span></div><div class="barangay-row" data-psgc="0701221018" data-p24="806" data-p20="933" data-area="1.651"><span class="rank">#11</span><span class="name"><a href="../government/barangays/san-isidro/">San Isidro</a></span><div class="bar-wrap"><div class="bar" style="width: 46%"></div></div><span class="pop">806</span></div><div class="barangay-row" data-psgc="0701221001" data-p24="791" data-p20="815" data-area="0.486"><span class="rank">#12</span><span class="name"><a href="../government/barangays/alejawan/">Alejawan</a></span><div class="bar-wrap"><div class="bar" style="width: 45%"></div></div><span class="pop">791</span></div><div class="barangay-row" data-psgc="0701221006" data-p24="718" data-p20="689" data-area="4.597"><span class="rank">#13</span><span class="name"><a href="../government/barangays/danao/">Danao</a></span><div class="bar-wrap"><div class="bar" style="width: 41%"></div></div><span class="pop">718</span></div><div class="barangay-row" data-psgc="0701221014" data-p24="663" data-p20="668" data-area="1.886"><span class="rank">#14</span><span class="name"><a href="../government/barangays/mambool/">Mambool</a></span><div class="bar-wrap"><div class="bar" style="width: 37%"></div></div><span class="pop">663</span></div><div class="barangay-row" data-psgc="0701221016" data-p24="643" data-p20="617" data-area="3.991"><span class="rank">#15</span><span class="name"><a href="../government/barangays/payao/">Payao</a></span><div class="bar-wrap"><div class="bar" style="width: 36%"></div></div><span class="pop">643</span></div><div class="barangay-row" data-psgc="0701221012" data-p24="639" data-p20="570" data-area="0.383"><span class="rank">#16</span><span class="name"><a href="../government/barangays/madua-norte/">Madua Norte</a></span><div class="bar-wrap"><div class="bar" style="width: 36%"></div></div><span class="pop">639</span></div><div class="barangay-row" data-psgc="0701221020" data-p24="608" data-p20="574" data-area="8.074"><span class="rank">#17</span><span class="name"><a href="../government/barangays/imelda/">Imelda</a></span><div class="bar-wrap"><div class="bar" style="width: 34%"></div></div><span class="pop">608</span></div><div class="barangay-row" data-psgc="0701221007" data-p24="604" data-p20="536" data-area="1.565"><span class="rank">#18</span><span class="name"><a href="../government/barangays/duay/">Duay</a></span><div class="bar-wrap"><div class="bar" style="width: 34%"></div></div><span class="pop">604</span></div><div class="barangay-row" data-psgc="0701221015" data-p24="579" data-p20="521" data-area="0.785"><span class="rank">#19</span><span class="name"><a href="../government/barangays/mawi/">Mawi</a></span><div class="bar-wrap"><div class="bar" style="width: 33%"></div></div><span class="pop">579</span></div><div class="barangay-row" data-psgc="0701221002" data-p24="533" data-p20="512" data-area="3.399"><span class="rank">#20</span><span class="name"><a href="../government/barangays/angilan/">Angilan</a></span><div class="bar-wrap"><div class="bar" style="width: 30%"></div></div><span class="pop">533</span></div><div class="barangay-row" data-psgc="0701221003" data-p24="505" data-p20="506" data-area="4.189"><span class="rank">#21</span><span class="name"><a href="../government/barangays/anibongan/">Anibongan</a></span><div class="bar-wrap"><div class="bar" style="width: 29%"></div></div><span class="pop">505</span></div>
+          </div>
+          <div class="dist-side">
+            <div id="dist-map" class="barangay-map dist-map" role="region" aria-label="Map of Duero&#x27;s barangays, shaded by the figure you chose" data-i18n-aria="st-dist-map" hidden><p data-i18n="map-off">The map needs an internet connection.</p></div>
+            <p class="data-source dist-hint" data-i18n="st-dist-hint">Point at a barangay on the list or the map to see it on both. Darker means a higher figure.</p>
+          </div>
+        </div>
+        <div class="dist-note" data-measure="pop"><p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="source">Source:</span> <span class="source-item source-item--short" title="PSA PSGC, 2024 POPCEN (as of Jul 31, 2025)"><a href="https://psa.gov.ph/classification/psgc/barangays/0701221000" target="_blank" rel="noopener noreferrer">PSA PSGC, 2024 POPCEN<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p></div>
+        <div class="dist-note" data-measure="change" hidden><p data-i18n="st-change-note">The change between the 2020 and 2024 censuses. Grey bars are barangays that lost people.</p><p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item source-item--short" title="PSA PSGC, 2024 POPCEN (as of Jul 31, 2025)"><a href="https://psa.gov.ph/classification/psgc/barangays/0701221000" target="_blank" rel="noopener noreferrer">PSA PSGC, 2024 POPCEN<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item source-item--short" title="PhilAtlas (PSA 2015 and 2020 census figures)"><a href="https://www.philatlas.com/visayas/r07/bohol/duero.html" target="_blank" rel="noopener noreferrer">PhilAtlas<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p></div>
+        <div class="dist-note" data-measure="density" hidden><p data-i18n="st-dens-note">Our own calculation: the 2024 count divided by the area we measured from the boundary file. The published land areas disagree, so read this as a rough guide.</p><p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item source-item--short" title="PSA PSGC, 2024 POPCEN (as of Jul 31, 2025)"><a href="https://psa.gov.ph/classification/psgc/barangays/0701221000" target="_blank" rel="noopener noreferrer">PSA PSGC, 2024 POPCEN<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item"><a href="https://github.com/faeldon/philippines-psgc-shapefiles" target="_blank" rel="noopener noreferrer">Measured from the NAMRIA/PSA barangay boundary file<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p></div>
       </div></section>
       <section class="stats-section"><div class="container">
-        <div class="section-header-minimal"><span class="section-tag"><i class="bi bi-rulers" aria-hidden="true"></i> <span data-i18n="st-land-tag">Land area</span></span><h2 data-i18n="st-land">Land area: sources disagree</h2><p data-i18n="st-land-d">We show all three until the municipal planning office confirms one.</p></div>
+        <div class="section-header-minimal"><h2 data-i18n="cmci-h">Competitiveness ranking</h2><p data-i18n="cmci-d">How the Department of Trade and Industry ranks Duero among 3rd and 4th class towns. 1 is the best.</p></div>
+        <div class="barangay-detail">
+          <div><h3 data-i18n="cmci-by-year">By year</h3>
+          <div class="table-responsive"><table class="data-table">
+            <caption class="sr-only" data-i18n="cmci-h">Competitiveness ranking</caption>
+            <thead><tr><th scope="col"><span data-i18n="cmci-year">Year</span></th><th scope="col"><span data-i18n="cmci-rank">Rank</span></th><th scope="col"><span data-i18n="cmci-score">Score</span></th></tr></thead>
+            <tbody><tr><td>2024</td><td><strong>594</strong> / 661</td><td>23.74</td></tr><tr><td>2023</td><td><strong>502</strong> / 661</td><td>24.62</td></tr><tr><td>2022</td><td><strong>247</strong> / 658</td><td>30.64</td></tr><tr><td>2021</td><td><strong>345</strong> / 650</td><td>31.47</td></tr><tr><td>2020</td><td><strong>171</strong> / 612</td><td>38.74</td></tr><tr><td>2019</td><td><strong>194</strong> / 611</td><td>37.83</td></tr><tr><td>2018</td><td><strong>188</strong> / 610</td><td><span data-i18n="pending-title">Not yet available</span></td></tr><tr><td>2017</td><td><strong>135</strong> / 600</td><td>36.27</td></tr><tr><td>2016</td><td><strong>311</strong> / 564</td><td>23.48</td></tr><tr><td>2015</td><td><strong>308</strong> / 399</td><td>23.56</td></tr></tbody></table></div></div>
+          <div><h3><span data-i18n="cmci-pillars">By area</span>, 2024</h3>
+          <div class="table-responsive"><table class="data-table">
+            <caption class="sr-only" data-i18n="cmci-pillars">By area</caption>
+            <thead><tr><th scope="col"><span data-i18n="cmci-area">Area</span></th><th scope="col"><span data-i18n="cmci-rank">Rank</span></th><th scope="col"><span data-i18n="cmci-score">Score</span></th></tr></thead>
+            <tbody><tr><td><span data-i18n="cmci-ed">Economic dynamism</span></td><td><strong>282</strong> / 661</td><td>4.36 / 20</td></tr><tr><td><span data-i18n="cmci-ge">Government efficiency</span></td><td><strong>601</strong> / 661</td><td>4.93 / 20</td></tr><tr><td><span data-i18n="cmci-in">Infrastructure</span></td><td><strong>390</strong> / 661</td><td>2.57 / 20</td></tr><tr><td><span data-i18n="cmci-re">Resiliency</span></td><td><strong>521</strong> / 661</td><td>10.55 / 20</td></tr><tr><td><span data-i18n="cmci-iv">Innovation</span></td><td><strong>597</strong> / 661</td><td>1.34 / 20</td></tr></tbody></table></div></div>
+        </div>
+        <p class="stats-note" data-i18n="cmci-note">DTI added resiliency in 2017 and innovation in 2022, so do not compare scores across those years. It shows no score for 2018.</p>
+        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item"><a href="https://cmci.dti.gov.ph/lgu-profile.php?lgu=Duero" target="_blank" rel="noopener noreferrer">DTI Cities and Municipalities Competitive Index, Duero profile<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item"><a href="https://cmci.dti.gov.ph/rankings-data.php?unit=3rd%20to%204th%20Class%20Municipalities" target="_blank" rel="noopener noreferrer">DTI rankings, 3rd to 4th class municipalities<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
+      </div></section>
+      <section class="stats-section"><div class="container">
+        <div class="section-header-minimal"><h2 data-i18n="st-land-tag">Land area</h2></div>
+        <div class="banner" role="note">
+        <div><p><strong data-i18n="disagree">Sources disagree.</strong> <span data-i18n="st-land-d">We show all three until the municipal planning office confirms one.</span></p></div>
+      </div>
         <div class="table-responsive"><table class="data-table">
           <caption class="sr-only" data-i18n="st-land">Land area: sources disagree</caption>
           <thead><tr><th scope="col"><span data-i18n="st-area-col">Figure</span></th><th scope="col"><span data-i18n="st-source-col">Where it comes from</span></th></tr></thead>
           <tbody><tr><td>97.3 km²</td><td><span data-i18n="st-land-1">PhilAtlas</span></td></tr><tr><td>58.9 km²</td><td><span data-i18n="st-land-2">Municipal website, printed as &quot;5, 889, 6966 hectares&quot;</span></td></tr><tr><td>64.85 km²</td><td><span data-i18n="st-land-3">Measured by us from the barangay boundary file</span></td></tr></tbody></table></div>
-        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="sources">Sources:</span> <a href="https://www.philatlas.com/visayas/r07/bohol/duero.html" target="_blank" rel="noopener noreferrer">PhilAtlas (PSA 2015 and 2020 census figures)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>; <a href="https://duerobohol.gov.ph/brief-history/" target="_blank" rel="noopener noreferrer">Municipality of Duero, Brief History<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>; <a href="https://github.com/faeldon/philippines-psgc-shapefiles" target="_blank" rel="noopener noreferrer">Measured from the NAMRIA/PSA barangay boundary file<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item source-item--short" title="PhilAtlas (PSA 2015 and 2020 census figures)"><a href="https://www.philatlas.com/visayas/r07/bohol/duero.html" target="_blank" rel="noopener noreferrer">PhilAtlas<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item source-item--short"><a href="https://duerobohol.gov.ph/brief-history/" target="_blank" rel="noopener noreferrer">Municipality of Duero, Brief History<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item"><a href="https://github.com/faeldon/philippines-psgc-shapefiles" target="_blank" rel="noopener noreferrer">Measured from the NAMRIA/PSA barangay boundary file<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
       </div></section>
       <section class="stats-section"><div class="container">
-        <div class="section-header-minimal"><span class="section-tag"><i class="bi bi-check2-square" aria-hidden="true"></i> <span data-i18n="st-elec-tag">Election</span></span><h2 data-i18n="st-elec">May 12, 2025 local election</h2><p data-i18n="st-elec-d">Partial and unofficial count with all precincts in, as shown by Rappler from the Comelec media server.</p></div>
+        <div class="section-header-minimal"><h2 data-i18n="st-elec">May 12, 2025 local election</h2><p data-i18n="st-elec-d">Partial and unofficial count with all precincts in, as shown by Rappler from the Comelec media server.</p></div>
         <div class="stack">
           <div><h3 data-i18n="st-for-mayor">For mayor</h3>
           <div class="table-responsive"><table class="data-table">
@@ -163,7 +191,7 @@
             <thead><tr><th scope="col"><span data-i18n="st-name">Name</span></th><th scope="col"><span data-i18n="st-party">Party</span></th><th scope="col"><span data-i18n="st-votes">Votes</span></th></tr></thead>
             <tbody><tr><td>Soli Balasabas De Asis</td><td>Lakas</td><td>7,347</td></tr><tr><td>Ma. Rowena Cadorna Sajonia</td><td>Lakas</td><td>7,227</td></tr><tr><td>Zenass Cesar Penales Salazar</td><td>Lakas</td><td>6,226</td></tr><tr><td>Jennifer Castrudes Taculad</td><td>Lakas</td><td>5,590</td></tr><tr><td>Conrada Castino Amparo</td><td>NPC</td><td>5,447</td></tr><tr><td>Gillian Ranga Achacoso</td><td>NPC</td><td>5,212</td></tr><tr><td>Lourdes Anino Dancel</td><td>Lakas</td><td>5,062</td></tr><tr><td>Christopher Asilo Salaan</td><td>Lakas</td><td>5,023</td></tr></tbody></table></div></div>
         </div>
-        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="sources">Sources:</span> <a href="https://ph.rappler.com/elections/2025/local-race/bohol/duero" target="_blank" rel="noopener noreferrer">Rappler 2025 results (100% of precincts, partial and unofficial, Comelec media server)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>; <a href="https://www.comelec.gov.ph/php-tpls-attachments/2025NLE/COC_2025NLE/CLC2025_R7/CLC_REGION7_BOHOL_DUERO.pdf" target="_blank" rel="noopener noreferrer">COMELEC certified list of candidates 2025 (full names)<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a>. <span data-i18n="checked">Checked</span> Dec 23, 2026.</p>
+        <p class="data-source"><i class="bi bi-info-circle" aria-hidden="true"></i> <span class="sr-only" data-i18n="sources">Sources:</span> <span class="source-item source-item--short" title="Rappler 2025 results (100% of precincts, partial and unofficial, Comelec media server)"><a href="https://ph.rappler.com/elections/2025/local-race/bohol/duero" target="_blank" rel="noopener noreferrer">Rappler 2025 results<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-item" title="COMELEC certified list of candidates 2025 (full names)"><a href="https://www.comelec.gov.ph/php-tpls-attachments/2025NLE/COC_2025NLE/CLC2025_R7/CLC_REGION7_BOHOL_DUERO.pdf" target="_blank" rel="noopener noreferrer">COMELEC certified list of candidates 2025<span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span> <span class="source-checked"><span data-i18n="checked">Checked</span> Dec 23, 2026</span></p>
       </div></section>
     </main>
 
@@ -171,13 +199,13 @@
       <div class="container">
         <div class="footer-main-new">
           <div class="footer-brand">
-            <img src="../assets/images/logo/better-duero-logo-white.svg" alt="Better Duero" class="footer-logo" width="236" height="56" loading="lazy" />
+            <p class="brand brand--footer footer-logo" aria-label="Better Duero" role="img"><img src="../assets/images/logo/mark-white.svg" alt="" class="logo-img" width="45" height="49" loading="lazy" /><span class="brand-name" aria-hidden="true"><span>Better</span><span>Duero <span class="brand-prov">Bohol</span></span></span></p>
             <p class="footer-tagline" data-i18n="footer-tagline">Public information about Duero, Bohol, gathered in one place by volunteers.</p>
             <p class="footer-note" data-i18n="footer-disclaimer">Not an official government website. Please confirm with the municipal hall before you act on anything here.</p>
           </div>
           <div class="footer-column">
             <h2 data-i18n="footer-quick">Quick links</h2>
-            <ul class="footer-links-new"><li><a href="../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li><li><a href="../services/" data-i18n="nav-services">Services</a></li><li><a href="../budget/" data-i18n="nav-budget">Budget</a></li><li><a href="../faq/" data-i18n="footer-faq">Questions and answers</a></li><li><a href="../sitemap/" data-i18n="footer-sitemap">Site map</a></li></ul>
+            <ul class="footer-links-new"><li><a href="../services/public-safety/" data-i18n="nav-safety">Emergency and safety</a></li><li><a href="../news/" data-i18n="nw-title">News and updates</a></li><li><a href="../services/" data-i18n="nav-services">Services</a></li><li><a href="../budget/" data-i18n="nav-budget">Budget</a></li><li><a href="../faq/" data-i18n="footer-faq">Questions and answers</a></li><li><a href="../sitemap/" data-i18n="footer-sitemap">Site map</a></li></ul>
           </div>
           <div class="footer-column">
             <h2 data-i18n="footer-resources">Resources</h2>
@@ -190,8 +218,7 @@
         </div>
         <div class="footer-bottom-new">
           <div class="footer-copyright">
-            <span class="footer-copyright-license">MIT | CC BY 4.0</span>
-            <span class="footer-copyright-text"><a href="https://github.com/BetterSolano/bettersolano" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-credit">Built from Better Solano by Ramon Logan Jr. and contributors, with changes for Duero.</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
+            <span class="footer-copyright-license">&copy; 2026 Better Duero. MIT | CC BY 4.0</span>
             <span class="footer-copyright-text"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-rates">Rates by Exchange Rate API</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
             <span class="footer-copyright-text"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer-weather">Weather by Open-Meteo</span><span class="sr-only"> <span data-i18n="new-tab">(opens in a new tab)</span></span></a></span>
             <span class="footer-version"><i class="bi bi-boxes" aria-hidden="true"></i> v0.1.0</span>
@@ -200,9 +227,10 @@
       </div>
     </footer>
 
-    <script defer src="../assets/js/translations.js"></script>
-    <script defer src="../assets/js/i18n.js"></script>
-    <script defer src="../assets/js/main.js"></script>
-    <script defer src="../assets/js/info-bar.js"></script>
+    <script defer src="../assets/js/translations.js?v=757eb1f7"></script>
+    <script defer src="../assets/js/i18n.js?v=0d06942f"></script>
+    <script defer src="../assets/js/main.js?v=a02ea454"></script>
+    <script defer src="../assets/js/info-bar.js?v=cb2b10be"></script>
+    <script defer src="../assets/js/population.js?v=65855b8e"></script>
   </body>
 </html>

@@ -48,7 +48,7 @@ class Page(HTMLParser):
                 self.issues.append(f"new-tab link without noopener: {a['href']}")
         if tag in ("script", "img", "iframe") and a.get("src"):
             self.assets.append(a["src"])
-        if tag == "link" and a.get("rel") in ("stylesheet", "icon", "manifest"):
+        if tag == "link" and a.get("rel") in ("stylesheet", "icon", "manifest", "preload"):
             self.assets.append(a["href"])
         if tag == "img" and "alt" not in a:
             self.issues.append(f"image without alt: {a.get('src')}")
@@ -167,8 +167,14 @@ def main():
             for m in left.finditer(credit.sub("", line)):
                 bad(f"{f.relative_to(ROOT)}:{n}", f"left over from Better Solano: {m.group()}")
 
+    drawn = set(re.findall(r"^\.bi-([a-z0-9-]+) \{", (ROOT / "assets/css/icons.css").read_text("utf-8"), re.M))
+    for f in [*pages, *(ROOT / "assets/js").glob("*.js")]:
+        if f.name != "translations.js":
+            for name in sorted(set(re.findall(r"\bbi-([a-z0-9-]+)", f.read_text("utf-8"))) - drawn):
+                bad(f.relative_to(ROOT), f"icon missing from icons.css, run scripts/build_icons.py: {name}")
+
     home = pages[ROOT / "index.html"]
-    own = [ROOT / "index.html"] + [ROOT / a for a in home.assets if "://" not in a]
+    own = [ROOT / "index.html"] + [ROOT / a.split("?")[0] for a in home.assets if "://" not in a]
     kb = sum(len(gzip.compress(f.read_bytes())) for f in own) / 1024
     print(f"{len(pages)} pages checked. First visit, our own files: {kb:.0f} KB compressed")
 

@@ -1,0 +1,1085 @@
+{
+ "about": {
+  "source": {
+   "label": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "checked": "2026-12-23"
+  },
+  "license": "Open Database License (ODbL) 1.0",
+  "osm_data_as_of": "2026-12-23T13:00:27Z",
+  "made_by": "scripts/pull_osm_places.py"
+ },
+ "places": [
+  {
+   "osm": "way/730124148",
+   "name": "Barangay San Pedro Prison Post",
+   "kind": "jail",
+   "category": "gov",
+   "lat": 9.712063,
+   "lng": 124.39785,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/730445900",
+   "name": "BNC Office",
+   "kind": "gov-office",
+   "category": "gov",
+   "lat": 9.693581,
+   "lng": 124.399611,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "node/6648587226",
+   "name": "Commission on Elections",
+   "kind": "gov-office",
+   "category": "gov",
+   "lat": 9.708273,
+   "lng": 124.405789,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/730092167",
+   "name": "Department of Environment and Natural Resources",
+   "kind": "gov-office",
+   "category": "gov",
+   "lat": 9.713321,
+   "lng": 124.394173,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/707506496",
+   "name": "Duero Agricultural Office",
+   "kind": "gov-office",
+   "category": "gov",
+   "lat": 9.709108,
+   "lng": 124.403717,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/1302964786",
+   "name": "Duero Fire Station",
+   "kind": "fire",
+   "category": "gov",
+   "lat": 9.708831,
+   "lng": 124.404318,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/707506497",
+   "name": "Duero Municipal Nutrition Office",
+   "kind": "gov-office",
+   "category": "gov",
+   "lat": 9.708722,
+   "lng": 124.40425,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/707506492",
+   "name": "Duero Municipal Police Station",
+   "kind": "police",
+   "category": "gov",
+   "lat": 9.710184,
+   "lng": 124.405519,
+   "barangay": "San Antonio"
+  },
+  {
+   "osm": "way/332493960",
+   "name": "Municipality of Duero",
+   "kind": "townhall",
+   "category": "gov",
+   "lat": 9.708781,
+   "lng": 124.405572,
+   "barangay": "San Antonio"
+  },
+  {
+   "osm": "way/727629146",
+   "name": null,
+   "kind": "gov-office",
+   "category": "gov",
+   "lat": 9.720284,
+   "lng": 124.383393,
+   "barangay": "Angilan"
+  },
+  {
+   "osm": "way/727646886",
+   "name": null,
+   "kind": "gov-office",
+   "category": "gov",
+   "lat": 9.716185,
+   "lng": 124.389153,
+   "barangay": "Angilan"
+  },
+  {
+   "osm": "way/727628422",
+   "name": "Alejawan Barangay Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.682683,
+   "lng": 124.400061,
+   "barangay": "Alejawan"
+  },
+  {
+   "osm": "way/721794630",
+   "name": "Bangwalog Multi-Purpose Hall",
+   "kind": "community",
+   "category": "barangay",
+   "lat": 9.745819,
+   "lng": 124.357469,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/727979988",
+   "name": "Barangay Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.757353,
+   "lng": 124.386928,
+   "barangay": "Imelda"
+  },
+  {
+   "osm": "way/726600149",
+   "name": "Cansuhay Multi Purpose Hall",
+   "kind": "community",
+   "category": "barangay",
+   "lat": 9.703059,
+   "lng": 124.376282,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "way/338721585",
+   "name": "Danao Multi-Purpose Building(Barangay Stage)",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.744071,
+   "lng": 124.412436,
+   "barangay": "Danao"
+  },
+  {
+   "osm": "way/730089690",
+   "name": "Duay Barangay Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.732818,
+   "lng": 124.413041,
+   "barangay": "Duay"
+  },
+  {
+   "osm": "way/726998057",
+   "name": "Guinsularan Multi-Purpose Hall",
+   "kind": "community",
+   "category": "barangay",
+   "lat": 9.72247,
+   "lng": 124.428901,
+   "barangay": "Guinsularan"
+  },
+  {
+   "osm": "way/726997984",
+   "name": "Itum Multi-Purpose Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.713533,
+   "lng": 124.413041,
+   "barangay": "Itum"
+  },
+  {
+   "osm": "way/726998118",
+   "name": "Lobogon Multi Purpose Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.742006,
+   "lng": 124.424078,
+   "barangay": "Lobogon"
+  },
+  {
+   "osm": "way/727944276",
+   "name": "Madua Norte Multi-Purpose Building",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.695753,
+   "lng": 124.400914,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "way/727958134",
+   "name": "Madua Norte Purok 1",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.695598,
+   "lng": 124.402347,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "way/727963384",
+   "name": "Madua Norte Purok 2",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.695637,
+   "lng": 124.401396,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "way/727967728",
+   "name": "Madua Norte Purok 3",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.69626,
+   "lng": 124.400893,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "way/730420870",
+   "name": "Madua Sur Multi-purpose Building",
+   "kind": "community",
+   "category": "barangay",
+   "lat": 9.693674,
+   "lng": 124.399469,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "way/726600145",
+   "name": "Mambool Barangay Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.687905,
+   "lng": 124.38638,
+   "barangay": "Mambool"
+  },
+  {
+   "osm": "way/730092205",
+   "name": "Payao Multi-purpose Building",
+   "kind": "community",
+   "category": "barangay",
+   "lat": 9.732257,
+   "lng": 124.403749,
+   "barangay": "Payao"
+  },
+  {
+   "osm": "way/726600147",
+   "name": "San Isidro Barangay Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.695231,
+   "lng": 124.38816,
+   "barangay": "San Isidro"
+  },
+  {
+   "osm": "way/708409118",
+   "name": "San Pedro Barangay Multipurpose Hall",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.706834,
+   "lng": 124.40396,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "node/12535548524",
+   "name": "Sangguniang Kabataan ng Madua Norte",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.695756,
+   "lng": 124.400947,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "node/12535548525",
+   "name": "Sangguniang Pambarangay ng Madua Norte",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.695739,
+   "lng": 124.400952,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "way/727626072",
+   "name": "SK Office/Tanod Outpost(BAPA Office)",
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.744254,
+   "lng": 124.41254,
+   "barangay": "Danao"
+  },
+  {
+   "osm": "way/721529276",
+   "name": "Taytay Multi-Purpose Hall",
+   "kind": "community",
+   "category": "barangay",
+   "lat": 9.760817,
+   "lng": 124.354003,
+   "barangay": "Taytay"
+  },
+  {
+   "osm": "way/342218435",
+   "name": null,
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.727313,
+   "lng": 124.388428,
+   "barangay": "Anibongan"
+  },
+  {
+   "osm": "way/727628566",
+   "name": null,
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.720201,
+   "lng": 124.38325,
+   "barangay": "Angilan"
+  },
+  {
+   "osm": "way/727653599",
+   "name": null,
+   "kind": "brgy-hall",
+   "category": "barangay",
+   "lat": 9.720351,
+   "lng": 124.383428,
+   "barangay": "Angilan"
+  },
+  {
+   "osm": "way/727943527",
+   "name": null,
+   "kind": "social",
+   "category": "barangay",
+   "lat": 9.688281,
+   "lng": 124.386185,
+   "barangay": "Mambool"
+  },
+  {
+   "osm": "way/721794631",
+   "name": "Bangwalog Health Center",
+   "kind": "health",
+   "category": "health",
+   "lat": 9.745844,
+   "lng": 124.357566,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/727944096",
+   "name": "Guinsularan Barangay Health Station",
+   "kind": "health-post",
+   "category": "health",
+   "lat": 9.722162,
+   "lng": 124.428893,
+   "barangay": "Guinsularan"
+  },
+  {
+   "osm": "way/730112335",
+   "name": "Madua Sur Barangay Health Station",
+   "kind": "health-post",
+   "category": "health",
+   "lat": 9.693736,
+   "lng": 124.399602,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "node/6839796936",
+   "name": "Palaca Dental Clinic",
+   "kind": "dentist",
+   "category": "health",
+   "lat": 9.704555,
+   "lng": 124.405497,
+   "barangay": "Mawi"
+  },
+  {
+   "osm": "way/730063874",
+   "name": "Payao Health Center",
+   "kind": "health",
+   "category": "health",
+   "lat": 9.73289,
+   "lng": 124.402896,
+   "barangay": "Payao"
+  },
+  {
+   "osm": "way/721529212",
+   "name": "Taytay Barangay Health Center",
+   "kind": "health",
+   "category": "health",
+   "lat": 9.760714,
+   "lng": 124.354501,
+   "barangay": "Taytay"
+  },
+  {
+   "osm": "way/726594818",
+   "name": null,
+   "kind": "clinic",
+   "category": "health",
+   "lat": 9.718811,
+   "lng": 124.422574,
+   "barangay": "Langkis"
+  },
+  {
+   "osm": "way/727649387",
+   "name": "Alejawan Primary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.687444,
+   "lng": 124.400063,
+   "barangay": "Alejawan"
+  },
+  {
+   "osm": "way/727629771",
+   "name": "Angilan Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.720462,
+   "lng": 124.385618,
+   "barangay": "Angilan"
+  },
+  {
+   "osm": "way/756403164",
+   "name": "Anibongan Primary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.72757,
+   "lng": 124.389081,
+   "barangay": "Anibongan"
+  },
+  {
+   "osm": "way/332493965",
+   "name": "Approtech Building",
+   "kind": "library",
+   "category": "school",
+   "lat": 9.708301,
+   "lng": 124.405825,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/721794629",
+   "name": "Badbad Day Care Center",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.745701,
+   "lng": 124.357532,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/734361235",
+   "name": "Bangwalog Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.745562,
+   "lng": 124.357126,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/734361234",
+   "name": "Bangwalog High School – Annex",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.74495,
+   "lng": 124.357153,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/812409349",
+   "name": "Buayahan Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.731225,
+   "lng": 124.424048,
+   "barangay": "Langkis"
+  },
+  {
+   "osm": "way/756403159",
+   "name": "Cansuhay Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.703807,
+   "lng": 124.377369,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "way/727637823",
+   "name": "Danao Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.745264,
+   "lng": 124.412108,
+   "barangay": "Danao"
+  },
+  {
+   "osm": "way/727629237",
+   "name": "Day Care Center",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.719997,
+   "lng": 124.38292,
+   "barangay": "Angilan"
+  },
+  {
+   "osm": "way/730086255",
+   "name": "Duay Day Care Center",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.732929,
+   "lng": 124.413117,
+   "barangay": "Duay"
+  },
+  {
+   "osm": "way/730083467",
+   "name": "Duay Primary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.732809,
+   "lng": 124.412454,
+   "barangay": "Duay"
+  },
+  {
+   "osm": "way/654191355",
+   "name": "Duero Central Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.707575,
+   "lng": 124.405937,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/730122132",
+   "name": "Duero National High School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.695212,
+   "lng": 124.390642,
+   "barangay": "San Isidro"
+  },
+  {
+   "osm": "way/721529277",
+   "name": "Eskaya School Building",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.760652,
+   "lng": 124.353789,
+   "barangay": "Taytay"
+  },
+  {
+   "osm": "way/802393923",
+   "name": "Guba Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.757107,
+   "lng": 124.387002,
+   "barangay": "Imelda"
+  },
+  {
+   "osm": "way/727945249",
+   "name": "Guinsularan Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.7232,
+   "lng": 124.432069,
+   "barangay": "Guinsularan"
+  },
+  {
+   "osm": "relation/19013842",
+   "name": "Guinsularan National High School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.722454,
+   "lng": 124.432651,
+   "barangay": "Guinsularan"
+  },
+  {
+   "osm": "way/727980156",
+   "name": "imelda Day Care",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.75731,
+   "lng": 124.386758,
+   "barangay": "Imelda"
+  },
+  {
+   "osm": "way/708410947",
+   "name": "Immaculate Academy",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.70828,
+   "lng": 124.405286,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/812408097",
+   "name": "Itum Primary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.725074,
+   "lng": 124.410232,
+   "barangay": "Itum"
+  },
+  {
+   "osm": "way/727968619",
+   "name": "Langkis Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.720384,
+   "lng": 124.422211,
+   "barangay": "Langkis"
+  },
+  {
+   "osm": "way/726594819",
+   "name": "Langkis Multi-Purpose Building/Cover Court/ Day Care Center",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.718714,
+   "lng": 124.422093,
+   "barangay": "Langkis"
+  },
+  {
+   "osm": "way/727944362",
+   "name": "Lobogon Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.74255,
+   "lng": 124.423816,
+   "barangay": "Lobogon"
+  },
+  {
+   "osm": "way/727944532",
+   "name": "Madua Norte Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.694753,
+   "lng": 124.402566,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "node/12535492079",
+   "name": "Madua Sur Day Care Center",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.693634,
+   "lng": 124.399481,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "way/730441573",
+   "name": "Madua Sur Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.691208,
+   "lng": 124.398863,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "way/727964655",
+   "name": "Mambool Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.689572,
+   "lng": 124.385304,
+   "barangay": "Mambool"
+  },
+  {
+   "osm": "way/727946893",
+   "name": "Pangpang day care",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.745389,
+   "lng": 124.393079,
+   "barangay": "Imelda"
+  },
+  {
+   "osm": "way/730092381",
+   "name": "Payao Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.732148,
+   "lng": 124.403008,
+   "barangay": "Payao"
+  },
+  {
+   "osm": "way/730116149",
+   "name": "San Isidro Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.697258,
+   "lng": 124.38547,
+   "barangay": "San Isidro"
+  },
+  {
+   "osm": "way/730124143",
+   "name": "San Pedro Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.711165,
+   "lng": 124.394002,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/800952489",
+   "name": "Taytay Elementary School",
+   "kind": "school",
+   "category": "school",
+   "lat": 9.761523,
+   "lng": 124.354493,
+   "barangay": "Taytay"
+  },
+  {
+   "osm": "way/339802311",
+   "name": "Wangonhan Day Care Center",
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.737551,
+   "lng": 124.406903,
+   "barangay": "Duay"
+  },
+  {
+   "osm": "node/6822082258",
+   "name": null,
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.730192,
+   "lng": 124.417808,
+   "barangay": "Langkis"
+  },
+  {
+   "osm": "node/7065041903",
+   "name": null,
+   "kind": "kinder",
+   "category": "school",
+   "lat": 9.695728,
+   "lng": 124.400901,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "way/342218411",
+   "name": null,
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.727252,
+   "lng": 124.388176,
+   "barangay": "Anibongan"
+  },
+  {
+   "osm": "way/727942841",
+   "name": null,
+   "kind": "daycare",
+   "category": "school",
+   "lat": 9.687071,
+   "lng": 124.387124,
+   "barangay": "Mambool"
+  },
+  {
+   "osm": "way/730092144",
+   "name": "Berhin sa De la Paz",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.708882,
+   "lng": 124.405139,
+   "barangay": "San Antonio"
+  },
+  {
+   "osm": "way/730058061",
+   "name": "Birhen sa Barangay",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.730362,
+   "lng": 124.411529,
+   "barangay": "Itum"
+  },
+  {
+   "osm": "way/730060474",
+   "name": "christian baptist church",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.703115,
+   "lng": 124.404882,
+   "barangay": "Mawi"
+  },
+  {
+   "osm": "way/312699599",
+   "name": "Immaculate Conception Church",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.707892,
+   "lng": 124.404741,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/727630709",
+   "name": "inahan sa kanunayng panabang chapel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.701671,
+   "lng": 124.377341,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "node/6821852195",
+   "name": "Jesus Is Lord Church",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.695331,
+   "lng": 124.401107,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "node/4704932689",
+   "name": "Kingdom Hall of Jehovah's Witnesses",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.705414,
+   "lng": 124.405688,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "node/6741806788",
+   "name": "Kingdom Hall of Jehovah's Witnesses",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.746659,
+   "lng": 124.358004,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/727956959",
+   "name": "La Roca chapel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.736072,
+   "lng": 124.42045,
+   "barangay": "Lobogon"
+  },
+  {
+   "osm": "way/730113398",
+   "name": "Mahayag Chapel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.709283,
+   "lng": 124.391742,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/727632013",
+   "name": "San Isidro Chapel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.702931,
+   "lng": 124.375068,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "way/727944700",
+   "name": "San Isidro Chappel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.724889,
+   "lng": 124.410125,
+   "barangay": "Itum"
+  },
+  {
+   "osm": "way/727638936",
+   "name": "San Isidro Labrador Chapel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.705201,
+   "lng": 124.383722,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "way/727943358",
+   "name": "Santa Cruz",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.687777,
+   "lng": 124.386403,
+   "barangay": "Mambool"
+  },
+  {
+   "osm": "way/727629381",
+   "name": "Santa Cruz Chapel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.719846,
+   "lng": 124.382936,
+   "barangay": "Angilan"
+  },
+  {
+   "osm": "way/730448109",
+   "name": "Santa Cruz Chapel",
+   "kind": "church",
+   "category": "church",
+   "lat": 9.693026,
+   "lng": 124.399795,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "way/708410265",
+   "name": null,
+   "kind": "church",
+   "category": "church",
+   "lat": 9.708177,
+   "lng": 124.404556,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/721794792",
+   "name": null,
+   "kind": "church",
+   "category": "church",
+   "lat": 9.745852,
+   "lng": 124.357019,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/721794799",
+   "name": null,
+   "kind": "church",
+   "category": "church",
+   "lat": 9.746114,
+   "lng": 124.35728,
+   "barangay": "Bangwalog"
+  },
+  {
+   "osm": "way/727632298",
+   "name": null,
+   "kind": "church",
+   "category": "church",
+   "lat": 9.703429,
+   "lng": 124.373789,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "way/730092421",
+   "name": null,
+   "kind": "church",
+   "category": "church",
+   "lat": 9.692721,
+   "lng": 124.400972,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "way/730094199",
+   "name": null,
+   "kind": "church",
+   "category": "church",
+   "lat": 9.691436,
+   "lng": 124.400166,
+   "barangay": "Madua Sur"
+  },
+  {
+   "osm": "node/6648587264",
+   "name": "Abueva's Tomb",
+   "kind": "historic",
+   "category": "landmark",
+   "lat": 9.708417,
+   "lng": 124.4065,
+   "barangay": "San Antonio"
+  },
+  {
+   "osm": "node/1758054119",
+   "name": "Bangwalog Cliff Viewpoint",
+   "kind": "viewpoint",
+   "category": "landmark",
+   "lat": 9.722048,
+   "lng": 124.367594,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "node/6648587228",
+   "name": "Bohol Abuev's Art Collection Gallery",
+   "kind": "attraction",
+   "category": "landmark",
+   "lat": 9.70834,
+   "lng": 124.405853,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "node/1758054115",
+   "name": "Camp Verde",
+   "kind": "historic",
+   "category": "landmark",
+   "lat": 9.722168,
+   "lng": 124.367447,
+   "barangay": "Cansuhay"
+  },
+  {
+   "osm": "way/332493963",
+   "name": "Duero Gymnasium",
+   "kind": "park",
+   "category": "landmark",
+   "lat": 9.708235,
+   "lng": 124.406385,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/732867314",
+   "name": "Duero Public Market",
+   "kind": "market",
+   "category": "landmark",
+   "lat": 9.710117,
+   "lng": 124.406107,
+   "barangay": "San Antonio"
+  },
+  {
+   "osm": "way/727645370",
+   "name": "habal-habal",
+   "kind": "terminal",
+   "category": "landmark",
+   "lat": 9.682839,
+   "lng": 124.400388,
+   "barangay": "Alejawan"
+  },
+  {
+   "osm": "way/707510810",
+   "name": "Habal-Habal Terminal",
+   "kind": "terminal",
+   "category": "landmark",
+   "lat": 9.710046,
+   "lng": 124.406546,
+   "barangay": "San Antonio"
+  },
+  {
+   "osm": "way/727632315",
+   "name": "Habal-Habal Terminal",
+   "kind": "terminal",
+   "category": "landmark",
+   "lat": 9.743681,
+   "lng": 124.412464,
+   "barangay": "Danao"
+  },
+  {
+   "osm": "node/6839197774",
+   "name": "lord of pardon hills",
+   "kind": "attraction",
+   "category": "landmark",
+   "lat": 9.705149,
+   "lng": 124.401503,
+   "barangay": "San Pedro"
+  },
+  {
+   "osm": "way/730129033",
+   "name": "Mariano Datahan Monument",
+   "kind": "historic",
+   "category": "landmark",
+   "lat": 9.760502,
+   "lng": 124.353709,
+   "barangay": "Taytay"
+  },
+  {
+   "osm": "node/332020545",
+   "name": "Sagungan Mountain",
+   "kind": "peak",
+   "category": "landmark",
+   "lat": 9.756667,
+   "lng": 124.395833,
+   "barangay": "Imelda"
+  },
+  {
+   "osm": "node/6821861436",
+   "name": null,
+   "kind": "terminal",
+   "category": "landmark",
+   "lat": 9.695165,
+   "lng": 124.401027,
+   "barangay": "Madua Norte"
+  },
+  {
+   "osm": "way/707506485",
+   "name": null,
+   "kind": "park",
+   "category": "landmark",
+   "lat": 9.708515,
+   "lng": 124.406028,
+   "barangay": "San Antonio"
+  }
+ ]
+}
