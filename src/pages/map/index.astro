@@ -26,7 +26,7 @@ const groups = MAP_GROUPS.map(([cat, color]) => ({ cat, color, items: OSM.places
           <div class="explorer-panel">
             <div class="explorer-tools" hidden>
               <label class="explorer-search"><T k="mp-search" />
-                <input type="search" name="mp-q" autocomplete="off" {...aria('mp-search')} /></label>
+                <input type="search" enterkeyhint="search" name="mp-q" autocomplete="off" {...aria('mp-search')} /></label>
               <fieldset class="explorer-cats"><T k="mp-groups" as="legend" />{groups.map(({ cat, color, items }) => <label><input type="checkbox" name="mp-cat" value={cat} checked /><span class="place-dot" style={`background: ${color}`} aria-hidden="true"></span><T k={'pc-' + cat} /> <span class="place-count">({items.length})</span></label>)}</fieldset>
               <p class="explorer-shown" aria-live="polite"><span class="explorer-n">{OSM.places.length}</span> <T k="mp-shown" />
                 <button type="button" class="explorer-all"><T k="mp-all" /></button></p>

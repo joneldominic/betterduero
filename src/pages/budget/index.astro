@@ -44,7 +44,7 @@ const total = b27.lines.reduce((sum, x) => sum + x.amount_php, 0);
         <div class="section-intro"><T k="bud-lines" as="h2" /></div>
         <form id="budget-filters" class="budget-filters" hidden>
           <div><label for="bf-q"><T k="bud-filter-text" /></label>
-            <input type="search" id="bf-q" name="q" placeholder={en('bud-filter-ph')} data-i18n-placeholder="bud-filter-ph" /></div>
+            <input type="search" enterkeyhint="search" id="bf-q" name="q" placeholder={en('bud-filter-ph')} data-i18n-placeholder="bud-filter-ph" /></div>
           <div><label for="bf-year"><T k="bud-filter-year" /></label>
             <select id="bf-year" name="year"><option value="" data-i18n="bud-filter-all-years">{en('bud-filter-all-years')}</option>{[...YEARS].reverse().map((y) => <option value={y}>{y}</option>)}</select></div>
           <div><label for="bf-show"><T k="bud-filter-show" /></label>
