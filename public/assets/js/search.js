@@ -1,5 +1,5 @@
 /* Better Duero - site search. Adapted from Better Solano (MIT, Ramon Logan Jr.).
-   Reads data/search.json, which scripts/build_pages.py writes. Nothing typed here leaves the device. */
+   Reads data/search.json, which the build writes (src/lib/search.ts). Nothing typed here leaves the device. */
 
 (function () {
   'use strict';

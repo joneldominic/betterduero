@@ -1,7 +1,7 @@
 # Cebuano: strings to check first
 
 The Cebuano text (466 strings, the same keys as English and Filipino) is a first draft that no Boholano speaker has read yet.
-To fix one, change it in `i18n/ceb.json` and run `python3 scripts/build_pages.py`.
+To fix one, change it in `i18n/ceb.json` and run `npm run build`.
 
 Names of officials, offices, programs and budget titles stay as published. The Filipino text is a first draft too.
 

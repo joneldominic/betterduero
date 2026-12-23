@@ -8,8 +8,9 @@ OLD_DIR must have the same content at the same path in NEW_DIR.
 
 Pages are compared as HTML, not as bytes: tags, attributes in any order, text with entities
 decoded and each run of whitespace read as one space. A whitespace-only gap between two tags
-counts, because between inline elements it is a visible space. With --loose such gaps and the
-spaces at the ends of a text are ignored too, which shows only differences in words and markup.
+counts, because between inline elements it is a visible space. The line break after </html> does
+not. With --loose such gaps and the spaces at the ends of a text are ignored too, which shows only
+differences in words and markup.
 
 translations.js, search.json, the manifest, robots.txt and sitemap.xml are compared as text
 (JSON as data). In sw.js the cache version is left out, because it is a hash of the pages'
@@ -90,7 +91,8 @@ def show(tok):
 
 
 def marks(text):
-    return dict(MARK.findall(text))
+    """{file: mark}, with the file named from the site's root whatever the page's depth"""
+    return {re.sub(r"^(\.\./|/)+", "", path): v for path, v in MARK.findall(text)}
 
 
 def strip_marks(text):

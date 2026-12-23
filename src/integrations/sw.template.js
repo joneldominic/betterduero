@@ -4,7 +4,7 @@
  * so they open without a signal.
  */
 
-// Change this when the site changes. scripts/build_pages.py fills it in.
+// Change this when the site changes. src/integrations/better-duero.ts fills it in.
 var CACHE_VERSION = '@@VERSION@@';
 var STATIC_CACHE = 'betterduero-static-' + CACHE_VERSION;
 var RUNTIME_CACHE = 'betterduero-runtime-' + CACHE_VERSION;

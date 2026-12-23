@@ -10,5 +10,5 @@ You do not have to write code. The most useful things right now:
 Open an issue and add the source: a link, a photo of a notice, or the name of the office.
 Leave out private details about people, such as home addresses or personal numbers.
 
-For code, run `python3 scripts/build_pages.py` and `python3 scripts/check_site.py` before you send
-a pull request, and include the rebuilt pages.
+For code, run `npm run build` and `python3 scripts/check_site.py` before you send a pull request.
+The built pages in `dist/` are not committed.

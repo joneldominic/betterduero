@@ -1,5 +1,5 @@
 /* Better Duero - language switching. Adapted from Better Solano (MIT, Ramon Logan Jr.).
-   The strings live in i18n/*.json and are packed into translations.js by scripts/build_pages.py.
+   The strings live in i18n/*.json and are packed into translations.js by the build (src/lib/i18n.ts).
    A string that is missing in Filipino or Cebuano falls back to English. */
 
 const TranslationEngine = {

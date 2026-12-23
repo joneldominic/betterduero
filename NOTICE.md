@@ -11,7 +11,7 @@ Kept: page structure, stylesheets, menus, language switch, info bar, search, off
 Changed for Duero in December 2026:
 
 - All Solano content, logos, contacts, partners, analytics, Facebook feed, quiz, news and volunteer
-  pop-up were removed. Pages are now built from `data/` and `i18n/`.
+  pop-up were removed. Pages are now built from `public/data/` and `i18n/`.
 - Ilocano was replaced by Cebuano.
 - The weather card no longer shows sample numbers when the forecast cannot load.
 - Exchange rates come from one service instead of two.
@@ -33,17 +33,17 @@ Better Solano and its contributors do not endorse this site.
 ## Included in this repository
 
 - [Bootstrap Icons](https://icons.getbootstrap.com/) 1.11.1, Copyright (c) 2019-2023 The Bootstrap Authors, MIT.
-  Only the icons the site uses, in `assets/css/icons.css`.
+  Only the icons the site uses, in `public/assets/css/icons.css`.
 - [Inter](https://rsms.me/inter/), Copyright 2020 The Inter Project Authors, SIL Open Font License 1.1.
-  The Latin file from Google Fonts. License text: `assets/fonts/inter-OFL.txt`.
+  The Latin file from Google Fonts. License text: `public/assets/fonts/inter-OFL.txt`.
 
 ## Photos
 
 Made smaller for this site, and the page crops their edges.
 
-- `assets/images/places/church.jpg`: [Inmaculada Concepcion Parish Church, Duero](https://www.flickr.com/photos/103413003@N02/10131610773)
+- `public/assets/images/places/church.jpg`: [Inmaculada Concepcion Parish Church, Duero](https://www.flickr.com/photos/103413003@N02/10131610773)
   by Project Kisame, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-- `assets/images/places/eskaya-statue.jpg`: [Statue Mariano Datahan](https://commons.wikimedia.org/wiki/File:Statue_Mariano_Datahan.JPG)
+- `public/assets/images/places/eskaya-statue.jpg`: [Statue Mariano Datahan](https://commons.wikimedia.org/wiki/File:Statue_Mariano_Datahan.JPG)
   by Piers Kelly, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
 
 ## Loaded from other services

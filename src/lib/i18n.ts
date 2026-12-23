@@ -31,7 +31,7 @@ export function translationsJs(): string {
     (lang) => `  ${lang}: ` + JSON.stringify(STR[lang], null, 4).slice(0, -1).trimEnd() + '\n  }'
   ).join(',\n');
   return (
-    '/* Made by scripts/build_pages.py from i18n/*.json. Edit those files, not this one. */\n' +
+    '/* Made by the build (src/lib/i18n.ts) from i18n/*.json. Edit those files, not this one. */\n' +
     `const translations = {\n${body},\n};\n`
   );
 }
