@@ -1,0 +1,72 @@
+---
+import Banner from '../../components/Banner.astro';
+import BudgetCard from '../../components/BudgetCard.astro';
+import ContractCounts from '../../components/ContractCounts.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Go from '../../components/Go.astro';
+import Section from '../../components/Section.astro';
+import Sources from '../../components/Sources.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { BUDGET, BUDGET_SOURCE, D } from '../../lib/data';
+import { TOTALS, YEARS, sortedLines } from '../../lib/budget';
+import { fixed, peso } from '../../lib/format';
+import { en } from '../../lib/i18n';
+
+const lines = BUDGET.lines;
+const top = Math.max(...YEARS.map((y) => TOTALS.counted[y]));
+const dis = BUDGET.about.disclaimer;
+const b27 = D.budget_2027;
+const total = b27.lines.reduce((sum, x) => sum + x.amount_php, 0);
+---
+<Shell path="budget/" titleKey="bud-title" descKey="bud-desc" css={['transparency-v2']} js={['budget']}>
+      <Crumbs path="budget/" titleKey="bud-title" />
+      <section class="trans-hero-v2"><div class="container"><div class="trans-hero-content-v2">
+        <T k="bud-h1" as="h1" /><T k="bud-desc" as="p" />
+      </div></div></section>
+    <Section><Banner label="bud-read-h">
+          <ul class="banner-list"><T k="bud-read-1" as="li" /><T k="bud-read-2" as="li" /><T k="bud-read-3" as="li" /></ul>
+          <p><T k="bud-api-h" as="strong" /> <span lang="en">{dis.title} {dis.text}</span></p>
+          <p><Go href={dis.url} k="bud-api-link" external /></p></Banner></Section>
+      <section class="section bg-alt"><div class="container">
+        <div class="section-intro"><T k="bud-totals" as="h2" /><T k="bud-totals-d" as="p" /></div>
+        <ul>{YEARS.map((y) => (
+          <Fragment>
+          <li class="year-row"><strong>{y}</strong>
+            <div class="bar-wrap"><div class="bar" style={`width: ${fixed((TOTALS.counted[y] / top) * 100, 1)}%`}></div></div>
+            <strong>{peso(TOTALS.counted[y])}</strong></li></Fragment>
+        ))}
+        </ul>
+        <p><T k="bud-shared-note" />: <strong>{peso(TOTALS.shared['2024'])}</strong></p>
+        <p><T k="bud-pilar-note" />: <strong>{peso(TOTALS.pilar['2026'])}</strong></p>
+      </div></section>
+      <section class="infra-section-v5"><div class="container">
+        <div class="section-intro"><T k="bud-lines" as="h2" /></div>
+        <form id="budget-filters" class="budget-filters" hidden>
+          <div><label for="bf-q"><T k="bud-filter-text" /></label>
+            <input type="search" id="bf-q" name="q" placeholder={en('bud-filter-ph')} data-i18n-placeholder="bud-filter-ph" /></div>
+          <div><label for="bf-year"><T k="bud-filter-year" /></label>
+            <select id="bf-year" name="year"><option value="" data-i18n="bud-filter-all-years">{en('bud-filter-all-years')}</option>{[...YEARS].reverse().map((y) => <option value={y}>{y}</option>)}</select></div>
+          <div><label for="bf-show"><T k="bud-filter-show" /></label>
+            <select id="bf-show" name="show">
+              <option value="" data-i18n="bud-show-all">{en('bud-show-all')}</option>
+              <option value="yes" data-i18n="bud-show-flagged">{en('bud-show-flagged')}</option>
+              <option value="no" data-i18n="bud-show-clear">{en('bud-show-clear')}</option></select></div>
+          <button type="reset" class="btn btn-secondary" data-i18n="bud-reset">{en('bud-reset')}</button>
+        </form>
+        <p class="budget-count" aria-live="polite"><span id="budget-shown">{lines.length}</span> <T k="bud-count-of" /> {lines.length} <T k="bud-count-lines" /></p>
+        <p id="budget-none" hidden data-i18n="bud-none">{en('bud-none')}</p>{sortedLines(lines).map((l) => (
+          <Fragment>
+          <BudgetCard line={l} base="../" /></Fragment>
+        ))}
+        <Sources items={BUDGET_SOURCE}> <a href="../data/national-budget.json" download data-i18n="bud-data-link">{en('bud-data-link')}</a></Sources>
+      </div></section>
+    <Section class="section bg-alt" intro="b27-h" introSub="b27-d">
+        <h3>{b27.school}</h3>
+        <ul class="amount-rows">{b27.lines.map((x) => <li><span><T k={x.key} /></span> <strong>{peso(x.amount_php)}</strong></li>)}<li><span><T k="b27-total" /></span> <strong>{peso(total)}</strong></li></ul>
+        <Sources items={b27.sources} /></Section>
+    <Section intro="con-h" introSub="con-desc"><ContractCounts />
+        <p><a class="btn btn-primary" href="contracts/"><T k="con-all" /></a></p></Section>
+    <Section class="section bg-alt" intro="bud-fdp-h"><T k="bud-fdp" as="p" />
+        <p><Go href={D.full_disclosure.url} k="bud-fdp-link" external /></p></Section>
+</Shell>

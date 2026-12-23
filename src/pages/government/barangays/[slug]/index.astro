@@ -1,0 +1,80 @@
+---
+/** One barangay: figures, officials, map, budget lines, contracts and places */
+import Avatar from '../../../../components/Avatar.astro';
+import BarangayFacts from '../../../../components/BarangayFacts.astro';
+import BarangayMap from '../../../../components/BarangayMap.astro';
+import BarangayOfficialsNote from '../../../../components/BarangayOfficialsNote.astro';
+import BudgetCard from '../../../../components/BudgetCard.astro';
+import ContractList from '../../../../components/ContractList.astro';
+import Crumbs from '../../../../components/Crumbs.astro';
+import PlaceCard from '../../../../components/PlaceCard.astro';
+import Section from '../../../../components/Section.astro';
+import Sources from '../../../../components/Sources.astro';
+import T from '../../../../components/T.astro';
+import Shell from '../../../../layouts/Shell.astro';
+import { BUDGET_SOURCE, D, assert } from '../../../../lib/data';
+import { CONTRACT_SOURCE, barangayContracts, barangayLines, sortedLines } from '../../../../lib/budget';
+import type { Barangay } from '../../../../lib/types';
+
+interface Props {
+  barangay: Barangay;
+}
+
+export function getStaticPaths() {
+  return D.barangays.map((b) => {
+    // assets/js/barangay-map.js makes the same address from the name in the boundary file
+    assert(b.slug === b.name.toLowerCase().replaceAll(' ', '-'), b.slug);
+    return { params: { slug: b.slug }, props: { barangay: b } };
+  });
+}
+
+const { barangay: b } = Astro.props;
+const path = `government/barangays/${b.slug}/`;
+const name = 'Barangay ' + b.name;
+const base = '../../../';
+const o = b.officials;
+const lines = sortedLines(barangayLines(b.name));
+const spots = D.tourist_spots.filter((s) => s.barangay === b.name);
+const built = barangayContracts(b.name);
+---
+<Shell path={path} titleKey={null} css={['transparency-v2']} js={['barangay-map']} name={name} desc={`Officials, map, population and national budget lines of ${name}, Duero, Bohol.`}>
+      <Crumbs path={path} titleKey={null} parents={[['nav-government', 'government/'], ['brgy-title', 'government/barangays/']]} name={name} />
+      <section class="page-header">
+        <div class="container">
+          <div class="page-header-content">
+            <h1>{name}</h1>
+            <p class="page-header-desc">Duero, Bohol</p>
+          </div>
+        </div>
+      </section>
+    <Section class="section bg-alt" intro="st-title"><BarangayFacts barangay={b} lines={lines.length} built={built.length} /></Section>
+    <Section>
+        <div class="barangay-detail">
+          <div>
+            <T k="nav-officials" as="h2" />
+            <div class="roster--lead"><div class="official"><Avatar person={o.captain} base={base} />
+              <div><p class="role">Punong Barangay</p><h3>{o.captain.name}</h3></div></div></div>
+            <ul class="roster">{o.council.map((x) => <li class="official"><Avatar person={{ name: x }} base={base} /> <h3>{x}</h3></li>)}
+              <li class="official"><Avatar person={{ name: o.sk }} base={base} /> <div><h3>{o.sk}</h3><p class="role">SK Chairperson</p></div></li>
+            </ul>
+            <BarangayOfficialsNote />
+          </div>
+          <div>
+            <T k="brgy-map" as="h2" />
+        <BarangayMap psgc={b.psgc} />
+          </div>
+        </div></Section>
+    <Section class="section bg-alt" intro="bud-title">{lines.length ? <Fragment><T k="bud-read-1" as="p" />{lines.map((l) => (
+      <Fragment>
+          <BudgetCard line={l} base={base} /></Fragment>
+    ))}<Sources items={BUDGET_SOURCE} /></Fragment> : <T k="brgy-no-lines" as="p" />}</Section>{built.length > 0 && (
+      <Fragment>
+    <Section intro="con-h"><T k="con-note" as="p" /><ContractList items={built} /><Sources items={CONTRACT_SOURCE} /></Section></Fragment>
+    )}{spots.length > 0 && (
+      <Fragment>
+    <Section intro="nav-places"><div class="grid grid-2">{spots.map((s) => (
+      <Fragment>
+          <PlaceCard place={s} brgy="../" base={base} /></Fragment>
+    ))}</div></Section></Fragment>
+    )}
+</Shell>

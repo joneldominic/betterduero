@@ -1,0 +1,11 @@
+---
+/** What sw.js shows for a page that was not saved, when there is no connection */
+import HotlineCards from '../components/HotlineCards.astro';
+import Section from '../components/Section.astro';
+import T from '../components/T.astro';
+import Shell from '../layouts/Shell.astro';
+import { SITE } from '../lib/data';
+---
+<Shell path="offline.html" titleKey="off-title" descKey="off-text" base={SITE.base_path}>
+    <Section><T k="off-title" as="h1" /><T k="off-text" as="p" /><HotlineCards /></Section>
+</Shell>

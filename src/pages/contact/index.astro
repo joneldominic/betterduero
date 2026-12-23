@@ -1,0 +1,25 @@
+---
+import Blanks from '../../components/Blanks.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Ext from '../../components/Ext.astro';
+import Go from '../../components/Go.astro';
+import HotlineCards from '../../components/HotlineCards.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { D, ISSUES } from '../../lib/data';
+
+const c = D.profile.municipal_hall_coordinates;
+const pin = `https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lng}#map=17/${c.lat}/${c.lng}`;
+---
+<Shell path="contact/" titleKey="ct-title" descKey="ct-desc">
+      <Crumbs path="contact/" titleKey="ct-title" />
+      <PageHeader h1="ct-h1" desc="ct-desc" />
+    <Section intro="safe-h1" introSub="safe-desc"><HotlineCards heading="h3" /></Section>
+    <Section class="section bg-alt" intro="ct-hall-h"><T k="ct-hall" as="p" /><Blanks keys={['blank-phone', 'blank-email', 'blank-hours']} />
+        <p class="go-links"><Go href={c.sources[0].url} k="ct-hall-link" external /> <Go href={pin} k="ct-hall-map" external /></p></Section>
+    <Section intro="ct-site-h"><T k="ct-site" as="p" />
+        <p><Ext href={ISSUES} class="btn btn-primary"><T k="footer-report" /></Ext></p>
+        <T k="ct-site-warn" as="p" /></Section>
+</Shell>

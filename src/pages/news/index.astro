@@ -1,0 +1,19 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import NewsList from '../../components/NewsList.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import Shell from '../../layouts/Shell.astro';
+import { NEWS, assert } from '../../lib/data';
+
+assert(
+  NEWS.every((x, i) => i === 0 || NEWS[i - 1].date >= x.date),
+  'public/data/news.json must be newest first'
+);
+assert(NEWS.every((x) => x.kind !== 'news' || x.sources?.length), 'every news item needs a source');
+---
+<Shell path="news/" titleKey="nw-title" descKey="nw-desc">
+      <Crumbs path="news/" titleKey="nw-title" />
+      <PageHeader h1="nw-h1" desc="nw-desc" />
+    <Section><NewsList items={NEWS} base="../" /></Section>
+</Shell>

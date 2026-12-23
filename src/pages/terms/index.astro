@@ -1,0 +1,10 @@
+---
+import LegalSection from '../../components/LegalSection.astro';
+import T from '../../components/T.astro';
+import LegalPage from '../../layouts/LegalPage.astro';
+---
+<LegalPage path="terms/" title="tm-title" desc="tm-desc">{[1, 2, 3, 4].map((i) => (
+  <Fragment>
+            <LegalSection h={`tm-h${i}`}><T k={`tm-p${i}`} as="p" /></LegalSection></Fragment>
+))}
+</LegalPage>

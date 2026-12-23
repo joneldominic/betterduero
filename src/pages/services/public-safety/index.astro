@@ -1,0 +1,24 @@
+---
+import BlankGroups from '../../../components/BlankGroups.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import HotlineCards from '../../../components/HotlineCards.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Section from '../../../components/Section.astro';
+import T from '../../../components/T.astro';
+import Shell from '../../../layouts/Shell.astro';
+
+const path = 'services/public-safety/';
+const groups = [
+  { k: 'safe-hosp', keys: ['st-name', 'blank-phone', 'blank-address'] },
+  { k: 'safe-amb', keys: ['blank-phone', 'blank-runs'] },
+  { k: 'safe-evac', keys: ['blank-locations', 'blank-contact'] },
+];
+---
+<Shell path={path} titleKey="safe-title" descKey="safe-desc">
+      <Crumbs path={path} titleKey="safe-title" parents={[['nav-services', 'services/']]} />
+      <PageHeader h1="safe-h1" desc="safe-desc" />
+    <Section><T k="safe-warn" as="p" />
+        <HotlineCards /></Section>
+    <Section class="section bg-alt" intro="safe-missing-h" introSub="safe-missing"><BlankGroups groups={groups} />
+        <T k="safe-offline" as="p" class="data-source" /></Section>
+</Shell>

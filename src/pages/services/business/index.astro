@@ -1,0 +1,18 @@
+---
+import Blanks from '../../../components/Blanks.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import OnlineSection from '../../../components/OnlineSection.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Section from '../../../components/Section.astro';
+import T from '../../../components/T.astro';
+import Shell from '../../../layouts/Shell.astro';
+import { SERVICE_KEYS } from '../../../lib/site';
+
+const path = 'services/business/';
+---
+<Shell path={path} titleKey="biz-title" descKey="biz-desc">
+      <Crumbs path={path} titleKey="biz-title" parents={[['nav-services', 'services/']]} />
+      <PageHeader h1="biz-h1" desc="biz-desc" />
+      <OnlineSection keys={['fz-new', 'fz-renew', 'fz-bill']} />
+    <Section intro="biz-pending-h"><T k="biz-pending" as="p" /><Blanks keys={SERVICE_KEYS} /></Section>
+</Shell>

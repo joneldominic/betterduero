@@ -1,0 +1,33 @@
+---
+import BlankGroups from '../../components/BlankGroups.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import OnlineSection from '../../components/OnlineSection.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { FILIPIZEN, SERVICE_KEYS } from '../../lib/site';
+
+const cats = [
+  ['cat-business', 'biz-desc', 'services/business/', 'shop'],
+  ['cat-tax', 'tax-desc', 'services/tax-payments/', 'cash-coin'],
+  ['cat-safety', 'safe-desc', 'services/public-safety/', 'telephone-fill'],
+];
+// Services people ask for that the town has not published yet
+const missing = ['miss-cert', 'miss-cedula', 'miss-social', 'miss-health', 'miss-agri', 'miss-infra', 'miss-educ', 'miss-env'];
+---
+<Shell path="services/" titleKey="svc-title" descKey="svc-desc">
+      <Crumbs path="services/" titleKey="svc-title" />
+      <PageHeader h1="svc-h1" desc="svc-desc" />
+    <Section intro="svc-cats"><div class="home-services-grid">{cats.map(([k, d, href, icon]) => (
+  <Fragment>
+            <a href={`../${href}`} class="home-service-card">
+              <div class="home-service-icon"><Icon name={icon} /></div>
+              <div class="home-service-content"><T k={k} as="h3" /><T k={d} as="p" /></div>
+              <i class="bi bi-arrow-right home-service-arrow" aria-hidden="true"></i>
+            </a></Fragment>
+))}</div></Section>
+      <OnlineSection keys={Object.keys(FILIPIZEN)} />
+    <Section intro="svc-missing-h" introSub="svc-missing-d"><BlankGroups groups={missing.map((k) => ({ k, keys: SERVICE_KEYS }))} /></Section>
+</Shell>

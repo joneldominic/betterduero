@@ -1,0 +1,36 @@
+---
+import Avatar from '../../../components/Avatar.astro';
+import BarangayMap from '../../../components/BarangayMap.astro';
+import BarangayOfficialsNote from '../../../components/BarangayOfficialsNote.astro';
+import BarangayType from '../../../components/BarangayType.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Section from '../../../components/Section.astro';
+import Sources from '../../../components/Sources.astro';
+import T from '../../../components/T.astro';
+import Shell from '../../../layouts/Shell.astro';
+import { D } from '../../../lib/data';
+import { comma } from '../../../lib/format';
+
+const path = 'government/barangays/';
+---
+<Shell path={path} titleKey="brgy-title" descKey="brgy-desc" js={['barangay-map']}>
+      <Crumbs path={path} titleKey="brgy-title" parents={[['nav-government', 'government/']]} />
+      <PageHeader h1="brgy-h1" desc="brgy-desc" />
+    <Section intro="brgy-map">
+        <BarangayMap /></Section>
+    <Section class="section bg-alt" intro="brgy-list">
+        <ul class="barangay-grid">{D.barangays.map((b) => (
+          <Fragment>
+            <li class="barangay-tile" id={`brgy-${b.psgc}`}>
+              <h3><a href={`${b.slug}/`}>{b.name}</a></h3>
+              <p><BarangayType barangay={b} /></p>
+              <p><strong>{comma(b.population_2024)}</strong> <T k="brgy-2024" /></p>
+              <div class="official"><Avatar person={b.officials.captain} base="../../" />
+                <p>Punong Barangay<br /><strong>{b.officials.captain.name}</strong></p></div>
+            </li></Fragment>
+        ))}
+        </ul>
+        <Sources items={D.barangays_sources} />
+        <BarangayOfficialsNote /></Section>
+</Shell>

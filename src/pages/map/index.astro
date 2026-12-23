@@ -1,0 +1,59 @@
+---
+/** Public places from OpenStreetMap: a plain list by group, which places-map.js turns into an explorer */
+import Banner from '../../components/Banner.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Ext from '../../components/Ext.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import Sources from '../../components/Sources.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { OSM } from '../../lib/data';
+import { slug } from '../../lib/format';
+import { aria } from '../../lib/i18n';
+import { MAP_GROUPS } from '../../lib/site';
+
+const path = 'map/';
+const brgy = '../government/barangays/';
+const groups = MAP_GROUPS.map(([cat, color]) => ({ cat, color, items: OSM.places.filter((x) => x.category === cat) }));
+---
+<Shell path={path} titleKey="mp-title" descKey="mp-desc" js={['places-map']}>
+      <Crumbs path={path} titleKey="mp-title" parents={[['nav-places', 'places/']]} />
+      <PageHeader h1="mp-h1" desc="mp-desc" />
+    <Section>
+        <Banner text="mp-about" label="mp-unchecked" />
+        <div class="explorer">
+          <div class="explorer-panel">
+            <div class="explorer-tools" hidden>
+              <label class="explorer-search"><T k="mp-search" />
+                <input type="search" name="mp-q" autocomplete="off" {...aria('mp-search')} /></label>
+              <fieldset class="explorer-cats"><T k="mp-groups" as="legend" />{groups.map(({ cat, color, items }) => <label><input type="checkbox" name="mp-cat" value={cat} checked /><span class="place-dot" style={`background: ${color}`} aria-hidden="true"></span><T k={'pc-' + cat} /> <span class="place-count">({items.length})</span></label>)}</fieldset>
+              <p class="explorer-shown" aria-live="polite"><span class="explorer-n">{OSM.places.length}</span> <T k="mp-shown" />
+                <button type="button" class="explorer-all"><T k="mp-all" /></button></p>
+            </div>
+            <div class="explorer-list">{groups.map(({ cat, color, items }) => (
+              <Fragment>
+          <section class="place-group" data-cat={cat} data-color={color}>
+            <h2><span class="place-dot" style={`background: ${color}`} aria-hidden="true"></span><T k={'pc-' + cat} /> <span class="place-count">({items.length})</span></h2>
+            <ul class="place-items">{items.map((x) => (
+              <Fragment>
+            <li class="place-item" data-lat={x.lat} data-lng={x.lng}>
+              {x.name ? <h3 lang="en">{x.name}</h3> : <Fragment><T k={'k-' + x.kind} as="h3" /><T k="mp-noname" as="p" class="place-noname" /></Fragment>}
+              <p class="place-meta"><T k={'k-' + x.kind} />{x.barangay && <Fragment> &middot; <a href={`${brgy}${slug(x.barangay)}/`}>Barangay {x.barangay}</a></Fragment>}</p>
+              <p class="place-links"><Ext href={'https://www.openstreetmap.org/' + x.osm}><T k="mp-osm" /></Ext> | <Ext href={`https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lng}`}><T k="mp-directions" /></Ext>
+                <button type="button" class="place-show" hidden><T k="mp-show" /></button></p>
+            </li></Fragment>
+            ))}
+            </ul>
+          </section></Fragment>
+            ))}
+              <T k="mp-none" as="p" class="explorer-empty" />
+            </div>
+          </div>
+          <div class="explorer-side">
+            <div id="places-map" class="barangay-map explorer-map" role="region" {...aria('mp-map')} hidden><T k="map-off" as="p" /></div>
+          </div>
+        </div>
+        <Sources items={[OSM.about.source]} />
+        <p class="data-source"><T k="mp-license" /> <Ext href="https://www.openstreetmap.org/fixthemap"><T k="mp-fix" /></Ext></p></Section>
+</Shell>

@@ -1,0 +1,20 @@
+---
+import Ext from '../../components/Ext.astro';
+import LegalSection from '../../components/LegalSection.astro';
+import T from '../../components/T.astro';
+import LegalPage from '../../layouts/LegalPage.astro';
+
+// The other services a visitor's browser talks to
+const others = [
+  ['unpkg', 'https://unpkg.com/'],
+  ['OpenStreetMap', 'https://osmfoundation.org/wiki/Privacy_Policy'],
+  ['Open-Meteo', 'https://open-meteo.com/en/terms'],
+  ['Exchange Rate API', 'https://www.exchangerate-api.com'],
+];
+---
+<LegalPage path="privacy/" title="pv-title" desc="pv-desc">
+            <LegalSection h="pv-h1"><T k="pv-p1" as="p" /></LegalSection>
+            <LegalSection h="pv-h2"><T k="pv-p2" as="p" /></LegalSection>
+            <LegalSection h="pv-h3"><T k="pv-p3" as="p" /><ul class="note-list">{others.map(([n, u]) => <li><Ext href={u}>{n}</Ext></li>)}</ul></LegalSection>
+            <LegalSection h="pv-h4"><T k="pv-p4" as="p" /></LegalSection>
+</LegalPage>

@@ -1,0 +1,117 @@
+---
+import Banner from '../../components/Banner.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Sources from '../../components/Sources.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { AREA, D } from '../../lib/data';
+import { comma, fixed, round } from '../../lib/format';
+import { aria } from '../../lib/i18n';
+
+const p = D.profile;
+const pops: [number, number][] = [2015, 2020, 2024].map((y) => [y, (p as any)[`population_${y}`].value]);
+const change = (pops[2][1] / pops[0][1] - 1) * 100;
+const ranked = [...D.barangays].sort((a, b) => b.population_2024 - a.population_2024);
+const top = ranked[0].population_2024;
+// [value (a number, or the key of a value that changes with the language), label key, source key]
+const metrics: [string, string, string, boolean][] = [
+  [comma(pops[2][1]), 'stat-pop', 'stat-pop-src', false],
+  ['21', 'stat-brgy', 'stat-brgy-src', false],
+  ['stat-class-val', 'stat-class', 'stat-class-src', true],
+  [comma(D.election_2025.registered_voters), 'st-voters', 'st-elec', false],
+];
+const e = D.election_2025;
+const dti = D.competitiveness;
+const latest = dti.years[0];
+const popSrc = [...p.population_2024.sources, ...p.population_2020.sources];
+const land = p.land_area_km2.candidates;
+const votes: [string, typeof e.mayor][] = [
+  ['st-for-mayor', e.mayor],
+  ['st-for-vice', e.vice_mayor],
+  ['st-for-sb', D.officials.sangguniang_bayan_elected_2025.members],
+];
+---
+<Shell path="statistics/" titleKey="st-title" descKey="st-desc" css={['statistics']} js={['population']}>
+      <Crumbs path="statistics/" titleKey="st-title" />
+      <section class="stats-hero"><div class="container"><div class="stats-hero-content">
+        <T k="st-h1" as="h1" /><T k="st-desc" as="p" />
+      </div></div></section>
+      <section class="stats-metrics"><div class="container"><div class="metrics-grid">{metrics.map(([value, label, src, keyed]) => (
+        <Fragment>
+            <div class="metric-card">
+              {keyed ? <T k={value} as="div" class="metric-value" /> : <div class="metric-value">{value}</div>}
+              <T k={label} as="div" class="metric-label" />
+              <T k={src} as="div" class="metric-source" />
+            </div></Fragment>
+      ))}
+      </div></div></section>
+      <section class="stats-section stats-trends"><div class="container">
+        <div class="section-header-minimal"><T k="st-growth" as="h2" /><T k="st-growth-d" as="p" /></div>
+        <div class="trends-summary">{pops.map(([y, n], i) => <Fragment>{i > 0 && <div class="trend-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>}<div class={'trend-stat' + (y === 2024 ? ' trend-stat-current' : '')}><span class="trend-stat-label">{y}</span><span class="trend-stat-value">{comma(n)}</span></div></Fragment>)}<div class="trend-stat trend-stat-growth"><T k="st-since" class="trend-stat-label" /><span class="trend-stat-value">+{fixed(change, 1)}%</span></div></div>
+        <Sources items={popSrc} />
+      </div></section>
+      <section class="stats-section"><div class="container">
+        <div class="section-header-minimal"><T k="st-dist" as="h2" /><T k="stat-pop-src" as="p" /></div>
+        <div class="dist-controls" hidden>
+          <fieldset class="dist-choice"><T k="st-show" as="legend" />
+            {[['pop', 'st-m-pop'], ['change', 'brgy-change'], ['density', 'st-m-dens']].map(([m, k]) => <label><input type="radio" name="dist-measure" value={m} checked={m === 'pop'} /> <T k={k} /></label>)}
+          </fieldset>
+          <label class="dist-sort"><T k="st-sort" />
+            <select name="dist-sort">{[['big', 'st-sort-big'], ['small', 'st-sort-small'], ['az', 'st-sort-az']].map(([v, k]) => <option value={v}><T k={k} /></option>)}</select>
+          </label>
+        </div>
+        <div class="dist-layout">
+          <div class="distribution-list">{ranked.map((b, i) => (
+            // population.js reads these to switch the figure, sort the list and shade the map
+            <div class="barangay-row" data-psgc={b.psgc} data-p24={b.population_2024} data-p20={b.population_2020} data-area={AREA[b.psgc]}><span class="rank">#{i + 1}</span><span class="name"><a href={`../government/barangays/${b.slug}/`}>{b.name}</a></span><div class="bar-wrap"><div class="bar" style={`width: ${round((b.population_2024 / top) * 100)}%`}></div></div><span class="pop">{comma(b.population_2024)}</span></div>
+          ))}
+          </div>
+          <div class="dist-side">
+            <div id="dist-map" class="barangay-map dist-map" role="region" {...aria('st-dist-map')} hidden><T k="map-off" as="p" /></div>
+            <T k="st-dist-hint" as="p" class="data-source dist-hint" />
+          </div>
+        </div>
+        <div class="dist-note" data-measure="pop"><Sources items={p.population_2024.sources} /></div>
+        <div class="dist-note" data-measure="change" hidden><T k="st-change-note" as="p" /><Sources items={D.barangays_sources.slice(0, 2)} /></div>
+        <div class="dist-note" data-measure="density" hidden><T k="st-dens-note" as="p" /><Sources items={[...p.population_2024.sources, land[2].source]} /></div>
+      </div></section>
+      <section class="stats-section"><div class="container">
+        <div class="section-header-minimal"><T k="cmci-h" as="h2" /><T k="cmci-d" as="p" /></div>
+        <div class="barangay-detail">
+          <div><T k="cmci-by-year" as="h3" />
+          <div class="table-responsive"><table class="data-table">
+            <T k="cmci-h" as="caption" class="sr-only" />
+            <thead><tr>{['cmci-year', 'cmci-rank', 'cmci-score'].map((c) => <th scope="col"><T k={c} /></th>)}</tr></thead>
+            <tbody>{dti.years.map((y) => <tr><td>{y.year}</td><td><strong>{y.rank}</strong> / {y.towns}</td><td>{y.score ? fixed(y.score, 2) : <T k="pending-title" />}</td></tr>)}</tbody></table></div></div>
+          <div><h3><T k="cmci-pillars" />, {dti.pillars_year}</h3>
+          <div class="table-responsive"><table class="data-table">
+            <T k="cmci-pillars" as="caption" class="sr-only" />
+            <thead><tr>{['cmci-area', 'cmci-rank', 'cmci-score'].map((c) => <th scope="col"><T k={c} /></th>)}</tr></thead>
+            <tbody>{dti.pillars.map((x) => <tr><td><T k={x.key} /></td><td><strong>{x.rank}</strong> / {latest.towns}</td><td>{fixed(x.score, 2)} / 20</td></tr>)}</tbody></table></div></div>
+        </div>
+        <T k="cmci-note" as="p" class="stats-note" />
+        <Sources items={dti.sources} />
+      </div></section>
+      <section class="stats-section"><div class="container">
+        <div class="section-header-minimal"><T k="st-land-tag" as="h2" /></div>
+        <Banner text="st-land-d" />
+        <div class="table-responsive"><table class="data-table">
+          <T k="st-land" as="caption" class="sr-only" />
+          <thead><tr><th scope="col"><T k="st-area-col" /></th><th scope="col"><T k="st-source-col" /></th></tr></thead>
+          <tbody>{land.map((c, i) => <tr><td>{c.value} km²</td><td><T k={`st-land-${i + 1}`} /></td></tr>)}</tbody></table></div>
+        <Sources items={land.map((c) => c.source)} />
+      </div></section>
+      <section class="stats-section"><div class="container">
+        <div class="section-header-minimal"><T k="st-elec" as="h2" /><T k="st-elec-d" as="p" /></div>
+        <div class="stack">{votes.map(([caption, people]) => (
+          <Fragment>
+          <div><T k={caption} as="h3" />
+          <div class="table-responsive"><table class="data-table">
+            <T k={caption} as="caption" class="sr-only" />
+            <thead><tr><th scope="col"><T k="st-name" /></th><th scope="col"><T k="st-party" /></th><th scope="col"><T k="st-votes" /></th></tr></thead>
+            <tbody>{people.map((x) => <tr><td>{x.name}</td><td>{x.party}</td><td>{comma(x.votes)}</td></tr>)}</tbody></table></div></div></Fragment>
+        ))}
+        </div>
+        <Sources items={e.sources} />
+      </div></section>
+</Shell>
