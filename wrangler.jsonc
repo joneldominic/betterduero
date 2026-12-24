@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers, static files only. The name must match the Worker's name in the dashboard.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "betterduero",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "404-page"
+  }
+}

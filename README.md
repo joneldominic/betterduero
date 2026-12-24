@@ -92,13 +92,31 @@ The build stops if the totals or flags no longer add up, so that a person looks 
 
 ## Put it online
 
-Any static host works. Run `npm run build` and upload `dist/`.
+### Cloudflare
 
-1. Set `url` in `public/data/site.json` to the web address, for example `https://example.org`.
-   This adds the canonical links and `sitemap.xml`.
-2. If the site lives in a sub-folder (like `https://name.github.io/betterduero/`), set `base_path`
-   to that folder, for example `/betterduero/`. Only the 404 and offline pages need it.
-3. Build, then upload `dist/`.
+`wrangler.jsonc` sets the site up as static files on Cloudflare Workers. To deploy on every push to
+`main`:
+
+1. In the Cloudflare dashboard, open **Workers & Pages**, choose **Create application**, and connect
+   this GitHub repo.
+2. Name it `betterduero`, the same as in `wrangler.jsonc`, or the build fails.
+3. Set the build command to `npm run ci` and keep the deploy command, `npx wrangler deploy`.
+   `npm run ci` builds the site, then runs both checks.
+4. Choose **Save and Deploy**.
+
+The site is then on a free `workers.dev` address, which asks search engines not to list it. When it
+has its own domain, add that to the Worker, then set `url` in `public/data/site.json` to it, for
+example `https://example.org`. This adds the canonical links and `sitemap.xml`.
+
+`public/_headers` holds the response headers. It has the same security rules as `public/.htaccess`,
+except the one that tells browsers to use only HTTPS for a year. Add that once the domain is settled.
+
+### Another host
+
+Any static host works. Set `url` as above, run `npm run build` and upload `dist/`. If the site lives
+in a sub-folder (like `https://name.github.io/betterduero/`), also set `base_path` in
+`public/data/site.json` to that folder, for example `/betterduero/`. Only the 404 and offline pages
+need it.
 
 `public/.htaccess` ends up in `dist/` and is only for Apache or LiteSpeed hosts. It forces HTTPS,
 so turn HTTPS on first.

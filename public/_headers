@@ -1,0 +1,12 @@
+# Response headers on Cloudflare. Apache hosts use .htaccess instead, so change both.
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self'; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://open.er-api.com; frame-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+
+# The free workers.dev address is for trying the site out, so keep it out of search results
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
