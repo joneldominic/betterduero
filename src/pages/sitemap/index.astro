@@ -1,0 +1,19 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import Shell from '../../layouts/Shell.astro';
+import { en } from '../../lib/i18n';
+import { allPages } from '../../lib/pages';
+
+// Every page but this one
+const pages = allPages().filter((p) => p.path !== 'sitemap/');
+---
+<Shell path="sitemap/" titleKey="footer-sitemap" descKey="sm-desc">
+      <Crumbs path="sitemap/" titleKey="footer-sitemap" />
+      <PageHeader h1="footer-sitemap" desc="sm-desc" />
+    <Section><ul class="source-list">{pages.map(({ path, titleKey, name }) => {
+      const k = path ? titleKey! : 'nav-home';
+      return name ? <li class="sub"><a href={`../${path}`}>{name}</a></li> : <li><a href={`../${path}`} data-i18n={k}>{en(k)}</a></li>;
+    })}</ul></Section>
+</Shell>

@@ -1,0 +1,22 @@
+---
+import ContractCounts from '../../../components/ContractCounts.astro';
+import ContractList from '../../../components/ContractList.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Section from '../../../components/Section.astro';
+import Sources from '../../../components/Sources.astro';
+import T from '../../../components/T.astro';
+import Shell from '../../../layouts/Shell.astro';
+import { CONTRACTS } from '../../../lib/data';
+import { CONTRACT_SOURCE } from '../../../lib/budget';
+
+const path = 'budget/contracts/';
+---
+<Shell path={path} titleKey="con-h" descKey="con-desc">
+      <Crumbs path={path} titleKey="con-h" parents={[['bud-title', 'budget/']]} />
+      <PageHeader h1="con-h" desc="con-desc" />
+    <Section><ContractCounts />
+        <T k="con-note" as="p" />
+        <ContractList items={CONTRACTS.contracts} />
+        <Sources items={CONTRACT_SOURCE} /></Section>
+</Shell>

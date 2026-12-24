@@ -1,0 +1,45 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Ext from '../../components/Ext.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { BUDGET_DAY, BUDGET_SEARCH, D } from '../../lib/data';
+import { day } from '../../lib/format';
+import type { Source } from '../../lib/types';
+
+/** Every source in the content file, once each, in order of appearance */
+function allSources(): Source[] {
+  const seen = new Set<string>();
+  const out: Source[] = [];
+  const walk = (x: unknown): void => {
+    if (Array.isArray(x)) {
+      x.forEach(walk);
+    } else if (x && typeof x === 'object') {
+      const o = x as Record<string, unknown>;
+      if ('url' in o && 'label' in o && !seen.has(o.url as string)) {
+        seen.add(o.url as string);
+        out.push(o as unknown as Source);
+      }
+      for (const [k, v] of Object.entries(o)) if (k !== 'hotlines_left_out') walk(v);
+    }
+  };
+  walk(D);
+  return out;
+}
+
+const listed: Source[] = [
+  ...allSources(),
+  { label: 'BetterGov.ph budget search, GAA 2020 to 2026', url: BUDGET_SEARCH, checked: BUDGET_DAY },
+];
+const open = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+---
+<Shell path="data-sources/" titleKey="ds-title" descKey="ds-desc">
+      <Crumbs path="data-sources/" titleKey="ds-title" />
+      <PageHeader h1="ds-title" desc="ds-desc" />
+    <Section class="section bg-alt" intro="ds-open-h"><ul class="note-list">{open.map((i) => <T k={`ds-open-${i}`} as="li" />)}</ul></Section>
+    <Section intro="ds-sources-h"><ul class="source-list">{listed.map((s) => <li><Ext href={s.url}>{s.label}</Ext> <span class="source-day"><T k="checked" /> {day(s)}</span></li>)}</ul></Section>
+    <Section class="section bg-alt" intro="ds-credit-h"><ul class="note-list"><li><Ext href="https://github.com/BetterSolano/bettersolano"><T k="ds-credit-1" /></Ext></li>{[2, 3, 4].map((i) => <T k={`ds-credit-${i}`} as="li" />)}</ul></Section>
+    <Section intro="ds-lang-h"><T k="ds-lang" as="p" /></Section>
+</Shell>

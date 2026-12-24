@@ -1,0 +1,19 @@
+---
+/** The page's title and the line under it */
+import T from './T.astro';
+
+interface Props {
+  h1: string;
+  desc: string;
+}
+
+const { h1, desc } = Astro.props;
+---
+<section class="page-header">
+        <div class="container">
+          <div class="page-header-content">
+            <T k={h1} as="h1" />
+            <T k={desc} as="p" class="page-header-desc" />
+          </div>
+        </div>
+      </section>

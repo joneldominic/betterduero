@@ -1,0 +1,16 @@
+---
+/** Served for any address that does not exist, at any depth, so its links start from the site's root */
+import Section from '../components/Section.astro';
+import T from '../components/T.astro';
+import Shell from '../layouts/Shell.astro';
+import { SITE } from '../lib/data';
+import { en } from '../lib/i18n';
+
+const base = SITE.base_path;
+---
+<Shell path="404.html" titleKey="nf-title" descKey="nf-text" base={base}>
+    <Section>
+        <div class="text-center"><T k="nf-title" as="h1" /><T k="nf-text" as="p" />
+        <p><a class="btn btn-primary" href={base} data-i18n="nf-home">{en('nf-home')}</a></p>
+        <p><a href={`${base}services/public-safety/`} data-i18n="hero-hotlines">{en('hero-hotlines')}</a></p></div></Section>
+</Shell>

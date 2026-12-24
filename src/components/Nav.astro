@@ -1,0 +1,27 @@
+---
+/** The main menu. The item of the page's part of the site is marked active. */
+import { en } from '../lib/i18n';
+import { NAV } from '../lib/site';
+
+interface Props {
+  base: string;
+  /** This page's path, or "-" on pages that belong to no part (404, offline) */
+  here: string;
+}
+
+const { base, here } = Astro.props;
+const items = NAV.map(([key, path, kids]) => ({
+  key,
+  kids,
+  href: base + path || './',
+  active: here === path || (path !== '' && here.startsWith(path)) || kids.some(([, p]) => p === here),
+  current: here === path,
+}));
+---
+{items.map(({ key, kids, href, active, current }, i) => (
+  <Fragment>{i > 0 && '\n            '}{kids.length ? (
+    <li class="has-dropdown"><a href={href} class={active ? 'active' : undefined} aria-current={current ? 'page' : undefined} aria-haspopup="true" aria-expanded="false" data-i18n={key}>{en(key)}</a><ul class="dropdown-menu">{kids.map(([k, p]) => <li><a href={base + p} data-i18n={k}>{en(k)}</a></li>)}</ul></li>
+  ) : (
+    <li><a href={href} class={active ? 'active' : undefined} aria-current={current ? 'page' : undefined} data-i18n={key}>{en(key)}</a></li>
+  )}</Fragment>
+))}

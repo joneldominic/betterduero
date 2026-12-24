@@ -1,0 +1,20 @@
+---
+/**
+ * A caveat the reader must see before the figures, such as sources that disagree: one band above
+ * them. No icon: the band and the bold label mark it, and the info icon is kept for sources.
+ * The slot follows the text, inside the band.
+ */
+import T from './T.astro';
+
+interface Props {
+  /** The key of the text, or none when the slot holds the whole body */
+  text?: string | null;
+  /** The key of the bold label */
+  label?: string;
+}
+
+const { text = null, label = 'disagree' } = Astro.props;
+---
+<div class="banner" role="note">
+        <div><p><T k={label} as="strong" />{text && <Fragment> <T k={text} /></Fragment>}</p><slot /></div>
+      </div>

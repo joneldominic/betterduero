@@ -1,0 +1,28 @@
+---
+/** One budget line in a list: its years, group, title, department, amounts and flags */
+import BudgetFlags from './BudgetFlags.astro';
+import T from './T.astro';
+import { GROUP_TAG, amounts, budgetSlug, groupOf } from '../lib/budget';
+import { peso } from '../lib/format';
+import type { BudgetLine } from '../lib/types';
+
+interface Props {
+  line: BudgetLine;
+  /** The way from this page to the site's root */
+  base: string;
+}
+
+const { line: l, base } = Astro.props;
+const got = amounts(l);
+const [key, cls] = GROUP_TAG[groupOf(l)];
+---
+<article class="infra-project-v5 budget-line" data-years={got.map(([y]) => y).join(' ')} data-flagged={l.flags.length ? 'yes' : 'no'}>
+            <div class="infra-project-main">
+              <div class="infra-project-tags"><T k={key} class={'tag-group' + cls} /></div>
+              <h3 lang="en"><a href={`${base}budget/${budgetSlug(l)}/`}>{l.title}</a></h3>
+            </div>
+            <div class="infra-project-details"><div class="infra-detail-row">
+              <div class="infra-detail-col"><T k="bud-agency" class="infra-detail-label" /><span class="infra-detail-value">{l.department}</span></div>
+              <div class="infra-detail-col infra-detail-cost"><T k="bud-amount" class="infra-detail-label" />{got.map(([y, n]) => <span class="infra-detail-value">{y}: {peso(n)}</span>)}</div>
+            </div></div><BudgetFlags line={l} />
+          </article>

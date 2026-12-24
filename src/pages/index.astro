@@ -1,0 +1,189 @@
+---
+import Note from '../components/Note.astro';
+import Go from '../components/Go.astro';
+import Icon from '../components/Icon.astro';
+import NewsList from '../components/NewsList.astro';
+import Sources from '../components/Sources.astro';
+import T from '../components/T.astro';
+import Shell from '../layouts/Shell.astro';
+import { D, EN, NEWS, assert } from '../lib/data';
+import { comma, slug } from '../lib/format';
+import { aria, en } from '../lib/i18n';
+
+const p = D.profile;
+const cards = [
+  ['safety', 'services/public-safety/', 'telephone-fill'],
+  ['business', 'services/business/', 'shop'],
+  ['tax', 'services/tax-payments/', 'cash-coin'],
+  ['officials', 'government/', 'people-fill'],
+  ['barangays', 'government/barangays/', 'geo-alt-fill'],
+  ['budget', 'budget/', 'bank'],
+];
+// [link, value (a number, or the key of a value that changes with the language), label key, source key]
+const stats: [string, string | number, string, string][] = [
+  ['statistics/', comma(p.population_2024.value), 'stat-pop', 'stat-pop-src'],
+  ['government/barangays/', p.barangay_count.value, 'stat-brgy', 'stat-brgy-src'],
+  ['statistics/', 'stat-class-val', 'stat-class', 'stat-class-src'],
+  ['statistics/', 'stat-district-val', 'stat-district', 'stat-district-src'],
+];
+const keyed = new Set(['stat-class-val', 'stat-district-val']);
+const { lat, lng } = p.municipal_hall_coordinates;
+// The history strings are translations of the data: stop if the English drifts from it
+for (const h of D.history) {
+  assert(EN['hist-' + h.year].split('.')[0].slice(0, 25) === h.text.split('.')[0].slice(0, 25), `history ${h.year}`);
+}
+const m = D.officials.mayor;
+const vice = D.officials.vice_mayor;
+---
+<Shell path="" titleKey="home-title" descKey="hero-sub" js={['search', 'weather', 'barangay-map']} subTitle={false}>
+      <section class="home-hero-v2">
+        <div class="container">
+          <div class="home-hero-v2-inner">
+            <div class="home-hero-v2-text">
+              <T k="hero-title" as="h1" />
+              <T k="hero-sub" as="p" />
+              <div class="home-hero-v2-actions">
+                <a href="services/public-safety/" class="btn btn-primary"><Icon name="telephone-fill" /> <T k="hero-hotlines" /></a>
+                <a href="services/" class="btn btn-outline" data-i18n="hero-browse">{en('hero-browse')}</a>
+              </div>
+            </div>
+            <div class="home-hero-v2-search">
+              <div class="home-search-box">
+                <h2><Icon name="search" /> <T k="hero-find" /></h2>
+                <form class="search-form" role="search">
+                  <div class="search-input-wrapper">
+                    <input type="search" enterkeyhint="search" id="hero-search" class="service-search-input" placeholder={en('hero-placeholder')} data-i18n-placeholder="hero-placeholder" {...aria('hero-search-aria')} autocomplete="off" />
+                    <button type="submit" class="search-submit-btn" {...aria('hero-search-btn')}><Icon name="arrow-right" /></button>
+                  </div>
+                </form>
+                <div class="home-search-tags">
+                  <T k="hero-popular" />
+                  <a href="services/business/" data-i18n="card-business">{en('card-business')}</a>
+                  <a href="services/tax-payments/" data-i18n="card-tax">{en('card-tax')}</a>
+                  <a href="government/barangays/" data-i18n="nav-barangays">{en('nav-barangays')}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="home-section-header">
+            <T k="home-services" as="h2" />
+            <a href="services/" class="home-section-link"><Icon name="arrow-right" /> <T k="home-services-all" /></a>
+          </div>
+          <div class="home-services-grid">{cards.map(([k, href, icon]) => (
+            <Fragment>
+            <a href={href} class="home-service-card">
+              <div class="home-service-icon"><Icon name={icon} /></div>
+              <div class="home-service-content">
+                <T k={'card-' + k} as="h3" />
+                <T k={'card-' + k + '-d'} as="p" />
+              </div>
+              <i class="bi bi-arrow-right home-service-arrow" aria-hidden="true"></i>
+            </a></Fragment>
+          ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="home-stats-v2">
+        <div class="container">
+          <div class="home-stats-v2-header">
+            <T k="home-glance" as="h2" />
+            <a href="statistics/" class="home-section-link"><Icon name="arrow-right" /> <T k="home-glance-link" /></a>
+          </div>
+          <div class="home-stats-v2-grid">{stats.map(([href, value, label, src]) => (
+            <Fragment>
+            <a href={href} class="home-stat-card">
+              <div class="home-stat-card-content">
+                {typeof value === 'string' && keyed.has(value) ? <T k={value} class="home-stat-card-value" /> : <span class="home-stat-card-value">{value}</span>}
+                <T k={label} class="home-stat-card-label" />
+                <T k={src} class="home-stat-card-source" />
+              </div>
+            </a></Fragment>
+          ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section weather-map-section">
+        <div class="container">
+          <div class="home-stats-v2-header"><T k="home-weather" as="h2" /></div>
+          <div class="weather-map-grid">
+            <div class="weather-column">
+              <div id="weather-container" role="region" aria-live="polite" {...aria('weather-now')}><T k="weather-loading" as="p" /></div>
+            </div>
+            <div class="map-column">
+              <div class="map-card">
+                <div id="barangay-map" class="barangay-map" role="region" {...aria('home-map-title')} data-psgc="all" data-pin={`${lat},${lng}`}><T k="map-off" as="p" /></div>
+                <p class="map-attribution"><Icon name="geo-alt" /> <span><T k="home-map-cap" />. <T k="brgy-map-src" /></span></p>
+                <p class="map-more"><a href="map/" class="home-section-link"><Icon name="arrow-right" /> <T k="mp-open" /></a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section history-section">
+        <div class="container">
+          <div class="home-stats-v2-header"><T k="home-history" as="h2" /></div>
+          <div class="history-content">
+            <ol class="history-timeline">{D.history.map((h) => (
+              <Fragment>
+              <li class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <span class="timeline-year">{h.year}</span>
+                  <T k={'hist-' + h.year} as="p" />
+                  <Sources items={h.sources} />
+                </div>
+              </li></Fragment>
+            ))}
+            </ol>
+            <div class="history-summary">
+              <div class="history-card">
+                <div><T k="hist-tagline" as="h3" /><p>{p.tagline.value}</p></div></div>
+              <div class="history-card">
+                <div><T k="hist-fiesta" as="h3" /><T k="hist-fiesta-v" as="p" /></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-leadership-section">
+        <div class="container">
+          <div class="home-section-header">
+            <T k="home-lead" as="h2" />
+            <a href="government/" class="home-section-link"><Icon name="arrow-right" /> <T k="home-lead-link" /></a>
+          </div>
+          <div class="home-leadership-grid">
+            <div class="home-leader-card">
+              <T k="role-mayor" as="div" class="home-leader-badge" />
+              <h3><a href={`government/officials/${slug(m.name)}/`}>{m.name}</a></h3>
+              <T k="mayor-since" as="p" />
+              <Sources items={m.sources} />
+            </div>
+            <div class="home-leader-card">
+              <T k="role-vice" as="div" class="home-leader-badge" />
+              <h3><a href={`government/officials/${slug(vice.name)}/`}>{vice.name}</a></h3>
+              <T k="vice-note" as="p" />
+              <Note tone="caution"><T k="vice-src" as="p" /></Note>
+              <Sources items={D.officials.sangguniang_bayan_elected_2025.sources} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-news-section">
+        <div class="container">
+          <div class="home-section-header">
+            <T k="nw-title" as="h2" />
+            <Go href="news/" k="nw-all" />
+          </div>
+          <NewsList items={NEWS.slice(0, 3)} base="" />
+        </div>
+      </section>
+</Shell>

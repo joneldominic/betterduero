@@ -1,0 +1,16 @@
+---
+/**
+ * Several items, each with its own blanks. Each group has a heading, from a string key or from
+ * a name no language changes (shown as English), and the keys of its blanks.
+ */
+import Blanks from './Blanks.astro';
+import T from './T.astro';
+import type { BlankGroup } from '../lib/site';
+
+interface Props {
+  groups: BlankGroup[];
+}
+
+const { groups } = Astro.props;
+---
+<ul class="service-blanks">{groups.map((g) => <li>{g.k ? <T k={g.k} as="h3" /> : <h3 lang="en">{g.text}</h3>}<Blanks keys={g.keys} /></li>)}</ul>

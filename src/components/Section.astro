@@ -1,0 +1,19 @@
+---
+/** A band of the page with an optional heading and line under it */
+import T from './T.astro';
+
+interface Props {
+  class?: string;
+  /** The key of the h2 */
+  intro?: string;
+  /** The key of the line under the h2 */
+  introSub?: string;
+}
+
+const { class: cls = 'section', intro, introSub } = Astro.props;
+---
+<section class={cls}>
+      <div class="container">
+        {intro && <div class="section-intro"><T k={intro} as="h2" />{introSub && <T k={introSub} as="p" />}</div>}<slot />
+      </div>
+    </section>

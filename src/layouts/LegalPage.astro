@@ -1,0 +1,24 @@
+---
+/** Privacy, terms and accessibility: a plain title band and an article of LegalSection blocks */
+import Crumbs from '../components/Crumbs.astro';
+import T from '../components/T.astro';
+import Shell from './Shell.astro';
+
+interface Props {
+  path: string;
+  /** The key of the title */
+  title: string;
+  /** The key of the line under it */
+  desc: string;
+}
+
+const { path, title, desc } = Astro.props;
+---
+<Shell path={path} titleKey={title} descKey={desc} css={['legal']}>
+      <Crumbs path={path} titleKey={title} />
+      <section class="legal-hero"><div class="container"><div class="legal-hero-content">
+        <T k={title} as="h1" /><T k={desc} as="p" />
+      </div></div></section>
+      <section class="legal-content"><div class="container"><article class="legal-article"><slot />
+      </article></div></section>
+</Shell>

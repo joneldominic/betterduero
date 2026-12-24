@@ -1,0 +1,2451 @@
+/* Better Duero - additions on top of the Better Solano stylesheets.
+   Same variables, same card shapes. Nothing here changes the shared design. */
+
+/* Inter, latin letters only (SIL Open Font License, see assets/fonts/inter-OFL.txt).
+   The peso sign is not in this file, so it comes from the device's own font. The Inter file that
+   has it is another 83 KB. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Contrast fixes: the shared green and red fall under 4.5:1 for small text */
+.hotline-bar {
+  background: linear-gradient(135deg, #c40000 0%, #a00000 100%);
+}
+
+.infra-detail-cost .infra-detail-value {
+  color: #04664d;
+}
+
+/* "Not an official site" strip, above everything on every page */
+.notice-strip {
+  background: #fff4d6;
+  border-bottom: 1px solid #f0d58a;
+  color: #4a3500;
+  font-size: 0.8125rem;
+}
+
+.notice-strip .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  text-align: center;
+}
+
+.notice-strip a {
+  color: #4a3500;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* A short note */
+.notice :is(h2, h3, h4) {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.notice p {
+  max-width: 75ch;
+  margin: 0 0 6px;
+}
+
+.notice + *,
+.note-list + .notice {
+  margin-top: var(--spacing-md);
+}
+
+/* Something we could not find: like a blank on a form */
+.blank-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.blank-line :is(h2, h3) {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.blank-line::before {
+  content: '';
+  order: 1;
+  flex: 1 1 24px;
+  min-width: 24px;
+  border-bottom: 2px dotted #6b7280;
+}
+
+.blank-line > span {
+  order: 2;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.blank p {
+  max-width: 70ch;
+  margin-bottom: 8px;
+}
+
+.blank-list {
+  max-width: 640px;
+  margin: var(--spacing-md) 0;
+}
+
+.blank-list .blank-line {
+  margin-bottom: var(--spacing-sm);
+}
+
+@media (max-width: 600px) {
+  .blank .blank-line {
+    flex-wrap: wrap;
+  }
+
+  .blank .blank-line :is(h2, h3) {
+    flex-basis: 100%;
+  }
+}
+
+.stack > * + * {
+  margin-top: var(--spacing-md);
+}
+
+.section-intro {
+  margin-bottom: var(--spacing-md);
+}
+
+.section-intro h2 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.section-intro p {
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+.data-source a {
+  text-decoration: underline;
+}
+
+/* Emergency numbers with their sources */
+.hotline-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.hotline-entry {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: var(--spacing-md);
+}
+
+.hotline-entry h2,
+.hotline-entry h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 8px;
+}
+
+.hotline-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.hotline-number:hover {
+  color: #7f1d1d;
+}
+
+.hotline-entry p {
+  font-size: 0.875rem;
+  margin: 6px 0 0;
+}
+
+.confidence {
+  font-weight: 600;
+}
+
+.confidence--two {
+  color: #04664d;
+}
+
+.confidence--one {
+  color: #8a4b00;
+}
+
+/* Barangays */
+.barangay-map {
+  height: 420px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: var(--color-bg-alt);
+  z-index: 1;
+}
+
+.barangay-map > p {
+  padding: var(--spacing-md);
+  margin: 0;
+}
+
+.barangay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.barangay-tile {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* The whole card opens the barangay's page */
+.barangay-tile {
+  position: relative;
+}
+
+.barangay-tile h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.barangay-tile:hover {
+  border-color: var(--color-primary);
+}
+
+.barangay-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--spacing-lg);
+}
+
+.barangay-detail .roster--lead {
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+
+.barangay-detail .roster--lead h3 {
+  margin: 0;
+}
+
+.barangay-detail .roster--lead .official {
+  align-items: center;
+}
+
+.barangay-detail .barangay-map {
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+
+@media (max-width: 991px) {
+  .barangay-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.barangay-tile h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 4px;
+}
+
+.barangay-tile p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.pill {
+  display: inline-block;
+  border-radius: 50px;
+  background: #e8eefb;
+  color: #002170;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 0 4px 6px 0;
+}
+
+/* Budget */
+.year-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 130px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.year-row .bar-wrap {
+  background: #e5e7eb;
+  border-radius: 6px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.year-row .bar {
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.year-row strong:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: var(--spacing-sm);
+  align-items: end;
+  margin-bottom: var(--spacing-md);
+}
+
+.budget-filters label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.budget-filters input,
+.budget-filters select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #6b7280;
+  border-radius: var(--border-radius);
+  background: white;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.budget-count {
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+}
+
+.budget-line .infra-project-main,
+.budget-line .infra-project-details {
+  padding: 20px 24px;
+}
+
+.budget-line .infra-project-main h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 0;
+}
+
+.budget-line .infra-project-tags {
+  flex-wrap: wrap;
+}
+
+.budget-line .infra-detail-row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.budget-line .infra-detail-label {
+  font-size: 0.75rem;
+}
+
+.tag-group {
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: #e6f4ea;
+  color: #04664d;
+}
+
+.tag-group--out {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.note-list {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.note-list li + li {
+  margin-top: 6px;
+}
+
+/* History, moved here from the page itself */
+.history-section .home-stats-v2-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-section {
+  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+}
+
+.history-content {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* History: one row per year, the year on the left, the event and its sources beside it */
+.history-timeline {
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 14px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.timeline-item:last-child {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.timeline-marker {
+  display: none;
+}
+
+.timeline-content {
+  display: contents;
+}
+
+.timeline-year {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: var(--text-item);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--color-primary);
+}
+
+.timeline-content > p:not(.data-source) {
+  grid-column: 2;
+  margin: 0;
+}
+
+.timeline-content .data-source {
+  grid-column: 2;
+  margin: 2px 0 0;
+}
+
+/* Tagline and fiesta: two plain facts, a label over its value */
+.history-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.history-card h3 {
+  margin: 0 0 2px;
+  color: var(--color-text-light);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.history-card p {
+  margin: 0;
+  font-size: var(--text-item);
+  font-weight: 600;
+}
+
+/* The shared cards fade in with a script; here they are simply visible */
+.metric-card {
+  opacity: 1;
+  transform: none;
+}
+
+.source-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+  overflow-wrap: anywhere;
+}
+
+/* Photos on the places page */
+.place-photo {
+  margin: 0 0 var(--spacing-sm);
+}
+
+.place-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 8px;
+}
+
+.place-photo figcaption {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.place-photo figcaption a {
+  text-decoration: underline;
+}
+
+.place-photo--none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 3 / 2;
+  background: var(--color-bg-alt);
+  border: 1px dashed #9aa3b2;
+  border-radius: 8px;
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+/* Officials: a photo, or a silhouette until we have one */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e8eefb;
+  color: #5a6b94;
+  font-size: 1.75rem;
+  object-fit: cover;
+}
+
+.avatar-photo {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.official {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* The council, as a plain list in two columns */
+.roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.roster li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.roster h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.roster .avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 1.375rem;
+}
+
+/* Mayor and vice mayor: the same list, larger */
+.roster--lead .official {
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.roster--lead h3 {
+  font-size: 1.375rem;
+  margin-bottom: 8px;
+}
+
+.roster--lead .avatar {
+  width: 88px;
+  height: 88px;
+  font-size: 2.75rem;
+}
+
+.role {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 600px) {
+  .roster {
+    grid-template-columns: 1fr;
+  }
+
+  .roster--lead {
+    row-gap: var(--spacing-md);
+  }
+
+  .roster--lead .official {
+    gap: 14px;
+  }
+
+  .roster--lead .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+  }
+}
+
+/* The home page shows the same two people: a plain role, no pill */
+.home-leader-card .home-leader-badge {
+  background: none;
+  color: var(--color-text-light);
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.barangay-tile .official {
+  margin-top: 10px;
+}
+
+.source-day {
+  color: var(--color-text-light);
+  font-size: 0.8125rem;
+}
+
+.footer-note {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 991px) {
+  .history-content {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .budget-filters,
+  .budget-line .infra-detail-row {
+    grid-template-columns: 1fr;
+  }
+
+  .year-row {
+    grid-template-columns: 44px 1fr 112px;
+    gap: 8px;
+  }
+
+  .barangay-map {
+    height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The footer headings are real h2 headings here */
+.footer-column h2 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 20px;
+}
+
+/* Keep the skip link fully off screen until it gets focus */
+.skip-link:not(:focus) {
+  top: -80px;
+}
+
+.skip-link {
+  background: #b00000;
+}
+
+.history-timeline {
+  list-style: none;
+}
+
+.trend-stat-growth .trend-stat-value {
+  color: #04664d;
+}
+
+.trend-stat-label,
+.trend-stat-value {
+  display: block;
+}
+
+.footer-copyright,
+.footer-copyright span,
+.footer-copyright a {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.footer-copyright a {
+  text-decoration: underline;
+}
+
+.grid + p,
+.barangay-grid + p {
+  margin-top: var(--spacing-md);
+}
+
+/* The questions page drew its arrow with the icon font. The shape now comes from icons.css. */
+.faq-accordion summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .faq-accordion summary::after {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* The last breadcrumb had its spacing twice */
+.breadcrumbs span[aria-current] {
+  margin: 0;
+}
+
+.year-row + p {
+  margin-top: var(--spacing-sm);
+}
+
+/* The shared table styles keep 300px for the second column, meant for resolution titles */
+.table-responsive .data-table th,
+.table-responsive .data-table td {
+  min-width: 0;
+}
+
+.search-submit-btn {
+  flex-shrink: 0;
+}
+
+.home-search-box .service-search-input {
+  min-width: 0;
+}
+
+/* Small laptops: seven menu items, the logo and three language buttons on one line */
+@media (min-width: 1025px) {
+  .main-nav > ul > li > a {
+    white-space: nowrap;
+  }
+
+  /* Visible at once, so that the keyboard can move into the list as it opens */
+  .main-nav .has-dropdown.dropdown-open .dropdown-menu {
+    transition-property: opacity, transform;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+  .logo-img {
+    height: 40px;
+  }
+
+  .main-nav > ul {
+    gap: 14px;
+  }
+
+  .main-nav > ul > li > a {
+    font-size: 0.9rem;
+  }
+}
+
+/* A folded sub-menu must not be reachable with the Tab key */
+@media (max-width: 1024px) {
+  .main-nav .has-dropdown:not(.dropdown-open) .dropdown-menu {
+    visibility: hidden;
+  }
+}
+
+/* The narrowest phones: date and time go on a second line */
+@media (max-width: 380px) {
+  .info-bar-inner {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .info-bar-datetime {
+    border-left: 0;
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* With less motion the emergency numbers stand still, so let people swipe to the last one */
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hotline-items {
+    overflow-x: auto;
+  }
+
+  .hotline-items-track {
+    animation: none !important;
+    padding: 8px var(--spacing-xs);
+  }
+
+  .hotline-items-track [aria-hidden='true'].hotline-item {
+    display: none;
+  }
+}
+
+/* The rate slides in without fading, so its text never drops below readable contrast */
+@keyframes rateFadeIn {
+  0% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* The page of one budget line */
+.budget-line {
+  position: relative;
+}
+
+.budget-line h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.budget-line:hover {
+  border-color: var(--color-primary);
+}
+
+.budget-header h1 {
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.budget-single {
+  max-width: 760px;
+}
+
+.amount-list li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 1.125rem;
+}
+
+.amount-list strong {
+  font-size: 1.5rem;
+  color: #04664d;
+}
+
+.stack h2 {
+  font-size: 1.25rem;
+}
+
+.link-list li {
+  padding: 6px 0;
+}
+
+.source-list .sub {
+  padding-left: 24px;
+}
+
+/* "To check" at the foot of a budget card */
+.budget-line .budget-flags {
+  padding: 14px 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.budget-line .notice h4 {
+  font-size: 0.9375rem;
+}
+
+.budget-flags li {
+  font-size: 0.9375rem;
+}
+
+.budget-flags li + li {
+  margin-top: 6px;
+}
+
+.map-card .barangay-map {
+  flex: 1;
+  height: auto;
+  min-height: 300px;
+  border: 0;
+  border-radius: 0;
+}
+
+.weather-hour {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+@media (max-width: 380px) {
+  .weather-hourly {
+    gap: 4px;
+  }
+}
+
+/* Officials: the whole row opens the person's page */
+.roster li {
+  position: relative;
+}
+
+.roster li h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.roster h3 a {
+  color: var(--color-text);
+}
+
+.roster h3 a:hover,
+.roster li:hover h3 a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.barangay-detail h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+/* Votes, with this person in the same orange as this barangay on the map */
+.vote-list {
+  margin: var(--spacing-sm) 0;
+}
+
+.vote-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 6px 0;
+}
+
+.vote-list .bar-wrap {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.vote-list .bar {
+  height: 100%;
+  background: #8ea3d4;
+}
+
+.vote-list .here span {
+  font-weight: 700;
+}
+
+.vote-list .here .bar {
+  background: #f97316;
+}
+
+/* A click on a barangay opens its page. The browser's box around the shape only gets in the way,
+   and the shapes cannot be reached with the keyboard: the list below the map can. */
+.barangay-map path:focus {
+  outline: none;
+}
+
+/* What we know about a barangay, in numbers */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px var(--spacing-md);
+  margin: 0 0 var(--spacing-md);
+}
+
+.facts > div {
+  padding-top: 10px;
+  border-top: 1px solid #cbd2df;
+}
+
+.facts dt {
+  color: var(--color-text-light);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.facts .note {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts dd {
+    font-size: 1.25rem;
+  }
+
+  .facts .note {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Pay of a position */
+.salary {
+  margin: var(--spacing-md) 0;
+}
+
+.salary h2 {
+  margin-bottom: 4px;
+  font-size: 1.25rem;
+}
+
+.salary-range {
+  margin: 0 0 4px;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* One set of blanks for each service */
+.service-blanks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md) var(--spacing-lg);
+}
+
+.service-blanks h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.service-blanks .blank-list {
+  margin: 8px 0 0;
+}
+
+.blank-list .blank-line:has(b) {
+  margin-bottom: 6px;
+}
+
+.blank-line b {
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .service-blanks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.amount-rows {
+  max-width: 560px;
+  margin: 8px 0 var(--spacing-md);
+}
+
+.amount-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #cbd2df;
+}
+
+.contracts li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.contracts p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contracts p + p {
+  font-size: 0.875rem;
+}
+
+.contract-line {
+  font-size: 1rem;
+}
+
+.stats-note {
+  max-width: 75ch;
+  margin: var(--spacing-sm) auto;
+  text-align: center;
+}
+
+/* The logo: the mark from scripts/build_logo.py and the name as text, so it uses Inter */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 24px;
+  color: #111827;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand .logo-img {
+  height: 2.1em;
+  width: auto;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand-prov {
+  margin-left: 0.1em;
+  font-size: 0.46em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.brand--footer {
+  width: fit-content;
+  height: auto;
+  margin-top: 0;
+  font-size: 26px;
+  color: #ffffff;
+}
+
+.brand--footer .brand-prov {
+  color: #9db7ff;
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+  .site-header .brand {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-header .brand {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-header .brand {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header .brand {
+    font-size: 16px;
+  }
+}
+
+/* Plain surfaces. The shared template adds lifts, glows, edge bars, gradients and colored icon
+   tiles; the owner asked for none of these. Links change only their text on hover. */
+.page-header,
+.stats-hero,
+.trans-hero-v2,
+.legal-hero {
+  background: var(--color-primary);
+}
+
+.hotline-bar {
+  background: #b00000;
+}
+
+.site-footer {
+  background: #141414;
+}
+
+.history-section {
+  background: var(--color-bg-alt);
+}
+
+
+
+.online-services-section {
+  background: var(--color-bg-alt);
+}
+
+.search-submit-btn,
+.search-submit-btn:hover {
+  background: var(--color-primary);
+  transform: none;
+}
+
+.search-submit-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.bar-wrap .bar {
+  background: var(--color-primary);
+}
+
+/* No lift or glow; cards that are not links do not react at all */
+.home-stat-card:hover,
+.online-service-card:hover,
+.home-service-card:hover,
+.map-card:hover,
+.weather-widget:hover,
+.weather-hour:hover,
+.metric-card:hover,
+.service-item-card:hover,
+.barangay-row:hover,
+.infra-project-v5:hover,
+.hotline-item:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.map-card:hover,
+.weather-widget:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.weather-widget:hover .weather-current-icon {
+  transform: none;
+}
+
+.weather-hour:hover {
+  background: none;
+}
+
+.service-item-card:hover,
+.home-service-card:hover,
+.online-service-card:hover {
+  border-color: #e5e7eb;
+}
+
+.barangay-row:hover {
+  border-color: rgba(0, 0, 0, 0.04);
+}
+
+.infra-project-v5:hover {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.metric-card,
+.metric-card.visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 8px 0;
+}
+
+/* Population over time: three plain figures and the change, no filled boxes */
+.trend-stat,
+.trend-stat-current,
+.trend-stat-growth {
+  background: none;
+  border: 0;
+  padding: 8px 12px;
+}
+
+.trend-stat-current .trend-stat-label,
+.trend-stat-current .trend-stat-value {
+  color: var(--color-text);
+}
+
+.trend-stat-growth .trend-stat-value {
+  color: #047857;
+}
+
+.barangay-row[data-rank] {
+  border-left: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.home-service-card:hover .home-service-arrow {
+  transform: none;
+}
+
+/* Icons sit next to the text, without a colored tile */
+.online-service-icon,
+.home-service-icon,
+.metric-icon {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  color: var(--color-primary);
+}
+
+.online-service-icon i {
+  color: var(--color-primary);
+}
+
+.metric-icon {
+  margin-bottom: 8px;
+}
+
+.home-service-card:hover h3,
+.online-service-card:hover h3 {
+  text-decoration: underline;
+}
+
+/* "Online through Filipizen": a plain label, not a pill */
+.online-badge {
+  background: none;
+  color: var(--color-text-light);
+  padding: 0;
+  border-radius: 0;
+  font-weight: 600;
+}
+
+/* Town at a glance: four plain figures, no cards */
+.home-stats-v2-grid .home-stat-card {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.home-stat-card::before {
+  content: none;
+}
+
+.home-stat-card-value {
+  font-size: 2rem;
+  color: var(--color-text);
+}
+
+.home-stat-card-label {
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.home-stat-card:hover .home-stat-card-value {
+  color: var(--color-text);
+}
+
+.home-stat-card:hover .home-stat-card-label {
+  text-decoration: underline;
+}
+
+/* Population by barangay: plain rows, controls, and a map beside the list */
+.dist-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.dist-controls[hidden] {
+  display: none;
+}
+
+.dist-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dist-choice legend {
+  float: left;
+  margin-right: 4px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.dist-choice label,
+.dist-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.dist-choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.dist-sort {
+  font-weight: 600;
+}
+
+.dist-sort select {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 400;
+}
+
+.dist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.distribution-list {
+  gap: 0;
+}
+
+.distribution-list .barangay-row,
+.distribution-list .barangay-row:hover,
+.distribution-list .barangay-row[data-rank] {
+  border: 0;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.distribution-list .barangay-row.is-current {
+  background: #fff7ed;
+}
+
+.bar-wrap .bar {
+  transition: width 0.3s ease;
+}
+
+.bar-wrap .bar.bar--down {
+  background: #9ca3af;
+}
+
+.dist-map {
+  height: 420px;
+}
+
+.dist-map[hidden] {
+  display: none;
+}
+
+.dist-hint {
+  margin-top: 8px;
+}
+
+.dist-note {
+  margin-top: var(--spacing-sm);
+}
+
+.dist-note[hidden] {
+  display: none;
+}
+
+.dist-note > p {
+  max-width: 70ch;
+  margin-bottom: 4px;
+}
+
+@media (min-width: 1024px) {
+  .dist-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    align-items: start;
+  }
+
+  .dist-side {
+    position: sticky;
+    top: 104px; /* below the sticky site header */
+  }
+
+  .dist-map {
+    height: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-wrap .bar {
+    transition: none;
+  }
+}
+
+/* Map explorer (map/): a list by group beside the map. Plain rows, no cards. */
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.explorer-tools[hidden],
+.explorer-map[hidden],
+.place-group[hidden],
+.place-item[hidden],
+.explorer-empty[hidden] {
+  display: none;
+}
+
+.explorer-search {
+  display: block;
+  font-weight: 600;
+}
+
+.explorer-search input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.explorer-cats {
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.explorer-cats legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.explorer-cats label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.explorer-cats input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.place-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.place-count {
+  color: var(--color-text-light);
+  font-weight: 400;
+}
+
+.explorer-shown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: var(--spacing-sm) 0;
+  color: var(--color-text-light);
+}
+
+.explorer-all,
+.place-show {
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.place-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: var(--spacing-md) 0 4px;
+  font-size: 1.125rem;
+}
+
+.place-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place-item {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.place-item.is-current {
+  background: #fff7ed;
+}
+
+.place-item h3,
+.place-popup h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.place-noname {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.place-meta,
+.place-links {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+}
+
+.place-meta {
+  color: var(--color-text-light);
+}
+
+.place-links .place-show {
+  margin-left: 8px;
+  min-height: 0;
+  padding: 0;
+}
+
+.explorer-map {
+  height: 60svh;
+  min-height: 320px;
+}
+
+.place-popup {
+  min-width: 200px;
+  font-size: 0.875rem;
+}
+
+.place-popup p {
+  margin: 4px 0 0;
+}
+
+@media (min-width: 1024px) {
+  .explorer {
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .explorer-list {
+    max-height: 70svh;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .explorer-side {
+    position: sticky;
+    top: 104px; /* below the sticky site header */
+  }
+
+  .explorer-map {
+    height: calc(100svh - 140px);
+    max-height: 760px;
+  }
+}
+
+/* On a phone the map comes first, so a tap on "Show on map" lands on it */
+@media (max-width: 1023px) {
+  .explorer-side {
+    order: -1;
+  }
+}
+
+.map-more {
+  margin: 4px 16px 12px;
+}
+
+/* Source lines: a small label, each source as one unit, then the date it was checked */
+.data-source,
+.statistics-page .data-source,
+.home-leader-card .data-source {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-light);
+}
+
+.data-source > .bi {
+  margin-right: 2px;
+}
+
+/* The dot ends a source, so a wrapped line never starts with one */
+.data-source .source-item:not(:last-child)::after {
+  content: '\00b7';
+  margin-left: 6px;
+  color: #9ca3af;
+}
+
+
+.data-source a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(0, 50, 160, 0.4);
+}
+
+.data-source a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The leadership cards: role, name, one short fact, then its sources */
+.home-leader-card > p:not(.data-source) {
+  margin-bottom: 8px;
+}
+
+.home-leader-card .data-source {
+  margin: 4px 0 0;
+}
+
+
+.data-source:has(+ .data-source) {
+  margin-bottom: 0;
+}
+
+.data-source + .data-source {
+  margin-top: 2px;
+}
+
+/* Sources that disagree: a neutral band above the figures (not the cream, yellow or highlighter
+   styles the owner turned down) */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 var(--spacing-md);
+  padding: 12px 16px;
+  background: #eef2fa;
+  border: 1px solid #c9d4ec;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-align: left;
+}
+
+
+.banner p {
+  max-width: 80ch;
+  margin: 0;
+}
+
+.banner .data-source {
+  margin: 4px 0 0;
+  text-align: left;
+}
+
+.section-header-minimal + .banner {
+  margin-top: 0;
+}
+
+.banner-list {
+  margin: 6px 0 8px;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.banner-list li {
+  display: list-item;
+}
+
+.banner-list li + li {
+  margin-top: 2px;
+}
+
+.banner p + p {
+  margin-top: 6px;
+}
+
+.go-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* News and updates: plain rows, newest first */
+.news-list {
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.news-item:first-child {
+  padding-top: 0;
+}
+
+.news-when {
+  margin: 0 0 4px;
+  color: var(--color-text-light);
+  font-size: 0.8125rem;
+}
+
+.news-text {
+  max-width: 70ch;
+  margin: 0;
+}
+
+.news-item .data-source {
+  margin: 4px 0 0;
+}
+
+.news-link {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+}
+
+/* ===================================================================
+   Type, rhythm and surfaces: one system on top of the shared template.
+   Inter only. Scale: 36 page title, 28 section, 18 item, 16 body, 13 small.
+   Sections 56px apart (40px on phones). Cards 12px corners, inputs and banners 8px.
+   =================================================================== */
+:root {
+  --text-small: 0.8125rem;
+  --text-body: 1rem;
+  --text-item: 1.125rem;
+  --text-section: 1.75rem;
+  --text-title: 2.25rem;
+  --measure: 68ch;
+  --rhythm: 56px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-section: 1.5rem;
+    --text-title: 1.875rem;
+    --rhythm: 40px;
+  }
+}
+
+/* Page titles */
+.page-header h1,
+.stats-hero h1,
+.trans-hero-v2 h1,
+.legal-hero h1 {
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.page-header-desc,
+.stats-hero p,
+.trans-hero-v2 p,
+.legal-hero p {
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+/* Section headings: one size, one weight, one gap, all left-aligned */
+.section-intro h2,
+.home-section-header h2,
+.home-stats-v2-header h2,
+.history-section .home-stats-v2-header h2,
+.section-header-minimal h2 {
+  margin: 0 0 6px;
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.section-header-minimal {
+  margin-bottom: var(--spacing-md);
+  text-align: left;
+}
+
+.section-intro,
+.section-header-minimal {
+  max-width: var(--measure);
+}
+
+.section-intro p,
+.section-header-minimal p {
+  max-width: var(--measure);
+}
+
+.stats-section .data-source,
+.stats-section .stats-note {
+  text-align: left;
+}
+
+/* Item headings in cards */
+.service-item-title,
+.home-leader-card h3,
+.service-blanks h3 {
+  font-size: var(--text-item);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+/* Comfortable line length for running text */
+main p,
+main li {
+  max-width: var(--measure);
+}
+
+.home-leader-card p,
+.metric-card,
+.trend-stat {
+  margin-inline: auto;
+}
+
+/* Section rhythm */
+.section,
+.stats-section,
+.infra-section-v5,
+.home-stats-v2,
+.home-leadership-section,
+.home-news-section,
+.weather-map-section,
+.history-section,
+.online-services-section {
+  padding-block: var(--rhythm);
+}
+
+/* Two corner sizes: cards, and controls */
+.service-item-card,
+.home-service-card,
+.online-service-card,
+.home-leader-card,
+.weather-widget,
+.map-card,
+.infra-project-v5,
+.barangay-map {
+  border-radius: var(--radius-card);
+}
+
+.banner,
+.explorer-search input,
+.dist-sort select,
+.budget-filters input,
+.budget-filters select,
+.btn {
+  border-radius: var(--radius-control);
+}
+
+/* Figures line up: amounts, counts, ranks, votes, dates */
+.home-stat-card-value,
+.metric-value,
+.trend-stat-value,
+.barangay-row .pop,
+.barangay-row .rank,
+.data-table td,
+.amount-rows strong,
+.vote-list strong,
+.budget-line strong,
+.facts dd,
+.contract-line,
+.news-when,
+.explorer-n,
+.place-count,
+.hotline-number,
+.budget-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* No tracked all-caps labels */
+.footer-column h2,
+.footer-column h4,
+.infra-detail-label,
+.budget-line .infra-detail-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.footer-column h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.online-services-header h2,
+.barangay-detail > div > h2:first-child {
+  font-size: var(--text-section);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.barangay-detail .roster--lead h1 {
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Search shortcuts under the home search box: plain links, not pills */
+.home-search-tags {
+  gap: 4px 16px;
+}
+
+.home-search-tags a,
+.home-search-tags a:hover {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.home-hero-v2 {
+  background: var(--color-primary);
+}
+
+.search-submit-btn {
+  box-shadow: none;
+}
+
+/* Budget cards: the year and status as plain text, no grey band, amounts in ink.
+   These are budgeted amounts, so they are not shown in "money" green. */
+.budget-line .infra-project-tags {
+  gap: 4px 14px;
+  margin-bottom: 6px;
+}
+
+.budget-line .infra-tag-year,
+.budget-line .tag-group {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text-light);
+  font-size: var(--text-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-line .tag-group--out {
+  color: #8a4b00;
+}
+
+.budget-line .infra-project-details {
+  background: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.infra-detail-cost .infra-detail-value,
+.amount-list strong {
+  color: var(--color-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-line .notice h4 {
+  color: var(--color-text);
+}
+
+/* ===================================================================
+   Phones. Each rule says why; most of these only show on real hardware.
+   =================================================================== */
+
+/* No grey flash on tap (the press states below replace it), and no text inflation in landscape */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* No 300ms wait for a possible double-tap zoom on controls */
+a,
+button,
+summary,
+label,
+select,
+input,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* A long press on a control should not select its label */
+button,
+.btn,
+.lang-btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Press feedback the moment a finger lands, on touch and mouse alike */
+.btn,
+.lang-btn,
+.search-submit-btn {
+  transition: transform 100ms ease-out, background-color 100ms ease-out;
+}
+
+.btn:active,
+.lang-btn:active,
+.search-submit-btn:active {
+  transform: scale(0.97);
+}
+
+.home-service-card:active,
+.online-service-card:active,
+.budget-line:active,
+.barangay-tile:active {
+  background-color: #f3f5f9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .lang-btn:active,
+  .search-submit-btn:active {
+    transform: none;
+  }
+}
+
+/* The menu tracks the visible screen as the URL bar shows and hides */
+@media (max-width: 1024px) {
+  .main-nav.active {
+    max-height: 80dvh;
+  }
+}
+
+/* Touch: at least 44px to tap, without changing how anything looks */
+@media (pointer: coarse) {
+  .lang-btn,
+  .hotline-item,
+  .home-section-link,
+  .place-show,
+  .explorer-all,
+  .notice-strip a,
+  .brand {
+    position: relative;
+  }
+
+  .lang-btn::after,
+  .hotline-item::after,
+  .home-section-link::after,
+  .place-show::after,
+  .explorer-all::after,
+  .notice-strip a::after,
+  .brand::after {
+    content: '';
+    position: absolute;
+    inset: -10px -2px;
+  }
+
+  .mobile-menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Leaflet's stylesheet loads after this one, so this needs the extra class to win */
+  .leaflet-container.leaflet-touch .leaflet-bar a {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+  }
+}
+
+/* Touch has no hover: a tapped card or button would keep its hover look, so undo it there */
+@media (hover: none) {
+  .budget-line:hover,
+  .infra-project-v5:hover {
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .barangay-tile:hover {
+    border-color: #e5e7eb;
+  }
+
+  .home-service-card:hover h3,
+  .online-service-card:hover h3,
+  .home-stat-card:hover .home-stat-card-label {
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-white);
+  }
+}
+
+/* Long values on narrow screens and at large text sizes (from the break-ui pass):
+   a placeholder row puts "Not yet available" under its label when there is no room beside it,
+   and a source named by a file name or address breaks where it must. */
+.blank-line {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.blank-line > :first-child {
+  overflow-wrap: anywhere;
+}
+
+.data-source a {
+  overflow-wrap: anywhere;
+}
+
+.explorer-one[hidden],
+.explorer-many[hidden] {
+  display: none;
+}
+
+/* At large text sizes the rate, weather and time do not fit on one line, so the bar wraps */
+.info-bar-inner {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.dist-sort {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.dist-sort select {
+  max-width: 100%;
+}
+
+/* Budgeted by year: columns grow with the text, and when the amount no longer fits beside the
+   bar (large text sizes), it moves under it, still right-aligned */
+.year-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.year-row > :first-child {
+  flex: 0 0 3.5em;
+}
+
+.year-row .bar-wrap {
+  flex: 1 1 8em;
+}
+
+.year-row strong:last-child {
+  flex: 0 0 9em;
+  margin-left: auto;
+}
+
+/* Two-column detail layouts: let a wide table scroll inside its own box */
+.barangay-detail > * {
+  min-width: 0;
+}
+
+/* A wide table scrolls inside its own box on every page, never the page itself */
+.table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* A note about one item (src/components/Note.astro): how sure we are of it, a caveat, a tip.
+   Small, in a light box of its own, so it reads as extra information, not as the content.
+   Blue-grey for context, amber for something not confirmed or still to check.
+   Page-level caveats are banners: larger, with a border and a bold label. */
+.note {
+  max-width: var(--measure);
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: #eef2fa;
+  color: #1f2937;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.note--caution {
+  background: #fff4e5;
+  color: #5c3500;
+}
+
+.note p,
+.note ul {
+  margin: 0;
+}
+
+.note p + p {
+  margin-top: 4px;
+}
+
+.note :is(h2, h3, h4) {
+  margin: 0 0 2px;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.note ul {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.note li {
+  max-width: none;
+}
+
+.note li + li {
+  margin-top: 2px;
+}
+
+.note + .data-source {
+  margin-top: 6px;
+}
+
+/* Inside a budget card the note sits at the foot, inset from the edges */
+.budget-line .budget-flags {
+  padding: 0 24px 18px;
+  border-top: 0;
+}
+
+.budget-line .budget-flags .note {
+  max-width: none;
+  margin-top: 4px;
+}
+
+/* Order inside an item: the content, then its note, then its sources last */
+.home-leader-card .note {
+  margin-inline: auto;
+  text-align: left;
+}
+
+/* A photo credit stays as wide as the photo, so names line up whether or not there is a photo */
+.roster--lead .avatar-photo {
+  flex: 0 0 auto;
+  width: 104px;
+}
+
+.roster--lead .avatar-photo figcaption {
+  font-size: 0.6875rem;
+  line-height: 1.35;
+}
+
+/* Side by side on the government page: the silhouette takes the photo's width, so names line up */
+.roster.roster--lead .official > span.avatar {
+  margin-right: 16px;
+}
+
+.roster--lead .official > div {
+  min-width: 0;
+}
+
+/* A church, drawn here because Bootstrap Icons has none (16x16, same weight as the others).
+   scripts/build_icons.py skips it. */
+.bi-church {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.25 0h1.5v1.25H10V2.5H8.75v1.1L12.5 7.5h-1V16h-7V7.5h-1l3.75-3.9V2.5H6V1.25h1.25zM7 16v-3a1 1 0 0 1 2 0v3z'/%3E%3C/svg%3E");
+}
+
+/* Map of Duero: each group has an icon in its colour, in the switches, the list and the pins */
+.place-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.25em;
+  justify-content: center;
+  font-size: 1.05em;
+}
+
+.place-group h2 .place-icon {
+  font-size: 0.95em;
+}
+
+.place-pin-box {
+  background: none;
+  border: 0;
+}
+
+.place-pin {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Header on narrow screens: the logo on the left, the menu button on the right, and the
+   languages inside the menu. Wide screens keep the languages in the header. */
+.nav-langs {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    order: 3;
+    margin: 0 0 0 auto;
+  }
+
+  .nav-langs {
+    display: block;
+    margin-top: 8px;
+    padding: 16px 16px 8px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .nav-langs-label {
+    margin: 0 0 10px;
+    color: var(--color-text-light);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .nav-langs .lang-selector {
+    gap: 8px;
+  }
+
+  .nav-langs .lang-btn {
+    min-width: 64px;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 0.9375rem;
+  }
+}

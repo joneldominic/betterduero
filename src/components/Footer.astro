@@ -1,0 +1,70 @@
+---
+/** The site's footer: the logo, three columns of links, the licenses and the version */
+import Brand from './Brand.astro';
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import T from './T.astro';
+import { ISSUES, SITE } from '../lib/data';
+import { en } from '../lib/i18n';
+
+interface Props {
+  base: string;
+}
+
+const { base } = Astro.props;
+// [key, path in the site] or [key, address of another site, true]
+type Link = [string, string] | [string, string, true];
+const quick: Link[] = [
+  ['nav-safety', 'services/public-safety/'],
+  ['nw-title', 'news/'],
+  ['nav-services', 'services/'],
+  ['nav-budget', 'budget/'],
+  ['footer-faq', 'faq/'],
+  ['footer-sitemap', 'sitemap/'],
+];
+const res: Link[] = [
+  ['notice-link', SITE.official_site, true],
+  ['footer-province', 'https://bohol.gov.ph/', true],
+  ['footer-foi', 'https://www.foi.gov.ph/', true],
+  ['footer-opendata', 'https://data.gov.ph/', true],
+];
+const proj: Link[] = [
+  ['footer-sources', 'data-sources/'],
+  ['footer-privacy', 'privacy/'],
+  ['footer-terms', 'terms/'],
+  ['footer-accessibility', 'accessibility/'],
+  ['footer-code', SITE.repo, true],
+  ['footer-report', ISSUES, true],
+];
+---
+<footer class="site-footer">
+      <div class="container">
+        <div class="footer-main-new">
+          <div class="footer-brand">
+            <p class="brand brand--footer footer-logo" aria-label="Better Duero" role="img"><Brand base={base} mark="mark-white" lazy /></p>
+            <T k="footer-tagline" as="p" class="footer-tagline" />
+            <T k="footer-disclaimer" as="p" class="footer-note" />
+          </div>
+          <div class="footer-column">
+            <T k="footer-quick" as="h2" />
+            <ul class="footer-links-new">{quick.map(([k, href]) => <li><a href={base + href} data-i18n={k}>{en(k)}</a></li>)}</ul>
+          </div>
+          <div class="footer-column">
+            <T k="footer-resources" as="h2" />
+            <ul class="footer-links-new">{res.map(([k, href]) => <li><Ext href={href}><T k={k} /></Ext></li>)}<li><Ext href="https://bettergov.ph/">BetterGov.ph</Ext></li></ul>
+          </div>
+          <div class="footer-column">
+            <T k="footer-project" as="h2" />
+            <ul class="footer-links-new">{proj.map(([k, href, external]) => external ? <li><Ext href={href}><T k={k} /></Ext></li> : <li><a href={base + href} data-i18n={k}>{en(k)}</a></li>)}</ul>
+          </div>
+        </div>
+        <div class="footer-bottom-new">
+          <div class="footer-copyright">
+            <span class="footer-copyright-license">&copy; {SITE.updated.slice(0, 4)} Better Duero. MIT | CC BY 4.0</span>
+            <span class="footer-copyright-text"><Ext href="https://www.exchangerate-api.com"><T k="footer-rates" /></Ext></span>
+            <span class="footer-copyright-text"><Ext href="https://open-meteo.com/"><T k="footer-weather" /></Ext></span>
+            <span class="footer-version"><Icon name="boxes" /> v{SITE.version}</span>
+          </div>
+        </div>
+      </div>
+    </footer>

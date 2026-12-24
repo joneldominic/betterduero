@@ -1,0 +1,22 @@
+---
+import Blanks from '../../components/Blanks.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Go from '../../components/Go.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import Sources from '../../components/Sources.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { ISSUES, SITE } from '../../lib/data';
+
+const path = 'legislative/';
+const site = [{ label: 'duerobohol.gov.ph', url: SITE.official_site, checked: '2026-12-23' }];
+---
+<Shell path={path} titleKey="leg-title" descKey="leg-desc">
+      <Crumbs path={path} titleKey="leg-title" parents={[['nav-government', 'government/']]} />
+      <PageHeader h1="leg-h1" desc="leg-desc" />
+    <Section><T k="leg-empty" as="p" />
+        <Blanks keys={['leg-ord', 'leg-res', 'leg-eo', 'leg-bids']} as="h2" />
+        <Sources items={site} /></Section>
+    <Section class="section bg-alt" intro="leg-foi-h"><T k="leg-foi" as="p" /><p class="go-links"><Go href={ISSUES} k="footer-report" external /> <Go href="https://www.foi.gov.ph/" k="footer-foi" external /></p></Section>
+</Shell>

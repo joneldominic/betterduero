@@ -1,0 +1,37 @@
+---
+/**
+ * The minimal source line: the info icon, each source by its short name, then the date it was
+ * checked. The short name drops what is in brackets; the full name shows on hover and on
+ * data-sources/. Anything in the slot follows the line, such as a download link.
+ */
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import T from './T.astro';
+import { day } from '../lib/format';
+import type { Source } from '../lib/types';
+
+interface Props {
+  items: Source[];
+}
+
+const { items } = Astro.props;
+const days = items.map(day);
+// One unit per source, so a line breaks between sources and never inside "Checked Dec 23, 2026"
+const oneDay = new Set(days).size === 1;
+// Names may wrap between words, but a date ("Sep 19, 2026") is held together with no-break
+// spaces, so it never splits across lines. Nothing longer is held on one line: at large text
+// sizes it would be wider than a phone screen.
+const keepDate = (text: string) => text.replace(/\b([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\b/g, '$1\u00a0$2,\u00a0$3');
+const parts = items.map((x) => {
+  const short = x.label.replace(/\s*\([^)]*\)/g, '').trim() || x.label;
+  return {
+    url: x.url,
+    short: keepDate(short),
+    title: short !== x.label ? x.label : undefined,
+  };
+});
+const dates = days.map(keepDate);
+---
+<p class="data-source"><Icon name="info-circle" /> <T k={items.length === 1 ? 'source' : 'sources'} class="sr-only" /> {parts.map((x, i) => (
+  <Fragment>{i > 0 ? ' ' : ''}<span class="source-item" title={x.title}><Ext href={x.url}>{x.short}</Ext>{!oneDay && <Fragment> <span class="source-checked">(<T k="checked" /> {dates[i]})</span></Fragment>}</span></Fragment>
+))}{oneDay && <Fragment> <span class="source-checked"><T k="checked" /> {dates[0]}</span></Fragment>}<slot /></p>

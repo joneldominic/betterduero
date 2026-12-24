@@ -1,0 +1,14 @@
+---
+/** What people need to know, empty until someone confirms it: each label, then "Not yet available" */
+import type { HTMLTag } from 'astro/types';
+import T from './T.astro';
+
+interface Props {
+  keys: string[];
+  /** The element of each label: b, or h2 on pages where the labels are headings */
+  as?: HTMLTag;
+}
+
+const { keys, as = 'b' } = Astro.props;
+---
+<ul class="blank-list">{keys.map((k) => <li class="blank-line"><T k={k} as={as} /><T k="pending-title" /></li>)}</ul>

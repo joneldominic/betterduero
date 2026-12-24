@@ -1,0 +1,11 @@
+---
+/** How many DPWH contracts are in each state */
+import T from './T.astro';
+import { CONTRACTS } from '../lib/data';
+import { CONTRACT_STATUS } from '../lib/budget';
+
+const n: Record<string, number> = {};
+for (const c of CONTRACTS.contracts) n[c.status] = (n[c.status] ?? 0) + 1;
+const rows = Object.entries(CONTRACT_STATUS).filter(([status]) => status in n);
+---
+<dl class="facts">{rows.map(([status, key]) => <div><dt><T k={key} /></dt><dd>{n[status]}</dd></div>)}</dl>

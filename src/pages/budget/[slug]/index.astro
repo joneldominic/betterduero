@@ -1,0 +1,65 @@
+---
+/** One budget line: amounts, flags, the barangays its title names, and lines that may repeat it */
+import BarangayMap from '../../../components/BarangayMap.astro';
+import BudgetCard from '../../../components/BudgetCard.astro';
+import BudgetFlags from '../../../components/BudgetFlags.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import Section from '../../../components/Section.astro';
+import Sources from '../../../components/Sources.astro';
+import T from '../../../components/T.astro';
+import Shell from '../../../layouts/Shell.astro';
+import { BUDGET, BUDGET_SOURCE, D } from '../../../lib/data';
+import { GROUP_TAG, amounts, barangayLines, budgetSlug, groupOf, sortedLines } from '../../../lib/budget';
+import { peso } from '../../../lib/format';
+import type { BudgetLine } from '../../../lib/types';
+
+interface Props {
+  line: BudgetLine;
+}
+
+export function getStaticPaths() {
+  return sortedLines(BUDGET.lines).map((line) => ({ params: { slug: budgetSlug(line) }, props: { line } }));
+}
+
+const { line: l } = Astro.props;
+const path = `budget/${budgetSlug(l)}/`;
+const base = '../../';
+const got = amounts(l);
+const group = groupOf(l);
+const [key, cls] = GROUP_TAG[group];
+const named = D.barangays.filter((b) => barangayLines(b.name).some((x) => x.id === l.id));
+const related = sortedLines(BUDGET.lines.filter((x) => (l.related_ids ?? []).includes(x.id)));
+// A line that is probably another town's gets no map of Duero
+const side = named.length > 0 && group !== 'pilar';
+---
+<Shell path={path} titleKey={null} css={['transparency-v2']} js={side ? ['barangay-map'] : []} name={l.title} desc={`${l.title}: amounts by year, department and what still needs checking.`}>
+      <Crumbs path={path} titleKey={null} parents={[['bud-title', 'budget/']]} name={[...got].reverse().map(([y]) => y).join(', ')} />
+      <section class="page-header budget-header">
+        <div class="container">
+          <div class="page-header-content">
+            <h1 lang="en">{l.title}</h1>
+          </div>
+        </div>
+      </section>
+    <Section>
+        <div class={side ? 'barangay-detail' : 'budget-single'}>
+          <div class="stack">
+            <div><T k="bud-amount" as="h2" />
+              <ul class="amount-list">{got.map(([y, n]) => <li><span>{y}</span> <strong>{peso(n)}</strong></li>)}</ul>
+              <T k="bud-read-1" as="p" />
+              <p><T k={key} class={'tag-group' + cls} /></p></div>
+            <div><T k="bud-agency" as="h2" /><p>{l.department}</p></div>
+            <BudgetFlags line={l} as="h2" />
+            <div>{named.length > 0 && <Fragment><T k="bud-brgys" as="h2" /><ul class="link-list">{named.map((b) => <li><a href={`${base}government/barangays/${b.slug}/`}>Barangay {b.name}</a></li>)}</ul></Fragment>}</div>
+            <Sources items={BUDGET_SOURCE} />
+          </div>
+          {side && <div><T k="brgy-map" as="h2" />
+        <BarangayMap psgc={named.map((b) => b.psgc).join(' ')} /></div>}
+        </div></Section>{related.length > 0 && (
+      <Fragment>
+    <Section class="section bg-alt" intro="bud-related">{related.map((x) => (
+      <Fragment>
+          <BudgetCard line={x} base={base} /></Fragment>
+    ))}</Section></Fragment>
+    )}
+</Shell>

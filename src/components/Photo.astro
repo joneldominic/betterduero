@@ -1,0 +1,23 @@
+---
+/** A photo with its credit. Every field is required, so no photo goes up without a license. */
+import { existsSync } from 'node:fs';
+import Ext from './Ext.astro';
+import T from './T.astro';
+import { assert, fromRoot } from '../lib/data';
+import { en } from '../lib/i18n';
+import type { Photo } from '../lib/types';
+
+interface Props {
+  photo: Photo & { width: number; height: number };
+  /** The key of the caption, which is also the alt text */
+  k: string;
+  base: string;
+}
+
+const { photo: p, k, base } = Astro.props;
+assert(existsSync(fromRoot('public/assets/images/places/' + p.file)), p.file);
+---
+<figure class="place-photo">
+              <img src={`${base}assets/images/places/${p.file}`} alt={en(k)} data-i18n-alt={k} width={p.width} height={p.height} loading="lazy" />
+              <figcaption><T k={k} />. <T k="pl-photo" /> <Ext href={p.url}>{p.credit}</Ext>, <Ext href={p.license_url}>{p.license}</Ext></figcaption>
+            </figure>

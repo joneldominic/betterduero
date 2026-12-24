@@ -1,0 +1,78 @@
+---
+import Note from '../../components/Note.astro';
+import Avatar from '../../components/Avatar.astro';
+import Banner from '../../components/Banner.astro';
+import BlankGroups from '../../components/BlankGroups.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import Sources from '../../components/Sources.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { D } from '../../lib/data';
+import { slug } from '../../lib/format';
+
+const base = '../';
+const o = D.officials;
+const [m, vice] = [o.mayor, o.vice_mayor];
+const council = o.sangguniang_bayan_elected_2025;
+const members = council.members.filter((x) => x.name !== vice.name);
+// Seats we know exist but not who holds them: the key of the role, or its name in English
+const open: [string | null, string][] = [
+  ['sb-open-seat', ''],
+  [null, 'Liga ng mga Barangay President'],
+  [null, 'SK Federation President'],
+];
+const vm = D.profile.vision_mission;
+const offices = D.offices.required.map((text) => ({
+  text,
+  keys: ['blank-head', 'blank-hours', 'blank-phone', 'blank-location'],
+}));
+---
+<Shell path="government/" titleKey="gov-title" descKey="gov-desc">
+      <Crumbs path="government/" titleKey="gov-title" />
+      <PageHeader h1="gov-h1" desc="gov-desc" />
+    <Section class="section bg-alt" intro="gov-exec">
+        <div class="roster roster--lead">
+          <div class="official">
+            <Avatar person={m} base={base} />
+            <div>
+              <T k="role-mayor" as="p" class="role" />
+              <h3><a href={`officials/${slug(m.name)}/`}>{m.name}</a></h3>
+              <T k="mayor-note" as="p" />
+              <Note><T k="mayor-src" as="p" /></Note>
+              <Sources items={m.sources} />
+            </div>
+          </div>
+          <div class="official">
+            <Avatar person={vice} base={base} />
+            <div>
+              <T k="role-vice" as="p" class="role" />
+              <h3><a href={`officials/${slug(vice.name)}/`}>{vice.name}</a></h3>
+              <T k="vice-note" as="p" />
+              <Note tone="caution"><T k="vice-src" as="p" /></Note>
+              <Sources items={council.sources} />
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: var(--spacing-md)">
+        <Banner text="gov-conflict"><Sources items={[o.conflict.official_source]} /></Banner>
+        </div></Section>
+    <Section intro="gov-sb" introSub="gov-sb-d">
+        <ul class="roster">{members.map((x) => (
+          <Fragment>
+            <li class="official"><Avatar person={x} base={base} /> <h3><a href={`officials/${slug(x.name)}/`}>{x.name}</a></h3></li></Fragment>
+        ))}{open.map(([k, role]) => (
+          <Fragment>
+            <li class="official"><Avatar person={{}} base={base} /> <div><T k="vice-tbc" as="h3" />{k ? <T k={k} as="p" class="role" /> : <p class="role">{role}</p>}</div></li></Fragment>
+        ))}
+        </ul>
+        <Sources items={council.sources} /></Section>
+    <Section class="section bg-alt" intro="gov-offices" introSub="gov-offices-d"><BlankGroups groups={offices} /><Sources items={D.offices.sources} /></Section>
+    <Section intro="gov-vm-h">
+        <div class="grid grid-2">
+          <div><T k="gov-vision" as="h3" /><p lang="en">{vm.vision}</p></div>
+          <div><T k="gov-mission" as="h3" /><p lang="en">{vm.mission}</p></div>
+        </div>
+        <Sources items={vm.sources} /></Section>
+</Shell>

@@ -1,0 +1,12 @@
+---
+/** One part of a legal page: a heading and what the slot holds */
+import T from './T.astro';
+
+interface Props {
+  /** The key of the heading */
+  h: string;
+}
+
+const { h } = Astro.props;
+---
+<section class="legal-section"><T k={h} as="h2" /><slot /></section>

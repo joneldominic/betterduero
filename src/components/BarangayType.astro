@@ -1,0 +1,12 @@
+---
+/** Coastal or inland, and whether it is in the poblacion */
+import T from './T.astro';
+import type { Barangay } from '../lib/types';
+
+interface Props {
+  barangay: Barangay;
+}
+
+const { barangay: b } = Astro.props;
+---
+<T k={'brgy-' + b.type} />{b.poblacion && <Fragment>, <T k="brgy-poblacion" /></Fragment>}

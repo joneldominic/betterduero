@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check the built site. Standard library only.
+"""Check the built site in dist/. Standard library only.
 
-    python3 scripts/build_pages.py && python3 scripts/check_site.py
+    npm run build && python3 scripts/check_site.py
 
 Looks at: same strings in all three languages, links and anchors inside the site, one h1 per page,
 unique ids, alt text, labels, phone links that match the number shown, leftovers from the Better
@@ -17,7 +17,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {"node_modules", ".git"}
+DIST = ROOT / "dist"
+SKIP = {"node_modules", ".git", ".astro"}
 VOID = {"meta", "link", "img", "input", "br", "hr"}
 problems = []
 
@@ -79,11 +80,18 @@ class Page(HTMLParser):
             self.text += data
 
 
-def files(*suffixes):
-    return [f for f in sorted(ROOT.rglob("*")) if f.suffix in suffixes and not SKIP & set(f.parts)]
+def files(*suffixes, root=DIST):
+    return [f for f in sorted(root.rglob("*")) if f.suffix in suffixes and not SKIP & set(f.relative_to(ROOT).parts)]
+
+
+def sources(*suffixes):
+    """The files people edit: everything but node_modules and the build"""
+    return [f for f in files(*suffixes, root=ROOT) if f.relative_to(ROOT).parts[0] != "dist"]
 
 
 def main():
+    if not (DIST / "index.html").is_file():
+        sys.exit("No dist/index.html. Run npm run build first.")
     strings = {c: json.loads((ROOT / f"i18n/{c}.json").read_text("utf-8")) for c in ("en", "fil", "ceb")}
     for c, s in strings.items():
         for k in strings["en"].keys() ^ s.keys():
@@ -122,7 +130,7 @@ def main():
             if u.scheme or url.startswith("//"):
                 continue
             path = unquote(u.path)
-            target = (ROOT / path.lstrip("/")) if path.startswith("/") else (f.parent / path if path else f)
+            target = (DIST / path.lstrip("/")) if path.startswith("/") else (f.parent / path if path else f)
             if target.is_dir():
                 target = target / "index.html"
             target = target.resolve()
@@ -132,7 +140,7 @@ def main():
                 bad(name, f"link to a missing part of the page: {url}")
 
     # A number with one source must never appear without the note that says so
-    content = json.loads((ROOT / "data/site-content.json").read_text("utf-8"))
+    content = json.loads((ROOT / "public/data/site-content.json").read_text("utf-8"))
     for h in content["hotlines"]:
         if h["confidence"] != "one_source":
             continue
@@ -143,38 +151,41 @@ def main():
             for number in digits + h["numbers"]:
                 if text.count(number) != noted.count(number):
                     bad(f.relative_to(ROOT), f"unconfirmed number without its note: {number}")
-        for f in files(".js", ".webmanifest") + [ROOT / "data/search.json"]:
+        for f in files(".js", ".webmanifest") + [DIST / "data/search.json"]:
             if any(n in f.read_text("utf-8") for n in digits + h["numbers"]):
                 bad(f.relative_to(ROOT), f"unconfirmed number outside the pages: {h['label']}")
 
-    for f in files(".json", ".geojson", ".webmanifest"):
+    for f in files(".json", ".geojson", ".webmanifest") + sources(".json"):
         try:
             json.loads(f.read_text("utf-8"))
         except ValueError as e:
             bad(f.relative_to(ROOT), f"not valid JSON: {e}")
-    for e in json.loads((ROOT / "data/search.json").read_text("utf-8"))["entries"]:
+    for e in json.loads((DIST / "data/search.json").read_text("utf-8"))["entries"]:
         path, _, part = e["url"].partition("#")
-        target = ROOT / path / "index.html"
+        target = DIST / path / "index.html"
         if target not in pages or (part and part not in pages[target].ids):
             bad("data/search.json", f"broken link: {e['url']}")
 
     credit = re.compile(r"Better Solano|BetterSolano/bettersolano|Ramon Logan")
     left = re.compile(r"solano|vizcaya|ilocano|gaddang|bettersolano\.org|G-8777|0032 ?326|\(078\)", re.I)
-    for f in files(".html", ".js", ".css", ".json", ".geojson", ".webmanifest", ".py", ".txt") + [ROOT / ".htaccess"]:
+    kinds = (".html", ".js", ".css", ".json", ".geojson", ".webmanifest", ".py", ".txt", ".astro", ".ts", ".mjs")
+    for f in files(*kinds) + sources(*kinds) + [ROOT / "public/.htaccess"]:
         if f.name == "check_site.py":
             continue
         for n, line in enumerate(f.read_text("utf-8").splitlines(), 1):
             for m in left.finditer(credit.sub("", line)):
                 bad(f"{f.relative_to(ROOT)}:{n}", f"left over from Better Solano: {m.group()}")
 
-    drawn = set(re.findall(r"^\.bi-([a-z0-9-]+) \{", (ROOT / "assets/css/icons.css").read_text("utf-8"), re.M))
-    for f in [*pages, *(ROOT / "assets/js").glob("*.js")]:
+    # Bootstrap Icons in icons.css, and the few the site draws itself in duero.css
+    drawn = {n for css in ("icons", "duero")
+             for n in re.findall(r"^\.bi-([a-z0-9-]+) \{", (ROOT / f"public/assets/css/{css}.css").read_text("utf-8"), re.M)}
+    for f in [*pages, *(ROOT / "public/assets/js").glob("*.js")]:
         if f.name != "translations.js":
             for name in sorted(set(re.findall(r"\bbi-([a-z0-9-]+)", f.read_text("utf-8"))) - drawn):
                 bad(f.relative_to(ROOT), f"icon missing from icons.css, run scripts/build_icons.py: {name}")
 
-    home = pages[ROOT / "index.html"]
-    own = [ROOT / "index.html"] + [ROOT / a.split("?")[0] for a in home.assets if "://" not in a]
+    home = pages[DIST / "index.html"]
+    own = [DIST / "index.html"] + [DIST / a.split("?")[0] for a in home.assets if "://" not in a]
     kb = sum(len(gzip.compress(f.read_bytes())) for f in own) / 1024
     print(f"{len(pages)} pages checked. First visit, our own files: {kb:.0f} KB compressed")
 

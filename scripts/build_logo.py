@@ -3,8 +3,8 @@
 
     python3 scripts/build_logo.py
 
-The outline comes from data/barangay-boundaries.geojson, so the mark follows the same boundary
-as the maps. It writes three files to assets/images/logo/:
+The outline comes from public/data/barangay-boundaries.geojson, so the mark follows the same boundary
+as the maps. It writes three files to public/assets/images/logo/:
     mark.svg        blue outline, for light backgrounds (the header)
     mark-white.svg  white outline, for the dark footer
     favicon.svg     the blue mark on a white tile, for browser tabs
@@ -16,7 +16,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets/images/logo"
+OUT = ROOT / "public/assets/images/logo"
 BLUE, WHITE, SUN = "#0032a0", "#ffffff", "#fcd116"
 W, H = 64, 56          # the outline is fitted into this box, then the mark is cropped to what it draws
 PAD = 2
@@ -40,7 +40,7 @@ def simplify(points, tol):
 
 
 def outline():
-    ring = json.loads((ROOT / "data/barangay-boundaries.geojson").read_text(encoding="utf-8"))["outline"]
+    ring = json.loads((ROOT / "public/data/barangay-boundaries.geojson").read_text(encoding="utf-8"))["outline"]
     lat0 = sum(p[1] for p in ring) / len(ring)
     k = math.cos(math.radians(lat0))
     pts = [(lng * k, -lat) for lng, lat in ring]

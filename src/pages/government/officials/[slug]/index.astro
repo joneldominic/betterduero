@@ -1,0 +1,103 @@
+---
+/** One elected official: what the 2025 count shows, and blanks for what we have not found */
+import Note from '../../../../components/Note.astro';
+import Avatar from '../../../../components/Avatar.astro';
+import Blanks from '../../../../components/Blanks.astro';
+import Crumbs from '../../../../components/Crumbs.astro';
+import Salary from '../../../../components/Salary.astro';
+import Section from '../../../../components/Section.astro';
+import Sources from '../../../../components/Sources.astro';
+import T from '../../../../components/T.astro';
+import Shell from '../../../../layouts/Shell.astro';
+import { D, EN, assert } from '../../../../lib/data';
+import { comma, fixed, slug } from '../../../../lib/format';
+import type { Candidate, Official, Person, Source } from '../../../../lib/types';
+
+interface Props {
+  who: Person & { name: string };
+  /** The key of the role */
+  role: string;
+  /** This person's line in the 2025 count */
+  ran: Candidate;
+  /** Everyone in the same race */
+  race: Candidate[];
+  /** The key of the race's name */
+  raceKey: string;
+  /** The key of the note under the name */
+  note: string;
+  src: Source[];
+}
+
+export function getStaticPaths() {
+  const o = D.officials;
+  const e = D.election_2025;
+  const council = o.sangguniang_bayan_elected_2025;
+  const last = (name: string) => name.split(/\s+/).at(-1);
+  const mayorVotes = e.vice_mayor.find((x) => last(x.name) === last(o.mayor.name));
+  assert(mayorVotes, "the mayor's 2025 votes");
+  const page = (who: Official | Candidate, props: Omit<Props, 'who'>) => ({
+    params: { slug: slug(who.name) },
+    props: { who, ...props },
+  });
+  return [
+    page(o.mayor, {
+      role: 'role-mayor',
+      ran: mayorVotes,
+      race: e.vice_mayor,
+      raceKey: 'st-for-vice',
+      note: 'mayor-note',
+      src: [...o.mayor.sources, ...e.sources],
+    }),
+    ...council.members.map((x) =>
+      x.name === o.vice_mayor.name
+        ? page(o.vice_mayor, {
+            role: 'role-vice',
+            ran: x,
+            race: council.members,
+            raceKey: 'st-for-sb',
+            note: 'vice-note',
+            src: [...o.vice_mayor.sources, ...council.sources],
+          })
+        : page(x, {
+            role: 'gov-sb',
+            ran: x,
+            race: council.members,
+            raceKey: 'st-for-sb',
+            note: 'gov-sb-d',
+            src: council.sources,
+          })
+    ),
+  ];
+}
+
+const { who, role, ran, race, raceKey, note, src } = Astro.props;
+const path = `government/officials/${slug(who.name)}/`;
+const elected = new Set(D.officials.sangguniang_bayan_elected_2025.members.map((x) => x.name));
+const top = Math.max(...race.map((x) => x.votes));
+const srcNote: Record<string, string> = { 'role-vice': 'vice-src', 'role-mayor': 'mayor-src' };
+---
+<Shell path={path} titleKey={null} name={who.name} desc={`${who.name}, ${EN[role]} of Duero, Bohol: party, votes in 2025 and sources.`}>
+      <Crumbs path={path} titleKey={null} parents={[['gov-title', 'government/']]} name={who.name} />
+    <Section>
+        <div class="barangay-detail">
+          <div>
+            <div class="roster--lead"><div class="official"><Avatar person={who} base="../../../" />
+              <div><T k={role} as="p" class="role" /><h1>{who.name}</h1></div></div></div>
+            <T k={note} as="p" />
+            {srcNote[role] ? <Note tone={role === 'role-vice' ? 'caution' : 'info'}><T k={srcNote[role]} as="p" /></Note> : ''}
+            <Salary role={role} />
+            <Blanks keys={['off-committees', 'nav-contact']} as="h2" />
+          </div>
+          <div>
+            <T k="st-elec" as="h2" />
+            <p><T k="st-party" />: <strong>{ran.party}</strong></p>
+            <T k={raceKey} as="h3" />
+            <ul class="vote-list">{race.map((x) => {
+              const me = x.name === ran.name;
+              return <li class={me ? 'here' : undefined}><span>{!me && elected.has(x.name) ? <a href={`../${slug(x.name)}/`}>{x.name}</a> : x.name}</span> <strong>{comma(x.votes)}</strong><div class="bar-wrap"><div class="bar" style={`width: ${fixed((x.votes / top) * 100, 1)}%`}></div></div></li>;
+            })}</ul>
+            <T k="st-elec-d" as="p" />
+          </div>
+        </div>
+        <Sources items={src} /></Section>
+</Shell>

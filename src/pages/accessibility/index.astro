@@ -1,0 +1,12 @@
+---
+import Go from '../../components/Go.astro';
+import LegalSection from '../../components/LegalSection.astro';
+import T from '../../components/T.astro';
+import LegalPage from '../../layouts/LegalPage.astro';
+import { ISSUES } from '../../lib/data';
+---
+<LegalPage path="accessibility/" title="ac-title" desc="ac-desc">
+            <LegalSection h="ac-h1"><ul class="note-list">{[1, 2, 3, 4].map((i) => <T k={`ac-${i}`} as="li" />)}</ul></LegalSection>
+            <LegalSection h="ac-h2"><ul class="note-list">{[5, 6].map((i) => <T k={`ac-${i}`} as="li" />)}</ul></LegalSection>
+            <LegalSection h="ac-h3"><T k="ac-p3" as="p" /><p><Go href={ISSUES} k="footer-report" external /></p></LegalSection>
+</LegalPage>

@@ -1,0 +1,12 @@
+---
+/** A link to another site. Says that it opens a new tab. */
+import T from './T.astro';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: cls } = Astro.props;
+---
+<a class={cls || undefined} href={href} target="_blank" rel="noopener noreferrer"><slot /><span class="sr-only"> <T k="new-tab" /></span></a>

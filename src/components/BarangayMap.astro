@@ -1,0 +1,24 @@
+---
+/** The map of all barangays, drawn by assets/js/barangay-map.js. With codes, it colors those. */
+import Note from './Note.astro';
+import Sources from './Sources.astro';
+import T from './T.astro';
+import { aria } from '../lib/i18n';
+
+interface Props {
+  /** PSGC codes of the barangays to color, separated by spaces */
+  psgc?: string;
+}
+
+const { psgc = '' } = Astro.props;
+const src = [
+  {
+    label: 'philippines-psgc-shapefiles',
+    url: 'https://github.com/faeldon/philippines-psgc-shapefiles',
+    checked: '2026-12-23',
+  },
+];
+---
+<div id="barangay-map" class="barangay-map" role="region" {...aria(psgc ? 'brgy-map' : 'brgy-map-aria')} data-psgc={psgc || undefined}><T k={psgc ? 'map-off' : 'brgy-map-off'} as="p" /></div>
+        <Note><T k="brgy-map-src" as="p" /></Note>
+        <Sources items={src} />

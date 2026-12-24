@@ -1,0 +1,21 @@
+---
+/** What still needs checking on a budget line, or nothing when it has no flags */
+import Note from './Note.astro';
+import type { HTMLTag } from 'astro/types';
+import T from './T.astro';
+import { flagKeys } from '../lib/budget';
+import type { BudgetLine } from '../lib/types';
+
+interface Props {
+  line: BudgetLine;
+  /** The element of the heading */
+  as?: HTMLTag;
+}
+
+const { line, as = 'h4' } = Astro.props;
+const keys = flagKeys(line);
+---
+{keys.length > 0 && (
+  <Fragment>
+            <div class="budget-flags"><Note tone="caution"><T k="bud-check" as={as} /><ul>{keys.map((k) => <T k={k} as="li" />)}</ul></Note></div></Fragment>
+)}

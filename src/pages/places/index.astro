@@ -1,0 +1,32 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import Section from '../../components/Section.astro';
+import Sources from '../../components/Sources.astro';
+import T from '../../components/T.astro';
+import Shell from '../../layouts/Shell.astro';
+import { D } from '../../lib/data';
+
+const f = D.fiesta;
+---
+<Shell path="places/" titleKey="pl-title" descKey="pl-desc">
+      <Crumbs path="places/" titleKey="pl-title" />
+      <PageHeader h1="pl-h1" desc="pl-desc" />
+    <Section>
+        <div class="home-section-header"><T k="nav-places" as="h2" />
+          <a href="../map/" class="home-section-link"><Icon name="arrow-right" /> <T k="mp-open" /></a></div>
+        <div class="grid grid-2">{D.tourist_spots.map((s) => (
+          <Fragment>
+          <PlaceCard place={s} base="../" /></Fragment>
+        ))}
+        </div></Section>
+    <Section class="section bg-alt" intro="pl-fiesta">
+        <div class="grid grid-2">
+          <div class="service-item-card"><h3 class="service-item-title"><Icon name="calendar-heart" /> <T k="pl-fiesta-h" /></h3>
+            <T k="pl-fiesta-d" as="p" /><Sources items={f.sources} /></div>
+          <div class="service-item-card"><h3 class="service-item-title"><Icon name="music-note-beamed" /> <T k="pl-pasalamat" /></h3>
+            <T k="pl-pasalamat-d" as="p" /><Sources items={[f.also.source]} /></div>
+        </div></Section>
+</Shell>

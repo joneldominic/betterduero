@@ -1,0 +1,154 @@
+---
+/**
+ * The page shell: head, the "not an official website" strip, the hotline bar, header and menu,
+ * the info bar, the page itself (the slot) and the footer.
+ */
+import Brand from '../components/Brand.astro';
+import Ext from '../components/Ext.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import Nav from '../components/Nav.astro';
+import T from '../components/T.astro';
+import { asset } from '../lib/asset';
+import { SITE } from '../lib/data';
+import { baseOf, tel } from '../lib/format';
+import { aria, en } from '../lib/i18n';
+import { HOTLINE_BAR, PLAIN_LABEL } from '../lib/site';
+
+interface Props {
+  /** From the site's root: government/barangays/, or 404.html */
+  path: string;
+  /** The key of the title, or null for a page named after a person, place or line */
+  titleKey: string | null;
+  /** The key of the description */
+  descKey?: string | null;
+  /** Stylesheets this page adds, by name in assets/css/ */
+  css?: string[];
+  /** Scripts this page adds, by name in assets/js/ */
+  js?: string[];
+  /** The way to the site's root, when it is not worked out from the path (404 and offline pages) */
+  base?: string;
+  /** Add "| Better Duero" to the title. The home page has its own. */
+  subTitle?: boolean;
+  /** The title of a page without a key */
+  name?: string;
+  /** The description of a page without a key */
+  desc?: string;
+}
+
+const {
+  path,
+  titleKey,
+  descKey = null,
+  css = [],
+  js = [],
+  base = baseOf(path),
+  subTitle = true,
+  name,
+  desc: descText,
+} = Astro.props;
+const home = base || './';
+const styles = ['icons', 'style', ...css, 'responsive', 'accessibility', 'footer', 'duero'];
+const scripts = ['translations', 'i18n', 'main', 'info-bar', ...js];
+const title = name || en(titleKey!);
+const desc = descText || en(descKey!);
+const full = subTitle ? `${title} | Better Duero` : title;
+const special = base === SITE.base_path;
+const url = SITE.url && !special ? SITE.url.replace(/\/+$/, '') + '/' + path : '';
+const langs: [string, string][] = [
+  ['en', 'English'],
+  ['fil', 'Filipino'],
+  ['ceb', 'Cebuano'],
+];
+---
+<!doctype html>
+<html lang="en" data-base={base} data-title={titleKey || undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {subTitle ? <title>{full}</title> : <title data-i18n={titleKey}>{title}</title>}
+    <meta name="description" content={desc} />{url && (
+      <Fragment>
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} /></Fragment>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content="en_PH" />
+    <meta property="og:site_name" content="Better Duero" />
+    <meta name="theme-color" content="#fff4d6" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={`${base}assets/images/logo/favicon.svg`} />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="preload" href={`${base}assets/fonts/inter-latin.woff2`} as="font" type="font/woff2" crossorigin />
+    {styles.map((c, i) => <Fragment>{i > 0 && '\n    '}<link rel="stylesheet" href={base + asset(`assets/css/${c}.css`)} /></Fragment>)}
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link" data-i18n="skip">{en('skip')}</a>
+
+    <div class="notice-strip" role="region" aria-labelledby="site-notice">
+      <div class="container">
+        <span id="site-notice" data-i18n="notice-text">{en('notice-text')}</span>
+        <Ext href={SITE.official_site}><T k="notice-link" /></Ext>
+      </div>
+    </div>
+
+    <div class="hotline-bar" role="region" {...aria('aria-hotlines')}>
+      <div class="container">
+        <div class="hotline-inner">
+          <div class="hotline-items">
+            {HOTLINE_BAR.map(([key, icon, h], i) => <Fragment>{i > 0 && '\n            '}<a href={tel(h.numbers[0])} class="hotline-item"><Icon name={icon} /> <span>{key ? <T k={key} /> : PLAIN_LABEL[h.label]}: {h.numbers[0]}</span></a></Fragment>)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo-container">
+          <a href={home} class="brand" aria-label="Better Duero"><Brand base={base} mark="mark" /></a>
+        </div>
+        <nav class="main-nav" {...aria('aria-main-nav')}>
+          <ul>
+            <Nav base={base} here={special ? '-' : path} />
+          </ul>
+          {/* On narrow screens the languages move into the menu, so the menu button can sit at the right */}
+          <div class="nav-langs">
+            <T k="aria-language" as="p" class="nav-langs-label" />
+            <div class="lang-selector" role="group" {...aria('aria-language')}>
+              {langs.map(([c, n], i) => <Fragment>{i > 0 && '\n              '}<button type="button" class="btn btn-secondary btn-sm lang-btn" data-lang={c} lang={c} aria-label={n}>{c.toUpperCase()}</button></Fragment>)}
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-selector" role="group" {...aria('aria-language')}>
+              {langs.map(([c, n], i) => <Fragment>{i > 0 && '\n              '}<button type="button" class="btn btn-secondary btn-sm lang-btn" data-lang={c} lang={c} aria-label={n}>{c.toUpperCase()}</button></Fragment>)}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="info-bar" role="complementary" {...aria('aria-info-bar')}>
+      <div class="container">
+        <div class="info-bar-inner">
+          <div class="info-bar-item info-bar-rates"><Icon name="currency-exchange" />
+            <span class="rate-rotator"><span class="rate-display">1 USD = ₱ --</span></span></div>
+          <div class="info-bar-item info-bar-weather"><Icon name="thermometer-half" />
+            <span class="weather-location">Duero</span> <span class="weather-temp">--°C</span></div>
+          <div class="info-bar-item info-bar-datetime"><Icon name="calendar3" />
+            <span class="date-value">--- --, ----</span>
+            <span class="datetime-separator" aria-hidden="true">•</span>
+            <Icon name="clock" /> <span class="time-value">--:-- --</span> <span class="time-label">PHT</span></div>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content" tabindex="-1"><slot />
+    </main>
+
+    <Footer base={base} />
+
+    {scripts.map((s, i) => <Fragment>{i > 0 && '\n    '}<script is:inline defer src={base + asset(`assets/js/${s}.js`)}></script></Fragment>)}
+  </body>
+</html>
