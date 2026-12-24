@@ -113,6 +113,13 @@ const langs: [string, string][] = [
           <ul>
             <Nav base={base} here={special ? '-' : path} />
           </ul>
+          {/* On narrow screens the languages move into the menu, so the menu button can sit at the right */}
+          <div class="nav-langs">
+            <T k="aria-language" as="p" class="nav-langs-label" />
+            <div class="lang-selector" role="group" {...aria('aria-language')}>
+              {langs.map(([c, n], i) => <Fragment>{i > 0 && '\n              '}<button type="button" class="btn btn-secondary btn-sm lang-btn" data-lang={c} lang={c} aria-label={n}>{c.toUpperCase()}</button></Fragment>)}
+            </div>
+          </div>
         </nav>
         <div class="header-actions">
           <div class="lang-selector" role="group" {...aria('aria-language')}>
