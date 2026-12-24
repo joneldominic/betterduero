@@ -1723,9 +1723,6 @@
   color: #9ca3af;
 }
 
-.data-source .source-checked {
-  white-space: nowrap;
-}
 
 .data-source a {
   text-decoration-thickness: 1px;
@@ -1746,9 +1743,6 @@
   margin: 4px 0 0;
 }
 
-.data-source .source-item--short {
-  white-space: nowrap;
-}
 
 .data-source:has(+ .data-source) {
   margin-bottom: 0;
@@ -2215,4 +2209,73 @@ button,
   .btn-secondary:hover {
     background-color: var(--color-white);
   }
+}
+
+/* Long values on narrow screens and at large text sizes (from the break-ui pass):
+   a placeholder row puts "Not yet available" under its label when there is no room beside it,
+   and a source named by a file name or address breaks where it must. */
+.blank-line {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.blank-line > :first-child {
+  overflow-wrap: anywhere;
+}
+
+.data-source a {
+  overflow-wrap: anywhere;
+}
+
+.explorer-one[hidden],
+.explorer-many[hidden] {
+  display: none;
+}
+
+/* At large text sizes the rate, weather and time do not fit on one line, so the bar wraps */
+.info-bar-inner {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.dist-sort {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.dist-sort select {
+  max-width: 100%;
+}
+
+/* Budgeted by year: columns grow with the text, and when the amount no longer fits beside the
+   bar (large text sizes), it moves under it, still right-aligned */
+.year-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.year-row > :first-child {
+  flex: 0 0 3.5em;
+}
+
+.year-row .bar-wrap {
+  flex: 1 1 8em;
+}
+
+.year-row strong:last-child {
+  flex: 0 0 9em;
+  margin-left: auto;
+}
+
+/* Two-column detail layouts: let a wide table scroll inside its own box */
+.barangay-detail > * {
+  min-width: 0;
+}
+
+/* A wide table scrolls inside its own box on every page, never the page itself */
+.table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
 }

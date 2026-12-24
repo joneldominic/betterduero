@@ -45,6 +45,8 @@
     );
     const search = tools.querySelector('input[type="search"]');
     const count = tools.querySelector('.explorer-n');
+    const one = tools.querySelector('.explorer-one');
+    const many = tools.querySelector('.explorer-many');
     const empty = list.querySelector('.explorer-empty');
     let map = null;
     let pins = null;
@@ -72,6 +74,9 @@
         group.hidden = !group.querySelector('.place-item:not([hidden])');
       });
       count.textContent = shown;
+      // "1 place shown", not "1 places shown"
+      one.hidden = shown !== 1;
+      many.hidden = shown === 1;
       empty.hidden = shown > 0;
     }
 

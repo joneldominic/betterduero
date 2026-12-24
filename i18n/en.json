@@ -350,6 +350,7 @@
   "mp-search": "Search places",
   "mp-groups": "Show",
   "mp-shown": "places shown",
+  "mp-shown-one": "place shown",
   "mp-all": "Show all of Duero",
   "mp-none": "No place matches. Try another word or turn on more groups.",
   "mp-map": "Map of public places in Duero",
