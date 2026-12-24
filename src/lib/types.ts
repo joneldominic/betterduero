@@ -73,6 +73,7 @@ export interface SiteContent {
     population_2015: Sourced<number>;
     income_class: Sourced<string>;
     barangay_count: Sourced<number>;
+    municipal_hall_photo: Photo & { width: number; height: number };
     municipal_hall_coordinates: { lat: number; lng: number; sources: Source[] };
     land_area_km2: { candidates: { value: number; source: Source }[] };
     vision_mission: { vision: string; mission: string; sources: Source[] };

@@ -45,6 +45,8 @@ Made smaller for this site, and the page crops their edges.
   by Project Kisame, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - `public/assets/images/places/eskaya-statue.jpg`: [Statue Mariano Datahan](https://commons.wikimedia.org/wiki/File:Statue_Mariano_Datahan.JPG)
   by Piers Kelly, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
+- `public/assets/images/places/municipal-hall.jpg`: [Duero Bohol 3](https://commons.wikimedia.org/wiki/File:Duero_Bohol_3.JPG)
+  by P199, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## Loaded from other services
 

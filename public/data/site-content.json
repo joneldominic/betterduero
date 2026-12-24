@@ -115,6 +115,17 @@
     }
    ]
   },
+  "municipal_hall_photo": {
+   "file": "municipal-hall.jpg",
+   "width": 640,
+   "height": 426,
+   "credit": "P199",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Duero_Bohol_3.JPG",
+   "taken": "2013-12",
+   "checked": "2026-12-24"
+  },
   "municipal_hall_coordinates": {
    "lat": 9.7087187,
    "lng": 124.4055855,
