@@ -37,6 +37,7 @@
         group,
         cat: group.dataset.cat,
         color: group.dataset.color,
+        icon: group.dataset.icon,
         lat: Number(el.dataset.lat),
         lng: Number(el.dataset.lng),
         text: plain(el.textContent),
@@ -154,12 +155,16 @@
       town = L.polyline(edge, { color: '#0032a0', weight: 3, interactive: false }).addTo(map);
       pins = L.featureGroup().addTo(map);
       places.forEach((p) => {
-        p.pin = L.circleMarker([p.lat, p.lng], {
-          radius: 7,
-          color: '#ffffff',
-          weight: 2,
-          fillColor: p.color,
-          fillOpacity: 1,
+        // The same icon and colour as the group in the list, so the list is the map's legend
+        p.pin = L.marker([p.lat, p.lng], {
+          icon: L.divIcon({
+            className: 'place-pin-box',
+            html: `<span class="place-pin" style="background:${p.color}"><i class="bi bi-${p.icon}" aria-hidden="true"></i></span>`,
+            iconSize: [26, 26],
+            iconAnchor: [13, 13],
+            popupAnchor: [0, -12],
+          }),
+          title: p.el.querySelector('h3').textContent.trim(),
         });
         // The popup holds the same name, kind, barangay and links as the list
         p.pin.bindPopup(() => {

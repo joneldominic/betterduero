@@ -176,7 +176,9 @@ def main():
             for m in left.finditer(credit.sub("", line)):
                 bad(f"{f.relative_to(ROOT)}:{n}", f"left over from Better Solano: {m.group()}")
 
-    drawn = set(re.findall(r"^\.bi-([a-z0-9-]+) \{", (ROOT / "public/assets/css/icons.css").read_text("utf-8"), re.M))
+    # Bootstrap Icons in icons.css, and the few the site draws itself in duero.css
+    drawn = {n for css in ("icons", "duero")
+             for n in re.findall(r"^\.bi-([a-z0-9-]+) \{", (ROOT / f"public/assets/css/{css}.css").read_text("utf-8"), re.M)}
     for f in [*pages, *(ROOT / "public/assets/js").glob("*.js")]:
         if f.name != "translations.js":
             for name in sorted(set(re.findall(r"\bbi-([a-z0-9-]+)", f.read_text("utf-8"))) - drawn):

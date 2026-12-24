@@ -46,6 +46,9 @@ HEAD = f"""/* Made by scripts/build_icons.py. Do not edit by hand.
 """
 
 
+OWN = {"church"}
+
+
 def used_icons():
     """Every bi-something in the built pages and the scripts."""
     pages = list((ROOT / "dist").rglob("*.html"))
@@ -65,7 +68,8 @@ def rule(name):
 
 
 def main():
-    names = used_icons()
+    # Icons that Bootstrap Icons lacks are drawn in public/assets/css/duero.css
+    names = [n for n in used_icons() if n not in OWN]
     with ThreadPoolExecutor(8) as pool:
         rules = list(pool.map(rule, names))
     (ROOT / "public/assets/css/icons.css").write_text(HEAD + "\n".join(rules), encoding="utf-8")

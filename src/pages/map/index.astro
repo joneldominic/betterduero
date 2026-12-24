@@ -11,11 +11,12 @@ import Shell from '../../layouts/Shell.astro';
 import { OSM } from '../../lib/data';
 import { slug } from '../../lib/format';
 import { aria } from '../../lib/i18n';
+import Icon from '../../components/Icon.astro';
 import { MAP_GROUPS } from '../../lib/site';
 
 const path = 'map/';
 const brgy = '../government/barangays/';
-const groups = MAP_GROUPS.map(([cat, color]) => ({ cat, color, items: OSM.places.filter((x) => x.category === cat) }));
+const groups = MAP_GROUPS.map(([cat, color, icon]) => ({ cat, color, icon, items: OSM.places.filter((x) => x.category === cat) }));
 ---
 <Shell path={path} titleKey="mp-title" descKey="mp-desc" js={['places-map']}>
       <Crumbs path={path} titleKey="mp-title" parents={[['nav-places', 'places/']]} />
@@ -27,14 +28,14 @@ const groups = MAP_GROUPS.map(([cat, color]) => ({ cat, color, items: OSM.places
             <div class="explorer-tools" hidden>
               <label class="explorer-search"><T k="mp-search" />
                 <input type="search" enterkeyhint="search" name="mp-q" autocomplete="off" {...aria('mp-search')} /></label>
-              <fieldset class="explorer-cats"><T k="mp-groups" as="legend" />{groups.map(({ cat, color, items }) => <label><input type="checkbox" name="mp-cat" value={cat} checked /><span class="place-dot" style={`background: ${color}`} aria-hidden="true"></span><T k={'pc-' + cat} /> <span class="place-count">({items.length})</span></label>)}</fieldset>
+              <fieldset class="explorer-cats"><T k="mp-groups" as="legend" />{groups.map(({ cat, color, icon, items }) => <label><input type="checkbox" name="mp-cat" value={cat} checked /><span class="place-icon" style={`color: ${color}`}><Icon name={icon} /></span><T k={'pc-' + cat} /> <span class="place-count">({items.length})</span></label>)}</fieldset>
               <p class="explorer-shown" aria-live="polite"><span class="explorer-n">{OSM.places.length}</span> <span class="explorer-many"><T k="mp-shown" /></span><span class="explorer-one" hidden><T k="mp-shown-one" /></span>
                 <button type="button" class="explorer-all"><T k="mp-all" /></button></p>
             </div>
-            <div class="explorer-list">{groups.map(({ cat, color, items }) => (
+            <div class="explorer-list">{groups.map(({ cat, color, icon, items }) => (
               <Fragment>
-          <section class="place-group" data-cat={cat} data-color={color}>
-            <h2><span class="place-dot" style={`background: ${color}`} aria-hidden="true"></span><T k={'pc-' + cat} /> <span class="place-count">({items.length})</span></h2>
+          <section class="place-group" data-cat={cat} data-color={color} data-icon={icon}>
+            <h2><span class="place-icon" style={`color: ${color}`}><Icon name={icon} /></span><T k={'pc-' + cat} /> <span class="place-count">({items.length})</span></h2>
             <ul class="place-items">{items.map((x) => (
               <Fragment>
             <li class="place-item" data-lat={x.lat} data-lng={x.lng}>

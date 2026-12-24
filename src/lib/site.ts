@@ -104,13 +104,14 @@ export const PLACES: Record<string, string> = {
 };
 
 /** The map explorer's groups, in order, with the color of their pins (places-map.js reads data-color) */
-export const MAP_GROUPS: [string, string][] = [
-  ['gov', '#0032a0'],
-  ['barangay', '#0e7490'],
-  ['health', '#15803d'],
-  ['school', '#b45309'],
-  ['church', '#7c3aed'],
-  ['landmark', '#be123c'],
+export const MAP_GROUPS: [string, string, string][] = [
+  // [group, pin colour, icon]. "church" is drawn in duero.css: Bootstrap Icons has none.
+  ['gov', '#0032a0', 'bank'],
+  ['barangay', '#0e7490', 'house-door-fill'],
+  ['health', '#15803d', 'heart-pulse-fill'],
+  ['school', '#b45309', 'mortarboard-fill'],
+  ['church', '#7c3aed', 'church'],
+  ['landmark', '#be123c', 'flag-fill'],
 ];
 
 /** The mark's shape, from the viewBox that scripts/build_logo.py wrote, so the page saves its space */
