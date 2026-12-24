@@ -5,3 +5,4 @@ duero_budget_raw.json
 node_modules/
 dist/
 .astro/
+.wrangler/
