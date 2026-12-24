@@ -9,7 +9,7 @@ Serves the built site in dist/. Run `npm run build` first.
 
 import os
 import sys
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, unquote
 
 class CleanURLHandler(SimpleHTTPRequestHandler):
@@ -80,7 +80,7 @@ def run_server(port=8000, directory=DIST):
     os.chdir(directory)
     
     server_address = ('127.0.0.1', port)
-    httpd = HTTPServer(server_address, CleanURLHandler)
+    httpd = ThreadingHTTPServer(server_address, CleanURLHandler)
     
     print("=" * 60)
     print("Clean URL Development Server")
