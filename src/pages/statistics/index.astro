@@ -1,4 +1,5 @@
 ---
+import Note from '../../components/Note.astro';
 import Banner from '../../components/Banner.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Sources from '../../components/Sources.astro';
@@ -72,8 +73,8 @@ const votes: [string, typeof e.mayor][] = [
           </div>
         </div>
         <div class="dist-note" data-measure="pop"><Sources items={p.population_2024.sources} /></div>
-        <div class="dist-note" data-measure="change" hidden><T k="st-change-note" as="p" /><Sources items={D.barangays_sources.slice(0, 2)} /></div>
-        <div class="dist-note" data-measure="density" hidden><T k="st-dens-note" as="p" /><Sources items={[...p.population_2024.sources, land[2].source]} /></div>
+        <div class="dist-note" data-measure="change" hidden><Note><T k="st-change-note" as="p" /></Note><Sources items={D.barangays_sources.slice(0, 2)} /></div>
+        <div class="dist-note" data-measure="density" hidden><Note><T k="st-dens-note" as="p" /></Note><Sources items={[...p.population_2024.sources, land[2].source]} /></div>
       </div></section>
       <section class="stats-section"><div class="container">
         <div class="section-header-minimal"><T k="cmci-h" as="h2" /><T k="cmci-d" as="p" /></div>
@@ -89,7 +90,7 @@ const votes: [string, typeof e.mayor][] = [
             <thead><tr>{['cmci-area', 'cmci-rank', 'cmci-score'].map((c) => <th scope="col"><T k={c} /></th>)}</tr></thead>
             <tbody>{dti.pillars.map((x) => <tr><td><T k={x.key} /></td><td><strong>{x.rank}</strong> / {latest.towns}</td><td>{fixed(x.score, 2)} / 20</td></tr>)}</tbody></table></div></div>
         </div>
-        <T k="cmci-note" as="p" class="stats-note" />
+        <Note><T k="cmci-note" as="p" /></Note>
         <Sources items={dti.sources} />
       </div></section>
       <section class="stats-section"><div class="container">

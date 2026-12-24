@@ -1,5 +1,6 @@
 ---
 /** The emergency numbers, each with how sure we are of it and its sources */
+import Note from './Note.astro';
 import Icon from './Icon.astro';
 import Sources from './Sources.astro';
 import type { HTMLTag } from 'astro/types';
@@ -25,7 +26,7 @@ const cards = HL.map(([k, icon, desc, label]) => {
               <T k={k} as={heading} />
               <a class="hotline-number" href={tel(num)}><Icon name={icon} /> {num}</a>{h.email && <p><Icon name="envelope" /> <a href={`mailto:${h.email}`}>{h.email}</a></p>}
               {desc ? <T k={desc} as="p" /> : ''}
-              <T k={conf} as="p" class={`confidence confidence--${cls}`} />
+              <Note tone={cls}><T k={conf} as="p" /></Note>
               {h.sources?.length ? <Sources items={h.sources} /> : ''}
             </li></Fragment>
 ))}

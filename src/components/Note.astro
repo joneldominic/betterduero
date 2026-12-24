@@ -1,0 +1,14 @@
+---
+/**
+ * A note about one item, set apart from the content: how sure we are of it, a caveat, a tip.
+ * tone "info" (blue-grey) for context, "caution" (amber) for something not confirmed or to check.
+ * A caveat for a whole page or section is a Banner instead.
+ *   <Note tone="caution"><T k="conf-one" as="p" /></Note>
+ */
+interface Props {
+  tone?: 'info' | 'caution';
+}
+
+const { tone = 'info' } = Astro.props;
+---
+<div class={`note note--${tone}`}><slot /></div>

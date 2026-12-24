@@ -1,4 +1,5 @@
 ---
+import Note from '../../components/Note.astro';
 import Avatar from '../../components/Avatar.astro';
 import Banner from '../../components/Banner.astro';
 import BlankGroups from '../../components/BlankGroups.astro';
@@ -39,8 +40,8 @@ const offices = D.offices.required.map((text) => ({
               <T k="role-mayor" as="p" class="role" />
               <h3><a href={`officials/${slug(m.name)}/`}>{m.name}</a></h3>
               <T k="mayor-note" as="p" />
+              <Note><T k="mayor-src" as="p" /></Note>
               <Sources items={m.sources} />
-              <T k="mayor-src" as="p" class="data-source" />
             </div>
           </div>
           <div class="official">
@@ -49,8 +50,8 @@ const offices = D.offices.required.map((text) => ({
               <T k="role-vice" as="p" class="role" />
               <h3><a href={`officials/${slug(vice.name)}/`}>{vice.name}</a></h3>
               <T k="vice-note" as="p" />
+              <Note tone="caution"><T k="vice-src" as="p" /></Note>
               <Sources items={council.sources} />
-              <T k="vice-src" as="p" class="data-source" />
             </div>
           </div>
         </div>

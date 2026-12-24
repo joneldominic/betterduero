@@ -1,5 +1,6 @@
 ---
 /** One elected official: what the 2025 count shows, and blanks for what we have not found */
+import Note from '../../../../components/Note.astro';
 import Avatar from '../../../../components/Avatar.astro';
 import Blanks from '../../../../components/Blanks.astro';
 import Crumbs from '../../../../components/Crumbs.astro';
@@ -83,7 +84,7 @@ const srcNote: Record<string, string> = { 'role-vice': 'vice-src', 'role-mayor':
             <div class="roster--lead"><div class="official"><Avatar person={who} base="../../../" />
               <div><T k={role} as="p" class="role" /><h1>{who.name}</h1></div></div></div>
             <T k={note} as="p" />
-            {srcNote[role] ? <T k={srcNote[role]} as="p" class="data-source" /> : ''}
+            {srcNote[role] ? <Note tone={role === 'role-vice' ? 'caution' : 'info'}><T k={srcNote[role]} as="p" /></Note> : ''}
             <Salary role={role} />
             <Blanks keys={['off-committees', 'nav-contact']} as="h2" />
           </div>

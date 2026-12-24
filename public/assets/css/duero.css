@@ -2279,3 +2279,94 @@ button,
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* A note about one item (src/components/Note.astro): how sure we are of it, a caveat, a tip.
+   Small, in a light box of its own, so it reads as extra information, not as the content.
+   Blue-grey for context, amber for something not confirmed or still to check.
+   Page-level caveats are banners: larger, with a border and a bold label. */
+.note {
+  max-width: var(--measure);
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: #eef2fa;
+  color: #1f2937;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.note--caution {
+  background: #fff4e5;
+  color: #5c3500;
+}
+
+.note p,
+.note ul {
+  margin: 0;
+}
+
+.note p + p {
+  margin-top: 4px;
+}
+
+.note :is(h2, h3, h4) {
+  margin: 0 0 2px;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.note ul {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.note li {
+  max-width: none;
+}
+
+.note li + li {
+  margin-top: 2px;
+}
+
+.note + .data-source {
+  margin-top: 6px;
+}
+
+/* Inside a budget card the note sits at the foot, inset from the edges */
+.budget-line .budget-flags {
+  padding: 0 24px 18px;
+  border-top: 0;
+}
+
+.budget-line .budget-flags .note {
+  max-width: none;
+  margin-top: 4px;
+}
+
+/* Order inside an item: the content, then its note, then its sources last */
+.home-leader-card .note {
+  margin-inline: auto;
+  text-align: left;
+}
+
+/* A photo credit stays as wide as the photo, so names line up whether or not there is a photo */
+.roster--lead .avatar-photo {
+  flex: 0 0 auto;
+  width: 104px;
+}
+
+.roster--lead .avatar-photo figcaption {
+  font-size: 0.6875rem;
+  line-height: 1.35;
+}
+
+/* Side by side on the government page: the silhouette takes the photo's width, so names line up */
+.roster.roster--lead .official > span.avatar {
+  margin-right: 16px;
+}
+
+.roster--lead .official > div {
+  min-width: 0;
+}

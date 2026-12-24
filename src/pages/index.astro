@@ -1,4 +1,5 @@
 ---
+import Note from '../components/Note.astro';
 import Go from '../components/Go.astro';
 import Icon from '../components/Icon.astro';
 import NewsList from '../components/NewsList.astro';
@@ -169,8 +170,8 @@ const vice = D.officials.vice_mayor;
               <T k="role-vice" as="div" class="home-leader-badge" />
               <h3><a href={`government/officials/${slug(vice.name)}/`}>{vice.name}</a></h3>
               <T k="vice-note" as="p" />
+              <Note tone="caution"><T k="vice-src" as="p" /></Note>
               <Sources items={D.officials.sangguniang_bayan_elected_2025.sources} />
-              <T k="vice-src" as="p" class="data-source" />
             </div>
           </div>
         </div>

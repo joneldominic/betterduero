@@ -1,4 +1,5 @@
 ---
+import Note from '../../../components/Note.astro';
 import BlankGroups from '../../../components/BlankGroups.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import HotlineCards from '../../../components/HotlineCards.astro';
@@ -20,5 +21,5 @@ const groups = [
     <Section><T k="safe-warn" as="p" />
         <HotlineCards /></Section>
     <Section class="section bg-alt" intro="safe-missing-h" introSub="safe-missing"><BlankGroups groups={groups} />
-        <T k="safe-offline" as="p" class="data-source" /></Section>
+        <Note><T k="safe-offline" as="p" /></Note></Section>
 </Shell>

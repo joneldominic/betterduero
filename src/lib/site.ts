@@ -72,10 +72,10 @@ export const HL: [string, string, string | null, string][] = [
 ];
 
 /** How sure a number is: string key and the end of its class name */
-export const CONF: Record<Hotline['confidence'], [string, string]> = {
-  two_sources: ['conf-two', 'two'],
-  one_source: ['conf-one', 'one'],
-  national: ['conf-national', 'nat'],
+export const CONF: Record<Hotline['confidence'], [string, 'info' | 'caution']> = {
+  two_sources: ['conf-two', 'info'],
+  one_source: ['conf-one', 'caution'],
+  national: ['conf-national', 'info'],
 };
 
 /** The town's Filipizen services: string key, icon, and the name in the data */
